@@ -221,10 +221,36 @@ const Home = () => {
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
   const [activeWholesaleIdx, setActiveWholesaleIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState(null);
+  const [isMobileView, setIsMobileView] = useState(false);
+  const [isGalleryInView, setIsGalleryInView] = useState(false);
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false);
   const galleryRef = useRef(null);
+  const suppressScrollSyncUntilRef = useRef(0);
 
   useEffect(() => {
     document.title = 'AST Macramé | Handcrafted Cotton Belts & B2B Manufacturing';
+  }, []);
+
+  // Track mobile viewport for mobile-only auto-advance gallery
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const syncMobile = () => setIsMobileView(mq.matches);
+    syncMobile();
+    mq.addEventListener('change', syncMobile);
+    return () => mq.removeEventListener('change', syncMobile);
+  }, []);
+
+  // Track when Signature Piece gallery enters mobile viewport
+  useEffect(() => {
+    const el = galleryRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsGalleryInView(entry.isIntersecting),
+      { threshold: 0.35 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // Auto-advance mobile cover flow every 3 seconds
@@ -240,13 +266,31 @@ const Home = () => {
   };
 
   const scrollToColor = (idx) => {
+    suppressScrollSyncUntilRef.current = Date.now() + 550;
     setSelectedColorIdx(idx);
     const el = galleryRef.current;
-    if (!el || !el.children[idx]) return;
-    el.children[idx].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    const child = el?.children?.[idx];
+    if (!el || !child) return;
+    const paddingLeft = parseFloat(window.getComputedStyle(el).paddingLeft) || 0;
+    const targetLeft =
+      el.scrollLeft + (child.getBoundingClientRect().left - el.getBoundingClientRect().left) - paddingLeft;
+    el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
   };
 
+  // Auto-advance Signature Piece belt shade after 4 seconds in view on mobile
+  useEffect(() => {
+    if (typeof window === 'undefined' || !isMobileView || !isGalleryInView || isGalleryPaused) {
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      const nextIdx = (selectedColorIdx + 1) % productColors.length;
+      scrollToColor(nextIdx);
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, [selectedColorIdx, isMobileView, isGalleryInView, isGalleryPaused]);
+
   const handleGalleryScroll = () => {
+    if (Date.now() < suppressScrollSyncUntilRef.current) return;
     const el = galleryRef.current;
     if (!el || !el.children[0]) return;
     const itemWidth = el.children[0].getBoundingClientRect().width;
@@ -368,7 +412,7 @@ const Home = () => {
           </div>
 
           {/* Mobile View: Cover Flow Carousel */}
-          <div className="block sm:hidden relative px-0 py-2 overflow-hidden w-full">
+          <div className="block sm:hidden relative px-0 pt-5 pb-3 overflow-hidden w-full">
             <div className="relative w-full h-[185px] flex items-center justify-center">
               {wholesaleFeatures.map((feat, index) => {
                 const diff = (index - activeWholesaleIdx + wholesaleFeatures.length) % wholesaleFeatures.length;
@@ -420,7 +464,7 @@ const Home = () => {
                         setActiveWholesaleIdx((prev) => (prev - 1 + wholesaleFeatures.length) % wholesaleFeatures.length);
                       }
                     }}
-                    className={`absolute w-[80vw] max-w-[300px] h-full ${feat.bg} rounded-2xl p-5 flex flex-col justify-between select-none cursor-grab active:cursor-grabbing text-left`}
+                    className={`absolute w-[80vw] max-w-[300px] h-full ${feat.bg} rounded-2xl p-5 flex flex-col justify-between select-none cursor-grab active:cursor-grabbing text-left transition-shadow duration-300 ${isCenter ? 'floating-active-card' : ''}`}
                     style={{ touchAction: 'pan-y' }}
                     onClick={() => {
                       if (!isCenter) {
@@ -515,6 +559,9 @@ const Home = () => {
         <div
           ref={galleryRef}
           onScroll={handleGalleryScroll}
+          onTouchStart={() => setIsGalleryPaused(true)}
+          onTouchEnd={() => setIsGalleryPaused(false)}
+          onTouchCancel={() => setIsGalleryPaused(false)}
           className="w-full overflow-x-auto snap-x snap-mandatory flex gap-0 md:gap-5 px-0 scroll-px-0 md:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))] md:scroll-pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:scroll-pl-[max(3rem,calc((100vw-80rem)/2+3rem))] md:pr-8 lg:pr-12 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {productColors.map((color, idx) => (
