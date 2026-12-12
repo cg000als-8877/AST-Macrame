@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Lock, ShieldCheck, Check, Truck } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import { saveOrderToFirestore } from '../services/storeService';
 
 import b1 from '../assets/products/Black/1.webp';
@@ -22,15 +22,6 @@ const colorImages = {
   'Ocean Navy': '/AST Macrame Kids/Navy/1.webp',
   'Neon Green': '/AST Macrame Kids/Neon Green/1.webp',
   Red: '/AST Macrame Kids/Red/1.webp',
-};
-
-const getFlagEmoji = (countryCode) => {
-  if (!countryCode) return '🏳️';
-  const codePoints = countryCode
-    .toUpperCase()
-    .split('')
-    .map(char => 127397 + char.charCodeAt(0));
-  return String.fromCodePoint(...codePoints);
 };
 
 const popularCountries = {
@@ -200,22 +191,22 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
         className="absolute inset-0 bg-black/75 backdrop-blur-md"
       />
       
-      {/* Modal Container: Full width 100vw/100dvh on mobile, sleek dialog on desktop */}
+      {/* Modal Container */}
       <motion.div 
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 16 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
-        className="relative bg-white overflow-y-auto overscroll-contain z-10 flex flex-col w-full h-[100dvh] md:h-auto md:max-h-[92vh] md:max-w-xl md:rounded-3xl"
+        exit={{ opacity: 0, y: 12 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        className="relative bg-white overflow-y-auto overscroll-contain z-10 flex flex-col w-full h-[100dvh] md:h-auto md:max-h-[92vh] md:max-w-xl md:rounded-2xl"
       >
             {/* Sticky Header */}
-            <div className="sticky top-0 bg-white/95 backdrop-blur-md z-20 px-4 sm:px-6 py-3.5 flex items-center justify-between shrink-0">
+            <div className="sticky top-0 bg-[#FAF8F5] z-20 px-4 sm:px-6 py-4 flex items-center justify-between shrink-0">
               <div>
-                <h2 className="text-base sm:text-lg font-serif font-semibold text-soft-black">
+                <h2 className="text-base sm:text-lg font-serif font-medium text-[#111111]">
                   {isSuccess ? 'Order Confirmation' : 'Sample Order Form'}
                 </h2>
                 {!isSuccess && (
-                  <p className="text-[10.5px] sm:text-xs text-dark-charcoal/65 font-normal">
+                  <p className="text-xs text-[#555558] mt-0.5">
                     Worldwide express dispatch for brand evaluation
                   </p>
                 )}
@@ -224,179 +215,171 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
               <button 
                 type="button"
                 onClick={!isSubmitting ? onClose : undefined}
-                className="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-soft-black transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg hover:bg-[#EAE7E1] flex items-center justify-center text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer"
                 title="Close"
+                aria-label="Close modal"
               >
-                <X size={18} />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
             
             {/* Content Body */}
-            <div className="p-3.5 sm:p-5 md:p-6 flex-1 flex flex-col space-y-3.5">
+            <div className="p-4 sm:p-6 flex-1 flex flex-col space-y-4">
               {isSuccess && submittedData ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-center py-6 sm:py-8">
-                  <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-stone-100 flex items-center justify-center mb-4 md:mb-5">
-                    <Check className="w-7 h-7 text-soft-black stroke-[2.5]" />
-                  </div>
-                  <h2 className="text-xl md:text-2xl font-serif text-soft-black mb-1.5 font-semibold">
-                    Thank You, {submittedData.name?.split(' ')[0] || 'Valued Partner'}!
+                <div className="flex-1 flex flex-col items-center justify-center text-center py-8 sm:py-10">
+                  <p className="text-xs font-medium text-[#C85A32] mb-2">Sample order received</p>
+                  <h2 className="text-xl md:text-2xl font-serif text-[#111111] mb-2 font-medium">
+                    Thank you, {submittedData.name?.split(' ')[0] || 'partner'}
                   </h2>
-                  <p className="text-xs md:text-sm text-dark-charcoal/80 mb-5 max-w-[320px] mx-auto leading-relaxed">
-                    Your sample evaluation order has been successfully placed. Our dispatch team will contact you shortly with tracking details.
+                  <p className="text-xs md:text-sm text-[#555558] mb-6 max-w-xs mx-auto leading-relaxed">
+                    Your sample evaluation order has been placed. Our dispatch team will send tracking details shortly.
                   </p>
                   
-                  <div className="w-full max-w-sm bg-[#F6F6F7] rounded-2xl p-4 md:p-5 mb-6 text-left space-y-2.5">
-                    <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-dark-charcoal/70 pb-1">
-                      Evaluation Order Summary
+                  <div className="w-full max-w-sm bg-[#FAF8F5] rounded-2xl p-4 md:p-5 mb-6 text-left space-y-2.5 tabular-nums">
+                    <h4 className="text-xs font-medium text-[#555558] pb-1">
+                      Evaluation order summary
                     </h4>
                     <div className="flex justify-between text-xs md:text-sm">
-                      <span className="text-dark-charcoal/70">Sample Specification:</span>
-                      <span className="font-medium text-soft-black">{activeColor} - Size {activeSize}</span>
+                      <span className="text-[#555558]">Specification</span>
+                      <span className="font-medium text-[#111111]">{activeColor} - Size {activeSize}</span>
                     </div>
                     <div className="flex justify-between text-xs md:text-sm">
-                      <span className="text-dark-charcoal/70">Quantity:</span>
-                      <span className="font-medium text-soft-black">{quantity} Pc{quantity > 1 ? 's' : ''}</span>
+                      <span className="text-[#555558]">Quantity</span>
+                      <span className="font-medium text-[#111111]">{quantity} pc{quantity > 1 ? 's' : ''}</span>
                     </div>
                     <div className="flex justify-between text-xs md:text-sm">
-                      <span className="text-dark-charcoal/70">Destination:</span>
-                      <span className="font-medium text-soft-black truncate max-w-[170px] text-right">{submittedData.address}</span>
+                      <span className="text-[#555558]">Destination</span>
+                      <span className="font-medium text-[#111111] truncate max-w-[180px] text-right">{submittedData.address}</span>
                     </div>
-                    <div className="flex justify-between pt-2 text-xs md:text-sm">
-                      <span className="font-bold text-soft-black">Total Paid:</span>
-                      <span className="font-bold text-[#131E33]">{currency}{grandTotal.toLocaleString()}</span>
+                    <div className="flex justify-between pt-2 text-sm">
+                      <span className="font-medium text-[#111111]">Total</span>
+                      <span className="font-semibold text-[#131E33]">{currency}{grandTotal.toLocaleString()}</span>
                     </div>
                   </div>
 
                   <button 
                     type="button"
                     onClick={onClose} 
-                    className="w-full max-w-[200px] bg-soft-black text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#131E33] transition-colors mx-auto cursor-pointer"
+                    className="w-full max-w-[200px] bg-[#131E33] text-white px-6 py-3 text-xs sm:text-sm font-medium rounded-xl hover:bg-[#1C2841] transition-colors duration-200 mx-auto cursor-pointer"
                   >
-                    Close
+                    Done
                   </button>
                 </div>
               ) : (
                 <>
                   {/* Card 1: Order Summary Preview Card */}
-                  <div className="bg-white rounded-2xl p-3.5 sm:p-4">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-16 h-16 rounded-xl bg-stone/10 overflow-hidden shrink-0 flex items-center justify-center">
+                  <div className="bg-[#FAF8F5] rounded-2xl p-4">
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-16 h-16 rounded-xl bg-white overflow-hidden shrink-0">
                         <img 
                           src={colorImages[activeColor] || b1} 
                           alt="Sample Belt" 
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-xs sm:text-sm font-serif font-bold text-soft-black truncate">
+                      <div className="flex-1 min-w-0 tabular-nums">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h4 className="text-sm font-serif font-medium text-[#111111] truncate">
                             AST Handmade Macramé Belt
                           </h4>
-                          <span className="text-xs font-bold text-soft-black shrink-0">
+                          <span className="text-base font-serif font-semibold text-[#111111] shrink-0">
                             {currency}{totalPrice.toLocaleString()}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] text-dark-charcoal/75 mt-1">
-                          <span>Color: <strong className="font-semibold text-soft-black">{activeColor}</strong></span>
-                          <span>•</span>
-                          <span>Size: <strong className="font-semibold text-soft-black">{activeSize}</strong></span>
-                          <span>•</span>
-                          <span>Qty: <strong className="font-semibold text-soft-black">{quantity} Pc{quantity > 1 ? 's' : ''}</strong></span>
-                        </div>
-                        <div className="flex items-center justify-between text-[10.5px] sm:text-[11px] text-dark-charcoal/70 mt-1.5 pt-1.5">
-                          <span className="flex items-center gap-1">
-                            <Truck className="w-3 h-3 text-dark-charcoal/60" />
-                            <span>{carrierName}:</span>
-                          </span>
-                          <span className="font-semibold text-soft-black">
+                        <p className="text-xs text-[#555558] mt-1">
+                          {activeColor} - Size {activeSize} - {quantity} pc{quantity > 1 ? 's' : ''}
+                        </p>
+                        <div className="flex items-center justify-between text-xs text-[#555558] mt-1.5">
+                          <span>{carrierName}</span>
+                          <span className="font-medium text-[#111111]">
                             {currency}{shippingCost.toLocaleString()}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    {/* 100% Sample Rebate Banner */}
-                    <div className="mt-2.5 pt-2 flex items-center justify-between text-[10px] sm:text-[10.5px] bg-[#F6F6F7] text-soft-black px-2.5 py-1.5 rounded-lg">
-                      <span className="font-semibold">100% Sample Rebate</span>
-                      <span className="text-dark-charcoal/70">Credited back on bulk order PO</span>
+                    {/* 100% Sample Rebate Note */}
+                    <div className="mt-3 flex items-center justify-between gap-2 text-xs bg-white text-[#111111] px-3 py-2 rounded-xl">
+                      <span className="font-medium text-[#131E33]">100% Sample rebate</span>
+                      <span className="text-[#555558]">Credited toward first bulk order</span>
                     </div>
                   </div>
 
                   {/* Card 2: Form Container Card */}
-                  <div className="bg-[#F6F6F7] rounded-2xl p-4 sm:p-5 shadow-none">
-                    <h3 className="text-xs sm:text-sm font-serif font-bold text-soft-black mb-3">
-                      Shipping & Contact Details
+                  <div className="bg-[#FAF8F5] rounded-2xl p-4 sm:p-5">
+                    <h3 className="text-sm sm:text-base font-serif font-medium text-[#111111] mb-4">
+                      Shipping &amp; Contact Details
                     </h3>
                     
-                    <form onSubmit={handleSubmit} className="space-y-3">
+                    <form onSubmit={handleSubmit} className="space-y-3.5">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-dark-charcoal/75 mb-1">
-                          Full Name *
+                        <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                          Full name <span className="text-[#C85A32]">*</span>
                         </label>
                         <input 
                           type="text" 
                           name="name" 
-                          className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all placeholder:text-dark-charcoal/40 text-soft-black" 
-                          placeholder="Your Name" 
+                          className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 placeholder:text-[#71717A]" 
+                          placeholder="Your name" 
                           required 
                         />
                       </div>
                       
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-dark-charcoal/75 mb-1">
-                          Phone Number *
+                        <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                          Phone number <span className="text-[#C85A32]">*</span>
                         </label>
                         <div className="flex gap-2">
                           <select
                             value={selectedCountryCode}
                             onChange={(e) => setSelectedCountryCode(e.target.value)}
-                            className="w-[110px] sm:w-[125px] bg-white rounded-xl px-2.5 py-2.5 md:py-3 text-base md:text-sm font-medium text-soft-black shrink-0 focus:outline-none focus:bg-[#EEEEF0] transition-all cursor-pointer"
+                            className="w-[104px] sm:w-[116px] bg-white rounded-xl px-3 py-2.5 md:py-3 text-sm font-medium text-[#111111] shrink-0 focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 cursor-pointer tabular-nums"
                           >
                             {Object.entries(popularCountries).map(([code, c]) => (
-                              <option key={code} value={code}>{getFlagEmoji(code)} {c.dialCode}</option>
+                              <option key={code} value={code}>{code} {c.dialCode}</option>
                             ))}
                           </select>
                           <input 
                             type="tel" 
                             name="phone" 
-                            className="flex-1 min-w-0 bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all placeholder:text-dark-charcoal/40 text-soft-black" 
-                            placeholder="Phone Number" 
+                            className="flex-1 min-w-0 bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 placeholder:text-[#71717A] tabular-nums" 
+                            placeholder="Phone number" 
                             required 
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                          <label className="block text-[11px] font-bold uppercase tracking-wider text-dark-charcoal/75 mb-1">
-                            Work Email *
+                          <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                            Work email <span className="text-[#C85A32]">*</span>
                           </label>
                           <input 
                             type="email" 
                             name="email" 
-                            className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all placeholder:text-dark-charcoal/40 text-soft-black" 
+                            className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 placeholder:text-[#71717A]" 
                             placeholder="brand@example.com" 
                             required
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold uppercase tracking-wider text-dark-charcoal/75 mb-1">
-                            Brand / Company *
+                          <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                            Brand or company <span className="text-[#C85A32]">*</span>
                           </label>
                           <input 
                             type="text" 
                             name="company" 
-                            className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all placeholder:text-dark-charcoal/40 text-soft-black" 
-                            placeholder="Brand or Studio Name" 
+                            className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 placeholder:text-[#71717A]" 
+                            placeholder="Brand or studio name" 
                             required
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-dark-charcoal/75 mb-1">
-                          Country & City *
+                        <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                          Country &amp; city <span className="text-[#C85A32]">*</span>
                         </label>
                         <div className="flex gap-2">
                           <input type="hidden" name="country" value={popularCountries[selectedCountryCode]?.name || selectedCountryCode} />
@@ -406,7 +389,7 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
                               setSelectedCountryCode(e.target.value);
                               setSelectedCity('');
                             }}
-                            className="w-1/2 bg-white rounded-xl px-3 py-2.5 md:py-3 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all text-soft-black cursor-pointer truncate" 
+                            className="w-1/2 bg-white rounded-xl px-3 py-2.5 md:py-3 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 cursor-pointer truncate" 
                             required 
                           >
                             {Object.entries(popularCountries).map(([code, c]) => (
@@ -418,10 +401,10 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
                             name="city" 
                             value={selectedCity}
                             onChange={(e) => setSelectedCity(e.target.value)}
-                            className="w-1/2 bg-white rounded-xl px-3 py-2.5 md:py-3 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all text-soft-black cursor-pointer truncate" 
+                            className="w-1/2 bg-white rounded-xl px-3 py-2.5 md:py-3 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 cursor-pointer truncate" 
                             required
                           >
-                            <option value="" disabled>Select City</option>
+                            <option value="" disabled>Select city</option>
                             {popularCountries[selectedCountryCode]?.cities.map(city => (
                               <option key={city} value={city}>{city}</option>
                             ))}
@@ -430,45 +413,45 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
                       </div>
 
                       {selectedCountryCode === 'OTHER' || selectedCity === 'Other' ? (
-                        <p className="text-[10px] md:text-xs text-[#131E33] italic font-medium -mt-1 pl-1">
-                          * Please specify your full city and country in the address field below.
+                        <p className="text-xs text-[#131E33] pl-0.5">
+                          Specify your full city and country in the address field below.
                         </p>
                       ) : null}
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-dark-charcoal/75 mb-1">
-                          Delivery Address *
+                        <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                          Delivery address <span className="text-[#C85A32]">*</span>
                         </label>
                         <input 
                           type="text" 
                           name="address" 
-                          className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all placeholder:text-dark-charcoal/40 text-soft-black" 
-                          placeholder="House/Building, Street, Postal Code" 
+                          className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 placeholder:text-[#71717A]" 
+                          placeholder="House/building, street, postal code" 
                           required 
                         />
                       </div>
                       
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-dark-charcoal/75 mb-1">
-                          Evaluation Note <span className="text-dark-charcoal/40 font-normal normal-case">(Optional)</span>
+                        <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                          Evaluation note <span className="text-[#71717A] font-normal">(optional)</span>
                         </label>
                         <textarea 
                           name="message"
-                          rows="2" 
-                          className="w-full bg-white rounded-xl px-3.5 py-2 md:py-2.5 text-base md:text-sm font-medium focus:outline-none focus:bg-[#EEEEF0] transition-all placeholder:text-dark-charcoal/40 text-soft-black resize-none" 
-                          placeholder="Custom dimensions, Pantone color matching, or specific packaging requests..."
+                          rows={3} 
+                          className="w-full bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 placeholder:text-[#71717A] resize-none" 
+                          placeholder="Custom dimensions, Pantone color matching, or packaging notes"
                         ></textarea>
                       </div>
 
-                      <p className="text-[10.5px] md:text-xs text-dark-charcoal/65 font-medium italic leading-relaxed pt-1">
-                        * Standard shipping charge {currency}{shippingCost.toLocaleString(undefined, {maximumFractionDigits: 2})} via {carrierName} for {orderDetails?.userCountry || 'your delivery location'}.
+                      <p className="text-xs text-[#555558] leading-relaxed tabular-nums">
+                        Standard shipping charge {currency}{shippingCost.toLocaleString(undefined, {maximumFractionDigits: 2})} via {carrierName} for {orderDetails?.userCountry || 'your delivery location'}.
                       </p>
                       
                       {/* Price Row & Submit CTA */}
-                      <div className="pt-3">
-                        <div className="flex justify-between items-center mb-3.5">
-                          <span className="text-sm md:text-base font-bold text-soft-black">Total to pay:</span>
-                          <span className="text-lg md:text-xl font-bold text-[#131E33]">
+                      <div className="pt-2">
+                        <div className="flex justify-between items-baseline mb-4 tabular-nums">
+                          <span className="text-sm font-medium text-[#555558]">Total to pay</span>
+                          <span className="text-xl md:text-2xl font-serif font-semibold text-[#111111]">
                             {currency}{grandTotal.toLocaleString()}
                           </span>
                         </div>
@@ -476,16 +459,14 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
                         <button 
                           type="submit" 
                           disabled={isSubmitting} 
-                          className="relative overflow-hidden group w-full bg-[#131E33] hover:bg-[#1C2841] text-white px-4 py-3.5 text-xs font-bold uppercase tracking-wider rounded-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                          className="w-full flex items-center justify-center gap-2 bg-[#131E33] hover:bg-[#1C2841] text-white px-4 py-3.5 text-xs sm:text-sm font-medium rounded-xl transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                         >
-                          <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                          <span className="relative z-10 transition-all duration-300 group-hover:tracking-[0.18em]">
-                            {isSubmitting ? 'Processing Order...' : 'Place Order'}
-                          </span>
+                          <span>{isSubmitting ? 'Processing order...' : 'Place sample order'}</span>
+                          {!isSubmitting && <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />}
                         </button>
 
                         {/* Accepted Payment Methods */}
-                        <div className="mt-3 flex flex-col items-center justify-center select-none">
+                        <div className="mt-4 flex flex-col items-center justify-center select-none">
                           <img 
                             src={paymentsImg} 
                             alt="Accepted Payment Options" 
@@ -493,18 +474,10 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
                           />
                         </div>
 
-                        {/* Trust & Security Footnote */}
-                        <div className="mt-2.5 flex items-center justify-center gap-2 text-[10px] text-dark-charcoal/70 select-none">
-                          <div className="flex items-center gap-1 font-medium">
-                            <Lock className="w-3 h-3 text-emerald-700 shrink-0" />
-                            <span>256-bit SSL Encrypted</span>
-                          </div>
-                          <span className="text-stone-300">|</span>
-                          <div className="flex items-center gap-1 font-medium">
-                            <ShieldCheck className="w-3 h-3 text-[#1C2841] shrink-0" />
-                            <span>Direct Workshop Dispatch</span>
-                          </div>
-                        </div>
+                        {/* Quiet Security Note */}
+                        <p className="mt-2.5 text-center text-[11px] text-[#555558]">
+                          256-bit SSL encrypted - Direct workshop dispatch
+                        </p>
                       </div>
                     </form>
                   </div>

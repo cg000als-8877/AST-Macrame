@@ -1,20 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Plus, Minus, X, ZoomIn, ZoomOut, RotateCcw, Info, Heart, ShoppingBag, AlignLeft, Layers, SlidersHorizontal, Ruler, Tag, Zap, Truck, ShieldCheck } from 'lucide-react';
+import { Plus, Minus, X, ArrowRight } from 'lucide-react';
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 
 import { useCartWishlist, calculateTierPriceBDT } from '../context/CartWishlistContext';
 import { PRODUCTS, calculateAdultTierPriceBDT, calculateKidsTierPriceBDT } from '../data/products';
 
 const Accordion = ({ title, isOpen, onClick, children }) => (
-  <div className="bg-[#F6F6F7] rounded-2xl mb-3 last:mb-0 overflow-hidden p-4 sm:p-5 transition-all">
+  <div className="bg-[#FAF8F5] rounded-2xl mb-3 last:mb-0 overflow-hidden p-4 sm:p-5">
     <button 
+      type="button"
       onClick={onClick}
       className="w-full flex justify-between items-center text-left cursor-pointer group select-none"
     >
-      <span className="font-serif text-sm sm:text-base md:text-lg text-soft-black font-semibold group-hover:text-[#131E33] transition-colors">{title}</span>
-      {isOpen ? <Minus className="w-4 h-4 md:w-5 md:h-5 text-soft-black/50" /> : <Plus className="w-4 h-4 md:w-5 md:h-5 text-soft-black/50" />}
+      <span className="font-serif text-sm sm:text-base md:text-lg text-[#111111] font-medium group-hover:text-[#131E33] transition-colors duration-200">{title}</span>
+      {isOpen ? <Minus className="w-4 h-4 text-[#555558]" strokeWidth={1.5} /> : <Plus className="w-4 h-4 text-[#555558]" strokeWidth={1.5} />}
     </button>
     <AnimatePresence>
       {isOpen && (
@@ -22,9 +23,10 @@ const Accordion = ({ title, isOpen, onClick, children }) => (
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
-          <div className="pt-3.5 text-dark-charcoal/80 font-light text-xs sm:text-sm">
+          <div className="pt-3.5 text-[#555558] text-xs sm:text-sm leading-relaxed">
             {children}
           </div>
         </motion.div>
@@ -298,13 +300,13 @@ const SampleOrder = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-3 sm:gap-y-5 lg:gap-y-0 lg:gap-x-10 items-start mb-4 sm:mb-6 lg:mb-8">
           
           <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0.9 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
             className="relative px-0 lg:px-0 lg:col-span-7"
           >
             {/* Mobile Product Gallery */}
-            <div className="lg:hidden w-full px-[2px] pt-[2px] mb-2 sm:mb-4">
+            <div className="lg:hidden w-full px-0 pt-0 mb-3 sm:mb-4">
               <div className="relative w-full overflow-hidden">
                 <div 
                   ref={scrollRef}
@@ -318,7 +320,7 @@ const SampleOrder = () => {
                   {allColorGalleryItems.map((item, idx) => (
                     <div 
                       key={idx} 
-                      className="relative w-full min-w-full shrink-0 aspect-square bg-stone/15 overflow-hidden snap-start snap-always rounded-none select-none"
+                      className="relative w-full min-w-full shrink-0 aspect-square bg-[#FAF8F5] overflow-hidden snap-start snap-always rounded-none select-none"
                       style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
                     >
                       <img 
@@ -333,32 +335,32 @@ const SampleOrder = () => {
                   ))}
                 </div>
 
-                {/* Zoom Icon (Mobile) */}
-                <div className="absolute bottom-2.5 right-2.5 pointer-events-none flex items-center gap-1 bg-black/60 backdrop-blur-md text-white text-[9px] px-2 py-0.5 rounded-full font-medium tracking-wider shadow-sm z-10">
-                  <ZoomIn className="w-3 h-3 stroke-[2]" />
-                  <span>Tap to zoom</span>
+                {/* Zoom Hint (Mobile) */}
+                <div className="absolute bottom-3 right-3 pointer-events-none bg-black/60 text-white text-[11px] px-2.5 py-1 rounded font-medium z-10">
+                  Tap to zoom
                 </div>
               </div>
 
               {/* Thumbnails Underneath Product Image */}
-              <div className="flex gap-1.5 sm:gap-2 mt-2 w-full overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex gap-1.5 sm:gap-2 mt-2 px-3 w-full overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {images.map((img, idx) => {
                   const isActive = currentSubIndex === idx;
                   return (
                     <button
+                      type="button"
                       key={idx}
                       onClick={() => scrollToSubIndex(idx)}
-                      className={`relative aspect-square w-[calc((100%-5*0.375rem)/6)] shrink-0 overflow-hidden transition-all duration-300 rounded-[4px] cursor-pointer ${
+                      className={`relative aspect-square w-[calc((100%-5*0.375rem)/6)] shrink-0 overflow-hidden transition-opacity duration-200 rounded-none cursor-pointer ${
                         isActive
                           ? 'opacity-100'
-                          : 'opacity-50 hover:opacity-100'
+                          : 'opacity-45 hover:opacity-100'
                       }`}
                       aria-label={`Select product image ${idx + 1}`}
                     >
                       <img 
                         src={img} 
                         alt={`Thumbnail ${idx + 1}`} 
-                        className="w-full h-full object-cover object-center rounded-[4px]"
+                        className="w-full h-full object-cover object-center"
                       />
                     </button>
                   );
@@ -369,20 +371,20 @@ const SampleOrder = () => {
             {/* Desktop 2-Column Grid */}
             <div className="hidden lg:grid grid-cols-2 gap-4">
               {images.map((img, idx) => (
-                <div key={idx} className="relative w-full aspect-square bg-stone/10 overflow-hidden group rounded-none">
+                <div key={idx} className="relative w-full aspect-square bg-[#FAF8F5] overflow-hidden group rounded-none">
                   <motion.img 
                     key={selectedColor + idx}
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 0.7 }}
                     animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.25 }}
                     src={img} 
                     alt={`Macrame Belt ${selectedColor} view ${idx + 1}`} 
                     onClick={() => setLightboxImage(img)}
-                    className="absolute inset-0 w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 cursor-zoom-in"
+                    className="absolute inset-0 w-full h-full object-cover object-center hover:scale-[1.03] transition-transform duration-500 cursor-zoom-in"
                   />
                   {idx === 0 && (
-                    <div className="absolute bottom-4 left-4 pointer-events-none mix-blend-difference text-white z-10 opacity-70 group-hover:opacity-100 transition-opacity">
-                      <ZoomIn className="w-6 h-6 stroke-[1.5]" />
+                    <div className="absolute bottom-3 left-3 pointer-events-none bg-black/60 text-white text-[11px] px-2.5 py-1 rounded font-medium z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      Click to zoom
                     </div>
                   )}
                 </div>
@@ -391,26 +393,26 @@ const SampleOrder = () => {
           </motion.div>
           
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0.9, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex flex-col px-2.5 sm:px-4 lg:px-0 lg:pt-0 lg:col-span-5"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col px-4 sm:px-6 lg:px-0 lg:pt-0 lg:col-span-5"
           >
             {/* Header / Title */}
-            <h1 className="text-2xl lg:text-3xl font-serif text-soft-black mb-1 md:mb-2 mt-0 lg:mt-0 font-medium">{activeProduct.title}</h1>
-            <p className="text-xs md:text-sm font-light italic text-dark-charcoal/80 mb-2 md:mb-3 leading-relaxed">
+            <p className="text-xs font-sans font-medium text-[#C85A32] mb-1.5">{activeProduct.subtitle}</p>
+            <h1 className="text-lg sm:text-xl lg:text-2xl font-serif text-[#111111] mb-2 font-medium">{activeProduct.title}</h1>
+            <p className="text-xs sm:text-sm text-[#555558] mb-5 leading-relaxed">
               {activeProduct.shortDesc}
             </p>
-            <p className="text-[10px] md:text-xs font-sans tracking-widest uppercase text-terracotta font-medium mb-2 md:mb-3">{activeProduct.subtitle}</p>
             
             {/* Price Display */}
-            <div className="mb-4 md:mb-5">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="text-2xl md:text-3xl font-serif text-soft-black font-semibold">
+            <div className="mb-5">
+              <div className="flex items-center gap-2.5 flex-wrap tabular-nums">
+                <span className="text-2xl md:text-3xl font-serif text-[#111111] font-semibold">
                   {currencySymbol}{Math.round(totalPriceLocal).toLocaleString()}
                 </span>
                 {quantity > 1 && (
-                  <span className="text-sm md:text-base line-through text-dark-charcoal/40 font-sans">
+                  <span className="text-sm md:text-base line-through text-[#71717A]">
                     {currencySymbol}{Math.round(regularPriceLocal).toLocaleString()}
                   </span>
                 )}
@@ -419,17 +421,17 @@ const SampleOrder = () => {
                   <button
                     type="button"
                     onClick={() => setQuantity(nextTierInfo.targetQty)}
-                    className="inline-flex items-center gap-1.5 bg-emerald-100 hover:bg-emerald-200/90 text-emerald-800 px-2.5 py-1 rounded text-[11px] md:text-xs font-bold tracking-tight transition-all cursor-pointer group"
-                    title={`Click to select ${nextTierInfo.targetQty} belts & save`}
+                    className="inline-flex items-center gap-1.5 bg-[#FAF2EE] hover:bg-[#F4E6DF] text-[#C85A32] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 cursor-pointer"
+                    title={`Select ${nextTierInfo.targetQty} belts to unlock tier pricing`}
                   >
-                    <Tag className="w-3.5 h-3.5 text-emerald-700 group-hover:scale-110 transition-transform shrink-0" />
                     <span>
-                      Buy {nextTierInfo.targetQty} for {currencySymbol}{Math.round(nextTierInfo.priceBDT * exchangeRate).toLocaleString()} <span className="font-semibold text-emerald-700/90">(Save {currencySymbol}{Math.round(nextTierInfo.saveBDT * exchangeRate).toLocaleString()})</span> &rarr;
+                      Buy {nextTierInfo.targetQty} for {currencySymbol}{Math.round(nextTierInfo.priceBDT * exchangeRate).toLocaleString()} (Save {currencySymbol}{Math.round(nextTierInfo.saveBDT * exchangeRate).toLocaleString()})
                     </span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
                   </button>
                 ) : (
                   savingsBDT > 0 && (
-                    <span className="text-[11px] font-bold text-white bg-emerald-700 px-2.5 py-0.5 rounded shadow-xs">
+                    <span className="text-xs font-medium text-[#C85A32] bg-[#FAF2EE] px-2.5 py-1 rounded-lg">
                       Save {currencySymbol}{Math.round(savingsLocal).toLocaleString()}
                     </span>
                   )
@@ -438,14 +440,14 @@ const SampleOrder = () => {
             </div>
 
             {/* Color & Size Selector Row (Side-by-side) */}
-            <div className="flex flex-row justify-start items-end gap-3 sm:gap-5 md:gap-6 w-full mb-4 md:mb-5">
+            <div className="flex flex-wrap sm:flex-nowrap justify-start items-end gap-6 sm:gap-8 w-full mb-5">
               
               {/* Color Selection */}
               <div>
-                <span className="block text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black mb-2">
-                  Color: <span className="font-semibold text-terracotta">{selectedColor}</span>
+                <span className="block text-xs font-medium text-[#111111] mb-2.5">
+                  Color - <span className="text-[#555558] font-normal">{selectedColor}</span>
                 </span>
-                <div className="flex flex-nowrap gap-1.5 sm:gap-2">
+                <div className="flex flex-nowrap gap-2">
                   {colors.map((color) => {
                     const isSelected = selectedColor === color.name;
                     return (
@@ -453,40 +455,37 @@ const SampleOrder = () => {
                         key={color.name}
                         type="button"
                         onClick={() => handleColorChange(color.name)}
-                        className={`w-9 h-9 md:w-10 md:h-10 rounded-full p-[2px] transition-all duration-200 shrink-0 cursor-pointer ${
+                        className={`w-9 h-9 md:w-10 md:h-10 rounded-full transition-opacity duration-200 shrink-0 cursor-pointer ${
                           isSelected 
-                            ? 'border-[1.5px] border-soft-black scale-105' 
-                            : 'border-[1.5px] border-transparent opacity-65 hover:opacity-100'
+                            ? 'bg-[#111111] p-[2px]' 
+                            : 'p-[2px] opacity-65 hover:opacity-100'
                         }`}
                         aria-label={`Select ${color.name}`}
                       >
-                        <div className="w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                        <span className={isSelected ? 'block w-full h-full rounded-full bg-white p-[1.5px]' : 'block w-full h-full rounded-full'}>
+                          <span className="block w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                        </span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Divider Line */}
-              <div className="w-[1px] h-9 md:h-10 bg-gradient-to-b from-transparent via-stone/30 to-transparent mb-0.5 shrink-0" />
-
               {/* Size Selection */}
               <div>
-                <div className="flex items-center gap-1.5 sm:gap-2 mb-2">
-                  <span className="text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black shrink-0">
-                    Size: <span className="font-semibold text-terracotta">{selectedSize}</span>
+                <div className="flex items-center gap-3 mb-2.5">
+                  <span className="text-xs font-medium text-[#111111] shrink-0">
+                    Size - <span className="text-[#555558] font-normal">{selectedSize}</span>
                   </span>
-                  <span className="text-stone-300 text-xs shrink-0">•</span>
                   <button 
                     type="button"
                     onClick={() => setIsSizeGuideOpen(true)}
-                    className="flex items-center gap-1 text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black/80 hover:text-soft-black transition-colors cursor-pointer shrink-0"
+                    className="text-xs font-medium text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer shrink-0 underline underline-offset-4"
                   >
-                    <Ruler className="w-3.5 h-3.5 text-terracotta shrink-0" />
-                    <span className="underline underline-offset-4">Size Guide</span>
+                    Size guide
                   </button>
                 </div>
-                <div className="flex flex-nowrap gap-1.5 sm:gap-2">
+                <div className="flex flex-nowrap gap-2">
                   {activeProduct.sizes.map((s) => {
                     const isSelected = selectedSize === s;
                     return (
@@ -494,10 +493,10 @@ const SampleOrder = () => {
                         key={s}
                         type="button"
                         onClick={() => handleSizeChange(s)}
-                        className={`w-9 h-9 md:w-10 md:h-10 rounded text-center font-bold text-xs md:text-sm transition-all cursor-pointer flex items-center justify-center ${
+                        className={`w-9 h-9 md:w-10 md:h-10 rounded-lg text-center font-medium text-xs md:text-sm transition-colors duration-200 cursor-pointer flex items-center justify-center ${
                           isSelected
-                            ? 'bg-soft-black text-white'
-                            : 'bg-[#F6F6F7] text-soft-black'
+                            ? 'bg-[#131E33] text-white'
+                            : 'bg-[#FAF8F5] text-[#111111] hover:bg-[#EAE7E1]'
                         }`}
                       >
                         {s}
@@ -510,29 +509,29 @@ const SampleOrder = () => {
             </div>
 
             {/* Action Buttons: Quantity Stepper (Left) + Add to Cart Button (Right) */}
-            <div className="flex items-center gap-2 sm:gap-3 w-full mb-3 md:mb-4">
+            <div className="flex items-center gap-3 w-full mb-4">
               {/* Quantity Stepper */}
-              <div className="flex items-center h-12 md:h-[52px] bg-white rounded-xl px-2 shrink-0">
+              <div className="flex items-center h-12 md:h-[52px] bg-[#FAF8F5] rounded-xl px-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => handleQuantityUpdate(quantity - 1)}
                   disabled={quantity <= 1}
-                  className="w-8 md:w-9 h-full text-soft-black hover:text-[#131E33] active:scale-90 font-bold flex items-center justify-center transition-all disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer shrink-0"
+                  className="w-8 md:w-9 h-full text-[#111111] hover:text-[#C85A32] flex items-center justify-center transition-colors duration-200 disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer shrink-0"
                   aria-label="Decrease quantity"
                 >
-                  <Minus className="w-3.5 h-3.5 stroke-[2.2]" />
+                  <Minus className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </button>
-                <div className="w-8 md:w-10 text-center font-bold text-sm text-soft-black select-none">
+                <div className="w-8 md:w-10 text-center font-medium text-sm text-[#111111] tabular-nums select-none">
                   {quantity}
                 </div>
                 <button
                   type="button"
                   onClick={() => handleQuantityUpdate(quantity + 1)}
                   disabled={quantity >= 20}
-                  className="w-8 md:w-9 h-full text-soft-black hover:text-[#131E33] active:scale-90 font-bold flex items-center justify-center transition-all disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer shrink-0"
+                  className="w-8 md:w-9 h-full text-[#111111] hover:text-[#C85A32] flex items-center justify-center transition-colors duration-200 disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer shrink-0"
                   aria-label="Increase quantity"
                 >
-                  <Plus className="w-3.5 h-3.5 stroke-[2.2]" />
+                  <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </button>
               </div>
 
@@ -540,117 +539,99 @@ const SampleOrder = () => {
               <button 
                 type="button"
                 onClick={handleAddToCart}
-                className="relative overflow-hidden group flex-1 h-12 md:h-[52px] flex items-center justify-center gap-2 md:gap-2.5 bg-soft-black text-white px-4 md:px-6 text-xs font-bold uppercase tracking-[0.18em] rounded-xl hover:bg-[#131E33] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-300 cursor-pointer"
+                className="flex-1 h-12 md:h-[52px] flex items-center justify-center gap-2 bg-[#131E33] text-white px-5 md:px-6 text-xs sm:text-sm font-medium rounded-xl hover:bg-[#1C2841] transition-colors duration-200 cursor-pointer"
               >
-                {/* Shimmer Light Sweep on Hover */}
-                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                <ShoppingBag className="w-4 h-4 text-white transition-transform duration-300 group-hover:scale-110 shrink-0 relative z-10" />
-                <span className="relative z-10 whitespace-nowrap transition-all duration-300 group-hover:tracking-[0.22em]">ADD TO CART</span>
+                <span>Add to cart</span>
+                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               </button>
             </div>
 
             {/* Shipping Status & Sample Order Policy Link */}
-            <div className="flex flex-col items-center gap-1.5 mb-6 md:mb-8 text-center select-none">
-              <p className="text-[10px] md:text-xs font-semibold text-soft-black/80 tracking-wide">
-                ✈️ {currentShipping.carrier} to {userCountry} ({currentShipping.transit}): {currencySymbol}{currentShipping.costLocal.toFixed(2)}
+            <div className="flex flex-col items-center gap-1.5 mb-6 md:mb-8 text-center">
+              <p className="text-xs font-medium text-[#555558] tabular-nums">
+                {currentShipping.carrier} to {userCountry} ({currentShipping.transit}) - {currencySymbol}{currentShipping.costLocal.toFixed(2)}
               </p>
 
               <button 
                 type="button"
                 onClick={() => setIsSamplePolicyOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 text-[10px] md:text-[11px] font-bold tracking-wider uppercase text-soft-black/80 hover:text-soft-black transition-colors cursor-pointer"
+                className="text-xs font-medium text-[#131E33] hover:text-[#C85A32] transition-colors duration-200 cursor-pointer underline underline-offset-4"
               >
-                <Info className="w-3.5 h-3.5 stroke-[2.2] text-terracotta" />
-                <span className="underline underline-offset-4">Sample Order Policy</span>
+                Sample order policy
               </button>
             </div>
 
             {/* Expandable Accordions */}
             <div className="space-y-3 mb-0">
               <Accordion 
-                title={
-                  <div className="flex items-center gap-2.5">
-                    <AlignLeft className="w-4 h-4 text-terracotta shrink-0" />
-                    <span>Description</span>
-                  </div>
-                } 
+                title="Description" 
                 isOpen={!!openAccordions['description']} 
                 onClick={() => toggleAccordion('description')}
               >
-                <div className="space-y-2.5 leading-relaxed font-light">
+                <div className="space-y-2.5 leading-relaxed text-[#555558]">
                   <p>
                     Expertly hand-knotted by skilled Bangladeshi artisans using 100% premium cotton cord. Designed to adapt naturally to your waist without the stiff discomfort of traditional belts, finished with a heavy-duty, anti-rust zinc-alloy buckle.
                   </p>
                   <p>
-                    Whether paired with denim, chinos, or casual ethnic wear, it adds a textured, minimalist statement to your everyday wardrobe.
+                    Whether paired with denim, chinos, or casual ethnic wear, it adds a textured, quiet finish to your everyday wardrobe.
                   </p>
                 </div>
               </Accordion>
 
               <Accordion 
-                title={
-                  <div className="flex items-center gap-2.5">
-                    <Layers className="w-4 h-4 text-terracotta shrink-0" />
-                    <span>Materials & Specifications</span>
-                  </div>
-                } 
+                title="Materials & Specifications" 
                 isOpen={!!openAccordions['materials']} 
                 onClick={() => toggleAccordion('materials')}
               >
                 <div className="space-y-2.5 pt-0.5">
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                    <span className="font-semibold text-soft-black shrink-0 sm:w-24">Cord:</span>
-                    <span className="text-dark-charcoal/80 font-light">100% natural, eco-friendly high-grade braided cotton</span>
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-24">Cord</span>
+                    <span className="text-[#555558]">100% natural, eco-friendly high-grade braided cotton</span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                    <span className="font-semibold text-soft-black shrink-0 sm:w-24">Hardware:</span>
-                    <span className="text-dark-charcoal/80 font-light">Rust-resistant metal pin buckle with matte brushed finish</span>
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-24">Hardware</span>
+                    <span className="text-[#555558]">Rust-resistant metal pin buckle with matte brushed finish</span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                    <span className="font-semibold text-soft-black shrink-0 sm:w-24">Width:</span>
-                    <span className="text-dark-charcoal/80 font-light">{activeProduct.sizeGuide?.width || '1.5"'} perfectly fits standard pant & denim loops</span>
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-24">Width</span>
+                    <span className="text-[#555558]">{activeProduct.sizeGuide?.width || '1.5"'} fits standard trouser & denim loops</span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                    <span className="font-semibold text-soft-black shrink-0 sm:w-24">Flexibility:</span>
-                    <span className="text-dark-charcoal/80 font-light">Micro-adjustable weave - fasten the buckle prong at any point along the belt for a custom fit</span>
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-24">Flexibility</span>
+                    <span className="text-[#555558]">Micro-adjustable weave - fasten the buckle prong at any point along the belt</span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                    <span className="font-semibold text-soft-black shrink-0 sm:w-24">Origin:</span>
-                    <span className="text-dark-charcoal/80 font-light">Proudly handcrafted in Bangladesh</span>
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-24">Origin</span>
+                    <span className="text-[#555558]">Handcrafted in Bangladesh</span>
                   </div>
                 </div>
               </Accordion>
 
               <Accordion 
-                title={
-                  <div className="flex items-center gap-2.5">
-                    <SlidersHorizontal className="w-4 h-4 text-terracotta shrink-0" />
-                    <span>Customization & OEM Capabilities</span>
-                  </div>
-                } 
+                title="Customization & OEM Capabilities" 
                 isOpen={!!openAccordions['custom']} 
                 onClick={() => toggleAccordion('custom')}
               >
                 <div className="space-y-3 pt-0.5">
-                  <p className="leading-relaxed text-dark-charcoal/80 font-light">
-                    Our workshop provides complete OEM/ODM manufacturing and private-label customization for brands, boutiques, and corporate buyers:
+                  <p className="leading-relaxed text-[#555558]">
+                    Our workshop provides full OEM/ODM manufacturing and private-label customization for brands, boutiques, and corporate buyers:
                   </p>
                   <div className="space-y-2.5 pt-0.5">
                     <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                      <span className="font-semibold text-soft-black shrink-0 sm:w-38">Bespoke Colorways:</span>
-                      <span className="text-dark-charcoal/80 font-light">Pantone-accurate color dyeing, multi-tone weave patterns, and seasonal palette runs.</span>
+                      <span className="font-medium text-[#111111] shrink-0 sm:w-38">Bespoke Colorways</span>
+                      <span className="text-[#555558]">Pantone-accurate color dyeing, multi-tone weave patterns, and seasonal palette runs.</span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                      <span className="font-semibold text-soft-black shrink-0 sm:w-38">Hardware & Logo:</span>
-                      <span className="text-dark-charcoal/80 font-light">Custom buckle finishes (Matte Black, Antique Brass, Brushed Nickel, Gunmetal) with laser-engraved brand logos.</span>
+                      <span className="font-medium text-[#111111] shrink-0 sm:w-38">Hardware & Logo</span>
+                      <span className="text-[#555558]">Custom buckle finishes (Matte Black, Antique Brass, Brushed Nickel, Gunmetal) with laser-engraved brand logos.</span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                      <span className="font-semibold text-soft-black shrink-0 sm:w-38">Custom Dimensions:</span>
-                      <span className="text-dark-charcoal/80 font-light">Tailored widths (3.0 cm to 5.0 cm) and extended waist size gradings tailored to your demographic.</span>
+                      <span className="font-medium text-[#111111] shrink-0 sm:w-38">Custom Dimensions</span>
+                      <span className="text-[#555558]">Tailored widths (3.0 cm to 5.0 cm) and extended waist size gradings tailored to your market.</span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                      <span className="font-semibold text-soft-black shrink-0 sm:w-38">Private Label & Pack:</span>
-                      <span className="text-dark-charcoal/80 font-light">Custom woven brand tags, embossed kraft gift boxes, organic cotton dust pouches, and retail-ready barcode hangtags.</span>
+                      <span className="font-medium text-[#111111] shrink-0 sm:w-38">Private Label & Pack</span>
+                      <span className="text-[#555558]">Custom woven brand tags, embossed kraft gift boxes, organic cotton dust pouches, and retail barcode hangtags.</span>
                     </div>
                   </div>
                 </div>
@@ -670,54 +651,57 @@ const SampleOrder = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsSizeGuideOpen(false)}
-              className="absolute inset-0 bg-soft-black/40 backdrop-blur-sm"
+              className="absolute inset-0 bg-soft-black/50 backdrop-blur-xs"
             />
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-white w-full max-w-sm p-6 relative z-10 shadow-2xl rounded-xl text-center"
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="bg-white w-full max-w-sm p-6 relative z-10 rounded-2xl text-center"
             >
               <button 
+                type="button"
                 onClick={() => setIsSizeGuideOpen(false)}
-                className="absolute top-4 right-4 text-soft-black/40 hover:text-soft-black transition-colors"
+                className="absolute top-4 right-4 p-1.5 rounded-lg text-[#555558] hover:text-[#111111] hover:bg-[#FAF8F5] transition-colors duration-200 cursor-pointer"
+                aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
               
-              <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-4 object-contain opacity-80" />
+              <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-3 object-contain opacity-80" />
               
-              <h2 className="text-xl font-serif text-soft-black mb-5">{activeProduct.sizeGuide?.title || 'Sizing Guide'}</h2>
+              <h2 className="text-xl font-serif font-medium text-[#111111] mb-4">{activeProduct.sizeGuide?.title || 'Sizing Guide'}</h2>
               
-              <div className="w-full bg-stone/5 rounded-xl overflow-hidden mb-4">
-                <div className="grid grid-cols-3 bg-stone/10 py-2">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-dark-charcoal">Size</span>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-dark-charcoal">Waist</span>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-dark-charcoal">Length</span>
+              <div className="w-full bg-[#FAF8F5] rounded-xl overflow-hidden mb-3 tabular-nums">
+                <div className="grid grid-cols-3 bg-[#EAE7E1] py-2.5 text-xs font-medium text-[#555558]">
+                  <span>Size</span>
+                  <span>Waist</span>
+                  <span>Length</span>
                 </div>
-                {(activeProduct.sizeGuide?.rows || []).map((row, idx, arr) => (
-                  <div key={row.size} className={`grid grid-cols-3 py-3 ${idx < arr.length - 1 ? '/50' : ''}`}>
-                    <span className="text-sm font-semibold text-soft-black">{row.size}</span>
-                    <span className="text-sm text-soft-black/80">{row.waist}</span>
-                    <span className="text-sm text-soft-black/80">{row.length}</span>
+                {(activeProduct.sizeGuide?.rows || []).map((row) => (
+                  <div key={row.size} className="grid grid-cols-3 py-2.5 text-sm">
+                    <span className="font-medium text-[#111111]">{row.size}</span>
+                    <span className="text-[#555558]">{row.waist}</span>
+                    <span className="text-[#555558]">{row.length}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex justify-between items-center px-4 py-3 bg-stone/5 rounded-xl mb-4">
-                 <span className="text-[10px] font-bold uppercase tracking-widest text-dark-charcoal">Belt Width</span>
-                 <span className="text-xs font-semibold text-soft-black">{activeProduct.sizeGuide?.width || '1.5"'}</span>
+              <div className="flex justify-between items-center px-4 py-3 bg-[#FAF8F5] rounded-xl mb-4 tabular-nums">
+                <span className="text-xs font-medium text-[#555558]">Belt width</span>
+                <span className="text-xs font-medium text-[#111111]">{activeProduct.sizeGuide?.width || '1.5"'}</span>
               </div>
               
-              <p className="italic font-light text-dark-charcoal/70 text-[11px] leading-relaxed px-2">
-                * Our macramé weave is naturally flexible, offering a slightly adjustable and comfortable fit.
+              <p className="text-[#555558] text-xs leading-relaxed px-2">
+                Our macramé weave is naturally flexible for a comfortable, pin-anywhere fit.
               </p>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
 
-      {/* Sample Policy Modal - Monochromatic Design */}
+      {/* Sample Policy Modal */}
       <AnimatePresence>
         {isSamplePolicyOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
@@ -726,86 +710,63 @@ const SampleOrder = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsSamplePolicyOpen(false)}
-              className="absolute inset-0 bg-soft-black/40 backdrop-blur-sm"
+              className="absolute inset-0 bg-soft-black/50 backdrop-blur-xs"
             />
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-white w-full max-w-md p-6 sm:p-7 relative z-10 shadow-2xl rounded-xl text-center max-h-[90vh] overflow-y-auto"
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="bg-white w-full max-w-md p-6 relative z-10 rounded-2xl text-center max-h-[90vh] overflow-y-auto"
             >
               <button 
+                type="button"
                 onClick={() => setIsSamplePolicyOpen(false)}
-                className="absolute top-4 right-4 text-soft-black/40 hover:text-soft-black transition-colors cursor-pointer p-1"
+                className="absolute top-4 right-4 p-1.5 rounded-lg text-[#555558] hover:text-[#111111] hover:bg-[#FAF8F5] transition-colors duration-200 cursor-pointer"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
 
-              <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-4 object-contain opacity-80" />
+              <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-3 object-contain opacity-80" />
               
-              <h2 className="text-xl font-serif text-soft-black mb-1 font-medium">Sample Order Policy</h2>
-              <p className="text-xs text-dark-charcoal/70 mb-5">
-                Commercial evaluation guidelines for brand buyers & partners.
+              <h2 className="text-xl font-serif text-[#111111] mb-1 font-medium">Sample Order Policy</h2>
+              <p className="text-xs text-[#555558] mb-5">
+                Commercial evaluation terms for brand buyers and partners.
               </p>
 
-              {/* Monochromatic Policy Sections */}
-              <div className="w-full bg-stone/5 rounded-xl p-4 sm:p-4.5 text-left space-y-3.5 mb-4">
-                
-                {/* 1. 100% Rebate */}
-                <div className="flex items-start gap-3">
-                  <Tag className="w-4 h-4 text-soft-black shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs font-bold text-soft-black uppercase tracking-wider block">100% Sample Rebate</span>
-                    <p className="text-xs text-dark-charcoal/80 leading-relaxed mt-0.5">
-                      The full sample purchase cost is credited back towards your first wholesale bulk order invoice.
-                    </p>
-                  </div>
+              <div className="space-y-2.5 text-left mb-4">
+                <div className="bg-[#FAF8F5] rounded-xl p-3.5">
+                  <span className="text-xs font-medium text-[#131E33] block mb-1">100% Sample rebate</span>
+                  <p className="text-xs text-[#555558] leading-relaxed">
+                    The full sample purchase cost is credited back towards your first wholesale bulk order invoice.
+                  </p>
                 </div>
 
-                <div className="w-full h-px bg-stone/15"></div>
-
-                {/* 2. Strategic Tiered Pricing */}
-                <div className="flex items-start gap-3">
-                  <Zap className="w-4 h-4 text-soft-black shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs font-bold text-soft-black uppercase tracking-wider block">Tiered Sample Pricing</span>
-                    <p className="text-xs text-dark-charcoal/80 leading-relaxed mt-0.5">
-                      1 pc {currencySymbol}{Math.round(850 * (exchangeRate || 1)).toLocaleString()} • 2 pcs {currencySymbol}{Math.round(1490 * (exchangeRate || 1)).toLocaleString()} (Save {currencySymbol}{Math.round(210 * (exchangeRate || 1)).toLocaleString()}) • 3 pcs {currencySymbol}{Math.round(2090 * (exchangeRate || 1)).toLocaleString()} • 5 pcs {currencySymbol}{Math.round(3150 * (exchangeRate || 1)).toLocaleString()}. Volume savings apply automatically.
-                    </p>
-                  </div>
+                <div className="bg-[#FAF8F5] rounded-xl p-3.5 tabular-nums">
+                  <span className="text-xs font-medium text-[#131E33] block mb-1">Tiered sample pricing</span>
+                  <p className="text-xs text-[#555558] leading-relaxed">
+                    1 pc {currencySymbol}{Math.round(850 * (exchangeRate || 1)).toLocaleString()} - 2 pcs {currencySymbol}{Math.round(1490 * (exchangeRate || 1)).toLocaleString()} - 3 pcs {currencySymbol}{Math.round(2090 * (exchangeRate || 1)).toLocaleString()} - 5 pcs {currencySymbol}{Math.round(3150 * (exchangeRate || 1)).toLocaleString()}. Volume savings apply automatically.
+                  </p>
                 </div>
 
-                <div className="w-full h-px bg-stone/15"></div>
-
-                {/* 3. Dispatch & Payment */}
-                <div className="flex items-start gap-3">
-                  <Truck className="w-4 h-4 text-soft-black shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs font-bold text-soft-black uppercase tracking-wider block">Delivery & Payment</span>
-                    <p className="text-xs text-dark-charcoal/80 leading-relaxed mt-0.5">
-                      Cash on Delivery (COD) nationwide in Bangladesh. Express courier dispatch for international destinations.
-                    </p>
-                  </div>
+                <div className="bg-[#FAF8F5] rounded-xl p-3.5">
+                  <span className="text-xs font-medium text-[#131E33] block mb-1">Delivery &amp; payment</span>
+                  <p className="text-xs text-[#555558] leading-relaxed">
+                    Cash on Delivery nationwide in Bangladesh. Express courier dispatch for international destinations.
+                  </p>
                 </div>
 
-                <div className="w-full h-px bg-stone/15"></div>
-
-                {/* 4. Quality Evaluation Terms */}
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="w-4 h-4 text-soft-black shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs font-bold text-soft-black uppercase tracking-wider block">Evaluation Terms</span>
-                    <p className="text-xs text-dark-charcoal/80 leading-relaxed mt-0.5">
-                      Samples are provided for physical quality inspection prior to volume manufacturing. Freight charges cover direct transit.
-                    </p>
-                  </div>
+                <div className="bg-[#FAF8F5] rounded-xl p-3.5">
+                  <span className="text-xs font-medium text-[#131E33] block mb-1">Evaluation terms</span>
+                  <p className="text-xs text-[#555558] leading-relaxed">
+                    Samples are provided for physical quality inspection prior to volume manufacturing.
+                  </p>
                 </div>
-
               </div>
               
-              <p className="italic font-light text-dark-charcoal/70 text-[11px] leading-relaxed px-2">
-                * Evaluate craftsmanship with complete confidence, knowing sample expenses are credited upon bulk PO confirmation.
+              <p className="text-[#555558] text-xs leading-relaxed px-2">
+                Evaluate weave, buckle weight, and dye accuracy before confirming your bulk order.
               </p>
             </motion.div>
           </div>
@@ -823,26 +784,28 @@ const SampleOrder = () => {
           >
             {/* Top Bar with Counter & Close */}
             <div className="w-full flex items-center justify-between px-2 sm:px-6 z-[120]">
-              <div className="text-white/75 text-xs sm:text-sm font-mono tracking-wider">
+              <div className="text-white/75 text-xs sm:text-sm font-mono tabular-nums">
                 {images.indexOf(lightboxImage) + 1} / {images.length}
               </div>
               <button 
+                type="button"
                 onClick={() => setLightboxImage(null)}
-                className="text-white/80 hover:text-white transition-all hover:scale-110 p-2 cursor-pointer bg-white/10 hover:bg-white/20 rounded-full"
+                className="text-white/80 hover:text-white transition-colors duration-200 p-2 cursor-pointer bg-white/10 hover:bg-white/20 rounded-lg"
                 aria-label="Close Preview"
               >
-                <X className="w-5 h-5 sm:w-6 sm:h-6" />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
 
             {/* Main Zoomable Image View */}
             <div className="relative flex items-center justify-center w-full flex-1 max-h-[70vh] sm:max-h-[75vh] md:max-h-[78vh] my-auto">
               <button 
+                type="button"
                 onClick={handlePrevImage}
-                className="absolute left-2 sm:left-4 md:left-8 text-white z-[110] p-2 sm:p-3 bg-black/40 hover:bg-black/70 backdrop-blur-sm rounded-full transition-all cursor-pointer shadow-lg"
+                className="absolute left-2 sm:left-4 md:left-8 text-white z-[110] p-2.5 bg-black/50 hover:bg-black/75 rounded-lg transition-colors duration-200 cursor-pointer"
                 aria-label="Previous Image"
               >
-                <ChevronLeft className="w-5 h-5 sm:w-7 sm:h-7" />
+                <ArrowRight className="w-5 h-5 rotate-180" strokeWidth={1.5} />
               </button>
               
               <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
@@ -866,16 +829,15 @@ const SampleOrder = () => {
                       </TransformComponent>
                       
                       {/* Zoom Controls */}
-                      <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 sm:gap-5 z-[110] bg-black/75 backdrop-blur-md px-4 sm:px-6 py-2 rounded-full shadow-2xl">
-                        <button onClick={() => zoomOut()} className="text-white/80 hover:text-white hover:scale-110 transition-all p-1 cursor-pointer" title="Zoom Out">
-                          <ZoomOut className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 z-[110] bg-black/80 px-4 py-2 rounded-xl">
+                        <button type="button" onClick={() => zoomOut()} className="text-white/80 hover:text-white transition-colors p-1 cursor-pointer" title="Zoom Out" aria-label="Zoom out">
+                          <Minus className="w-4 h-4" strokeWidth={1.5} />
                         </button>
-                        <button onClick={() => resetTransform()} className="flex items-center gap-1.5 text-[10px] sm:text-xs text-white/90 font-mono uppercase tracking-widest hover:text-white hover:scale-105 transition-all px-2.5 py-0.5 /25 cursor-pointer" title="Reset View">
-                          <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                          <span>Reset</span>
+                        <button type="button" onClick={() => resetTransform()} className="text-xs text-white/90 font-medium hover:text-white transition-colors px-2 py-0.5 cursor-pointer" title="Reset View">
+                          Reset
                         </button>
-                        <button onClick={() => zoomIn()} className="text-white/80 hover:text-white hover:scale-110 transition-all p-1 cursor-pointer" title="Zoom In">
-                          <ZoomIn className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <button type="button" onClick={() => zoomIn()} className="text-white/80 hover:text-white transition-colors p-1 cursor-pointer" title="Zoom In" aria-label="Zoom in">
+                          <Plus className="w-4 h-4" strokeWidth={1.5} />
                         </button>
                       </div>
                     </React.Fragment>
@@ -884,11 +846,12 @@ const SampleOrder = () => {
               </div>
 
               <button 
+                type="button"
                 onClick={handleNextImage}
-                className="absolute right-2 sm:right-4 md:right-8 text-white z-[110] p-2 sm:p-3 bg-black/40 hover:bg-black/70 backdrop-blur-sm rounded-full transition-all cursor-pointer shadow-lg"
+                className="absolute right-2 sm:right-4 md:right-8 text-white z-[110] p-2.5 bg-black/50 hover:bg-black/75 rounded-lg transition-colors duration-200 cursor-pointer"
                 aria-label="Next Image"
               >
-                <ChevronRight className="w-5 h-5 sm:w-7 sm:h-7" />
+                <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
 
@@ -896,12 +859,13 @@ const SampleOrder = () => {
             <div className="w-full h-16 sm:h-20 flex items-center justify-center gap-2 sm:gap-3 px-4 z-[110]">
                {images.map((img, idx) => (
                   <button 
+                    type="button"
                     key={idx} 
                     onClick={() => setLightboxImage(img)}
-                    className={`w-12 h-12 sm:w-14 sm:h-14 aspect-square shrink-0 rounded-none overflow-hidden transition-all cursor-pointer ${
+                    className={`w-12 h-12 sm:w-14 sm:h-14 aspect-square shrink-0 rounded-none overflow-hidden transition-opacity duration-200 cursor-pointer ${
                       lightboxImage === img 
-                        ? ' scale-105 shadow-md opacity-100' 
-                        : 'opacity-50 hover:opacity-80'
+                        ? 'opacity-100' 
+                        : 'opacity-45 hover:opacity-80'
                     }`}
                     aria-label={`View thumbnail ${idx + 1}`}
                   >
@@ -913,88 +877,45 @@ const SampleOrder = () => {
         )}
       </AnimatePresence>
 
-      {/* Features Grid */}
-      <section className="pt-6 sm:pt-8 md:pt-12 pb-8 md:pb-12 bg-cotton-white px-6">
+      {/* Workshop Pillars */}
+      <section className="py-12 md:py-16 bg-white px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 w-full">
-            
-            {/* Bento Card 1: Premium Materials */}
-            <div className="group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 w-full aspect-[3/2]">
-              <img src="/premium_materials_bento.jpg" alt="Premium Materials" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-85 md:opacity-75 md:group-hover:opacity-95 transition-opacity duration-500"></div>
-              
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 lg:p-10 flex flex-col justify-end">
-                <div className="flex items-center gap-3 md:gap-4 transform transition-transform duration-500 md:group-hover:-translate-y-2">
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                    </svg>
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-serif text-white leading-tight">Premium Materials</h3>
-                </div>
-                
-                <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] transition-all duration-500 ease-in-out opacity-100 md:opacity-0 md:group-hover:opacity-100">
-                  <div className="overflow-hidden">
-                    <p className="text-white/80 text-xs md:text-sm leading-relaxed mt-2 pb-2">
-                      We source only high-quality cotton macramé cord and rust-resistant, durable metal buckles for every piece.
-                    </p>
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full">
+            <div className="bg-[#FAF8F5] rounded-2xl overflow-hidden">
+              <div className="aspect-[3/2] w-full overflow-hidden">
+                <img src="/premium_materials_bento.jpg" alt="Premium Materials" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              </div>
+              <div className="p-5 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-serif font-medium text-[#111111] mb-2">Premium Materials</h3>
+                <p className="text-[#555558] text-xs sm:text-sm leading-relaxed">
+                  High-grade combed cotton macramé cord paired with rust-resistant, solid zinc-alloy hardware.
+                </p>
               </div>
             </div>
-            
-            {/* Bento Card 2: OEM & Private Label */}
-            <div className="group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 w-full aspect-[3/2]">
-              <img src="/oem_private_label_bento.jpg" alt="OEM & Private Label" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-85 md:opacity-75 md:group-hover:opacity-95 transition-opacity duration-500"></div>
-              
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 lg:p-10 flex flex-col justify-end">
-                <div className="flex items-center gap-3 md:gap-4 transform transition-transform duration-500 md:group-hover:-translate-y-2">
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                      <line x1="12" y1="22.08" x2="12" y2="12"/>
-                    </svg>
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-serif text-white leading-tight">OEM &<br/>Private Label</h3>
-                </div>
-                
-                <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] transition-all duration-500 ease-in-out opacity-100 md:opacity-0 md:group-hover:opacity-100">
-                  <div className="overflow-hidden">
-                    <p className="text-white/80 text-xs md:text-sm leading-relaxed mt-2 pb-2">
-                      Complete customization including custom tags, packaging, bespoke colors, and specific size requirements.
-                    </p>
-                  </div>
-                </div>
+
+            <div className="bg-[#FAF8F5] rounded-2xl overflow-hidden">
+              <div className="aspect-[3/2] w-full overflow-hidden">
+                <img src="/oem_private_label_bento.jpg" alt="OEM & Private Label" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              </div>
+              <div className="p-5 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-serif font-medium text-[#111111] mb-2">OEM &amp; Private Label</h3>
+                <p className="text-[#555558] text-xs sm:text-sm leading-relaxed">
+                  Full customization covering custom tags, kraft packaging, Pantone dye runs, and specific waist grading.
+                </p>
               </div>
             </div>
-            
-            {/* Bento Card 3: Quality Assured */}
-            <div className="group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 w-full aspect-[3/2]">
-              <img src="/quality_assured_bento.jpg" alt="Quality Assured" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-85 md:opacity-75 md:group-hover:opacity-95 transition-opacity duration-500"></div>
-              
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 lg:p-10 flex flex-col justify-end">
-                <div className="flex items-center gap-3 md:gap-4 transform transition-transform duration-500 md:group-hover:-translate-y-2">
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    </svg>
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-serif text-white leading-tight">Quality Assured</h3>
-                </div>
-                
-                <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] transition-all duration-500 ease-in-out opacity-100 md:opacity-0 md:group-hover:opacity-100">
-                  <div className="overflow-hidden">
-                    <p className="text-white/80 text-xs md:text-sm leading-relaxed mt-2 pb-2">
-                      Every belt undergoes rigorous individual inspection covering weaving quality, size accuracy, and buckle strength.
-                    </p>
-                  </div>
-                </div>
+
+            <div className="bg-[#FAF8F5] rounded-2xl overflow-hidden">
+              <div className="aspect-[3/2] w-full overflow-hidden">
+                <img src="/quality_assured_bento.jpg" alt="Quality Assured" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              </div>
+              <div className="p-5 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-serif font-medium text-[#111111] mb-2">Quality Assured</h3>
+                <p className="text-[#555558] text-xs sm:text-sm leading-relaxed">
+                  Every belt is individually checked for knot tension, dimension tolerance, and buckle strength.
+                </p>
               </div>
             </div>
-            
           </div>
         </div>
       </section>

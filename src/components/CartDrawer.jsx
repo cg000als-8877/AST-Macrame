@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck } from 'lucide-react';
+import { X, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useCartWishlist, calculateTierPriceBDT, calculateWomenTierPriceBDT, calculateKidsTierPriceBDT } from '../context/CartWishlistContext';
 import { useStoreConfig } from '../context/StoreConfigContext';
 import SampleOrderDrawer from './SampleOrderDrawer';
@@ -10,14 +10,19 @@ import RetailOrderModal from './RetailOrderModal';
 const CartDrawer = () => {
   const {
     cart,
+    retailCart,
+    sampleCart,
+    activeCartTab,
+    setActiveCartTab,
+    hasBothCarts,
+    retailCartQuantity,
+    sampleCartQuantity,
+    activeCartQuantity,
     isCartOpen,
     setIsCartOpen,
     cancelCartAutoClose,
-    closeCart,
     updateCartQuantity,
     removeFromCart,
-    clearCart,
-    totalCartQuantity,
     isRetailCart,
     singleItemsCount,
     comboItemsCount,
@@ -78,18 +83,18 @@ const CartDrawer = () => {
     setIsRetailCheckoutOpen(true);
   };
 
-  // Extract selected colors & sizes for SampleOrderDrawer
+  // Extract selected colors & sizes strictly from sampleCart
   const selectedColors = [];
   const selectedSizes = [];
-  cart.forEach(item => {
+  sampleCart.forEach(item => {
     for (let i = 0; i < item.quantity; i++) {
       selectedColors.push(item.color);
       selectedSizes.push(item.size);
     }
   });
 
-  // Extract first retail item details for RetailOrderModal
-  const firstRetailItem = cart.find(item => item.isRetail);
+  // Extract first retail item details strictly from retailCart
+  const firstRetailItem = retailCart[0];
   const retailOrderType = firstRetailItem?.orderType || 'single';
   const retailSelectedColor = firstRetailItem?.color || 'Black';
   const retailSelectedSize = firstRetailItem?.size || 'M';
@@ -97,6 +102,11 @@ const CartDrawer = () => {
   const retailComboSize1 = firstRetailItem?.comboSize1 || 'M';
   const retailComboColor2 = firstRetailItem?.comboColor2 || 'Navy';
   const retailComboSize2 = firstRetailItem?.comboSize2 || 'M';
+
+  const handleSwitchTab = (tab) => {
+    cancelCartAutoClose();
+    setActiveCartTab(tab);
+  };
 
 
   return (
@@ -113,69 +123,91 @@ const CartDrawer = () => {
               className="absolute inset-0 bg-soft-black/50 backdrop-blur-xs overscroll-contain"
             />
 
-            {/* Drawer (Consumes 300% of 400% = 75% width on mobile) */}
+            {/* Drawer (Consumes 75% width on mobile) */}
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-              className="relative w-[75vw] sm:w-full sm:max-w-md bg-white h-[100dvh] z-10 flex flex-col overflow-hidden overscroll-contain"
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-[82vw] sm:w-full sm:max-w-md bg-white h-[100dvh] z-10 flex flex-col overflow-hidden overscroll-contain"
             >
               {/* Header */}
-              <div className="px-3.5 py-3 sm:px-5 sm:py-4 bg-white flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                  <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 ${cart.length === 0 ? 'bg-soft-black text-white' : isRetailCart ? 'bg-[#131E33] text-white' : 'bg-soft-black text-white'}`}>
-                    <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  </div>
+              <div className="px-4 py-4 sm:px-6 sm:py-5 bg-[#FAF8F5] shrink-0">
+                <div className="flex items-center justify-between">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h2 className="font-serif text-base sm:text-lg font-bold text-soft-black leading-none truncate">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h2 className="font-serif text-lg sm:text-xl font-medium text-[#111111] leading-none truncate">
                         {cart.length === 0 ? 'Shopping Cart' : isRetailCart ? 'Retail Cart' : 'Sample Cart'}
                       </h2>
                       {cart.length > 0 && isRetailCart && (
-                        <span className="bg-[#F6F6F7] text-soft-black text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider whitespace-nowrap">
+                        <span className="bg-white text-[#555558] text-[11px] font-medium px-2 py-0.5 rounded whitespace-nowrap">
                           COD Bangladesh
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] sm:text-[11px] text-dark-charcoal/60 mt-0.5 truncate">
-                      {totalCartQuantity} {totalCartQuantity === 1 ? 'item' : 'items'} in your cart
+                    <p className="text-xs text-[#555558] mt-1 tabular-nums truncate">
+                      {activeCartQuantity} {activeCartQuantity === 1 ? 'item' : 'items'} in your {cart.length === 0 ? 'cart' : isRetailCart ? 'retail cart' : 'sample cart'}
                     </p>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsCartOpen(false)}
+                    className="p-2 rounded-lg hover:bg-[#EAE7E1] text-[#111111] transition-colors duration-200 cursor-pointer shrink-0 ml-2"
+                    aria-label="Close Cart"
+                  >
+                    <X className="w-5 h-5" strokeWidth={1.5} />
+                  </button>
                 </div>
 
-                <button
-                  onClick={() => setIsCartOpen(false)}
-                  className="p-1.5 rounded-full hover:bg-stone/10 text-soft-black transition-colors cursor-pointer shrink-0 ml-1"
-                  aria-label="Close Cart"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                {/* Minimal Switcher (only shown when both Retail and Sample carts have items) */}
+                {hasBothCarts && (
+                  <div className="mt-3.5 grid grid-cols-2 gap-1 p-1 bg-[#EAE7E1] rounded-xl tabular-nums">
+                    <button
+                      type="button"
+                      onClick={() => handleSwitchTab('retail')}
+                      className={`py-2 px-3 rounded-lg text-xs font-medium transition-colors duration-200 cursor-pointer ${
+                        activeCartTab === 'retail'
+                          ? 'bg-[#131E33] text-white'
+                          : 'text-[#555558] hover:text-[#111111]'
+                      }`}
+                    >
+                      Retail ({retailCartQuantity})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSwitchTab('sample')}
+                      className={`py-2 px-3 rounded-lg text-xs font-medium transition-colors duration-200 cursor-pointer ${
+                        activeCartTab === 'sample'
+                          ? 'bg-[#131E33] text-white'
+                          : 'text-[#555558] hover:text-[#111111]'
+                      }`}
+                    >
+                      Sample ({sampleCartQuantity})
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Content / Items */}
-              <div className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-5 flex flex-col overscroll-contain">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col overscroll-contain">
                 {cart.length === 0 ? (
-                  <div className="h-full my-auto flex flex-col items-center justify-center text-center px-4 py-12">
-                    <div className="w-14 h-14 rounded-full bg-stone-100 flex items-center justify-center text-dark-charcoal/40 mb-3">
-                      <ShoppingBag className="w-6 h-6 stroke-[1.5]" />
-                    </div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-soft-black mb-1">Your Cart is Empty</h3>
-                    <p className="text-xs text-dark-charcoal/70 max-w-xs mb-5 leading-relaxed">
-                      Discover our handcrafted cotton macramé belts and find your perfect fit.
+                  <div className="my-auto flex flex-col items-center justify-center text-center px-4 py-12">
+                    <h3 className="font-serif text-lg font-medium text-[#111111] mb-1.5">Your cart is empty</h3>
+                    <p className="text-xs sm:text-sm text-[#555558] max-w-xs mb-6 leading-relaxed">
+                      Discover our handcrafted cotton macramé belts and find your fit.
                     </p>
                     <Link
                       to="/products"
                       onClick={() => setIsCartOpen(false)}
-                      className="relative overflow-hidden group inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-soft-black text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-[0.18em] whitespace-nowrap hover:bg-dark-charcoal hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-300 cursor-pointer max-w-full"
+                      className="inline-flex items-center justify-center gap-2 bg-[#131E33] text-white px-6 py-3 rounded-xl text-xs sm:text-sm font-medium hover:bg-[#1C2841] transition-colors duration-200 cursor-pointer"
                     >
-                      <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                      <span className="relative z-10 whitespace-nowrap transition-all duration-300 group-hover:tracking-widest">Explore All Products</span>
-                      <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 relative z-10 transition-transform duration-300 group-hover:translate-x-1 shrink-0" />
+                      <span>Explore products</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                     </Link>
                   </div>
                 ) : (
-                  <div className="mt-auto sm:mt-0 space-y-3 w-full">
+                  <div className="space-y-3 w-full">
                     {cart.map((item) => {
                       const isRetail = !!item.isRetail;
                       const isCombo = item.orderType === 'combo';
@@ -229,116 +261,109 @@ const CartDrawer = () => {
                       const sampleItemRegularTotal = sampleRegularPrice * item.quantity;
 
                       return (
-                        <motion.div
+                        <div
                           key={item.id}
-                          layout
-                          initial={{ opacity: 0, y: 15 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, scale: 0.95 }}
-                          className="bg-[#F6F6F7] rounded-2xl p-2.5 sm:p-3.5 shadow-none flex items-start gap-2.5 sm:gap-3.5 group"
+                          className="bg-[#FAF8F5] rounded-2xl p-3 sm:p-4 flex items-start gap-3"
                         >
-                          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-stone/5 shrink-0 mt-0.5">
+                          <div className="w-16 h-16 rounded-xl overflow-hidden bg-white shrink-0">
                             <img
                               src={item.image}
                               alt={item.color}
-                              className="w-full h-full object-cover mix-blend-multiply"
+                              className="w-full h-full object-cover"
                             />
                           </div>
 
                           <div className="flex-1 min-w-0">
-                            <div className="flex justify-between items-start">
-                              <h4 className="font-serif text-sm font-bold text-soft-black truncate">
+                            <div className="flex justify-between items-start gap-2">
+                              <h4 className="font-serif text-sm font-medium text-[#111111] truncate">
                                 {item.title}
                               </h4>
                               <button
                                 type="button"
-                                onClick={() => removeFromCart(item.id)}
-                                className="p-1 text-dark-charcoal/30 hover:text-rose-600 transition-colors rounded cursor-pointer"
-                                title="Remove"
+                                onClick={() => removeFromCart(item.id, activeCartTab)}
+                                className="p-1 text-[#71717A] hover:text-[#111111] transition-colors duration-200 rounded-lg cursor-pointer shrink-0"
+                                title="Remove item"
+                                aria-label={`Remove ${item.title}`}
                               >
-                                <Trash2 className="w-3.5 h-3.5" />
+                                <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                               </button>
                             </div>
 
                             {/* Detail Specifications */}
                             {isCombo ? (
-                              <div className="text-[11px] text-dark-charcoal/75 my-1 space-y-0.5 bg-stone-50 p-1.5 rounded-xl">
-                                <div>1st: <strong className="text-soft-black">{item.comboColor1} ({item.comboSize1})</strong></div>
-                                <div>2nd: <strong className="text-soft-black">{item.comboColor2} ({item.comboSize2})</strong></div>
+                              <div className="text-[11px] text-[#555558] my-1.5 space-y-0.5 bg-white p-2 rounded-lg">
+                                <div>1st: <span className="font-medium text-[#111111]">{item.comboColor1} ({item.comboSize1})</span></div>
+                                <div>2nd: <span className="font-medium text-[#111111]">{item.comboColor2} ({item.comboSize2})</span></div>
                               </div>
                             ) : (
-                              <div className="flex items-center gap-2 text-[11px] text-dark-charcoal/70 my-1">
-                                <span>Color: <strong className="text-soft-black">{item.color}</strong></span>
-                                <span className="text-stone-300">|</span>
-                                <span>Size: <strong className="text-soft-black">{item.size}</strong></span>
+                              <div className="text-xs text-[#555558] mt-1 mb-1.5">
+                                {item.color} - Size {item.size}
                               </div>
                             )}
 
                             {/* Price & Savings Tag */}
-                            <div className="flex items-center gap-2 my-1">
+                            <div className="flex items-center gap-2 my-1.5 flex-wrap tabular-nums">
                               {isRetail ? (
                                 <>
-                                  <span className="text-xs text-red-500/80 line-through font-bold">
-                                    ৳{retailItemRegularTotal.toLocaleString()}
-                                  </span>
-                                  <span className="text-sm font-serif font-bold text-soft-black">
+                                  <span className="text-sm font-medium text-[#111111]">
                                     ৳{retailItemTotal.toLocaleString()}
                                   </span>
                                   {retailItemSavings > 0 && (
-                                    <span className="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-1.5 py-0.2 rounded uppercase">
-                                      Save ৳{(retailItemSavings * item.quantity).toLocaleString()}
-                                    </span>
+                                    <>
+                                      <span className="text-xs text-[#71717A] line-through">
+                                        ৳{retailItemRegularTotal.toLocaleString()}
+                                      </span>
+                                      <span className="bg-[#FAF2EE] text-[#C85A32] text-[11px] font-medium px-2 py-0.5 rounded">
+                                        Save ৳{(retailItemSavings * item.quantity).toLocaleString()}
+                                      </span>
+                                    </>
                                   )}
                                 </>
                               ) : (
                                 <>
-                                  {sampleItemSavings > 0 && (
-                                    <span className="text-xs text-red-500/80 line-through font-bold">
-                                      {currencySymbol}{sampleItemRegularTotal.toLocaleString()}
-                                    </span>
-                                  )}
-                                  <span className="text-sm font-serif font-bold text-soft-black">
+                                  <span className="text-sm font-medium text-[#111111]">
                                     {currencySymbol}{sampleItemTotal.toLocaleString()}
                                   </span>
                                   {sampleItemSavings > 0 && (
-                                    <span className="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-1.5 py-0.2 rounded uppercase">
-                                      Tier Discount
-                                    </span>
+                                    <>
+                                      <span className="text-xs text-[#71717A] line-through">
+                                        {currencySymbol}{sampleItemRegularTotal.toLocaleString()}
+                                      </span>
+                                      <span className="bg-[#FAF2EE] text-[#C85A32] text-[11px] font-medium px-2 py-0.5 rounded">
+                                        Tier savings
+                                      </span>
+                                    </>
                                   )}
                                 </>
                               )}
                             </div>
 
                             {/* Stepper */}
-                            <div className="flex items-center justify-between mt-2 pt-1">
-                              <div className="flex items-center bg-stone/10 rounded-lg px-1">
+                            <div className="flex items-center justify-between mt-2.5">
+                              <div className="inline-flex items-center bg-white rounded-lg px-1 py-0.5">
                                 <button
                                   type="button"
-                                  onClick={() => updateCartQuantity(item.id, item.quantity - 1)}
-                                  className="w-6 h-6 flex items-center justify-center text-soft-black hover:text-terracotta active:scale-90 transition-all cursor-pointer"
-                                  aria-label="Decrease"
+                                  onClick={() => updateCartQuantity(item.id, item.quantity - 1, activeCartTab)}
+                                  className="w-7 h-7 flex items-center justify-center text-[#111111] hover:text-[#C85A32] transition-colors duration-200 cursor-pointer"
+                                  aria-label="Decrease quantity"
                                 >
-                                  <Minus className="w-3.5 h-3.5 stroke-[2.2]" />
+                                  <Minus className="w-3.5 h-3.5" strokeWidth={1.75} />
                                 </button>
-                                <span className="w-7 text-center font-bold text-xs text-soft-black select-none">
+                                <span className="w-7 text-center font-medium text-xs text-[#111111] tabular-nums select-none">
                                   {item.quantity}
                                 </span>
                                 <button
                                   type="button"
-                                  onClick={() => updateCartQuantity(item.id, item.quantity + 1)}
-                                  className="w-6 h-6 flex items-center justify-center text-soft-black hover:text-terracotta active:scale-90 transition-all cursor-pointer"
-                                  aria-label="Increase"
+                                  onClick={() => updateCartQuantity(item.id, item.quantity + 1, activeCartTab)}
+                                  className="w-7 h-7 flex items-center justify-center text-[#111111] hover:text-[#C85A32] transition-colors duration-200 cursor-pointer"
+                                  aria-label="Increase quantity"
                                 >
-                                  <Plus className="w-3.5 h-3.5 stroke-[2.2]" />
+                                  <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
                                 </button>
                               </div>
-
-                              <span className="text-[11px] font-semibold text-dark-charcoal/70">
-                                Qty: {item.quantity}
-                              </span>
                             </div>
                           </div>
-                        </motion.div>
+                        </div>
                       );
                     })}
                   </div>
@@ -347,17 +372,16 @@ const CartDrawer = () => {
 
               {/* Order Summary Footer */}
               {cart.length > 0 && (
-                <div className="p-3 sm:p-3.5 bg-white space-y-2 shrink-0">
+                <div className="p-4 sm:p-5 bg-[#FAF8F5] space-y-3 shrink-0">
                   
-                  {/* Minimal Compressed Motivational Bar */}
+                  {/* Tier Progress */}
                   {isRetailCart ? (
                     (() => {
                       let msg = '';
                       let percent = 50;
-                      let isMax = false;
 
                       if (singleItemsCount === 1) {
-                        msg = 'Add 1 more for Combo (2 for ৳1,490 - Save ৳610)';
+                        msg = 'Add 1 more for Combo - 2 for ৳1,490 (Save ৳610)';
                         percent = 50;
                       } else if (singleItemsCount === 2) {
                         msg = 'Add 1 more for 3 @ ৳2,090 (Save ৳1,060)';
@@ -369,22 +393,21 @@ const CartDrawer = () => {
                         msg = 'Add 1 more for 5 @ ৳3,150 (Save ৳2,100)';
                         percent = 90;
                       } else if (singleItemsCount >= 5 || comboItemsCount >= 1) {
-                        msg = `Max multi-belt savings applied (Saved ৳${retailSavingsTotalBDT.toLocaleString()})`;
+                        msg = `Multi-belt savings applied - Saved ৳${retailSavingsTotalBDT.toLocaleString()}`;
                         percent = 100;
-                        isMax = true;
                       }
 
                       if (!msg) return null;
 
                       return (
-                        <div className="py-2 px-3 rounded-xl bg-[#F6F6F7] text-soft-black text-[11px] leading-tight">
-                          <div className="flex items-center justify-between mb-1.5 font-medium">
+                        <div className="p-3 rounded-xl bg-white text-[#111111] text-xs leading-tight">
+                          <div className="flex items-center justify-between mb-2 font-medium tabular-nums">
                             <span className="truncate">{msg}</span>
                           </div>
-                          <div className="w-full bg-[#E5E5E7] rounded-full h-1 overflow-hidden">
+                          <div className="w-full bg-[#EAE7E1] rounded-full h-1 overflow-hidden">
                             <div 
-                              className="h-full rounded-full transition-all duration-500 bg-[#131E33]"
-                              style={{ width: `${percent}%` }}
+                              className="h-full w-full rounded-full origin-left transition-transform duration-300 bg-[#131E33]"
+                              style={{ transform: `scaleX(${percent / 100})` }}
                             />
                           </div>
                         </div>
@@ -394,35 +417,33 @@ const CartDrawer = () => {
                     (() => {
                       let msg = '';
                       let percent = 50;
-                      let isMax = false;
 
-                      if (totalCartQuantity === 1) {
+                      if (sampleCartQuantity === 1) {
                         msg = `Add 1 more for Tier 2 (${currencySymbol}${Math.round(745 * exchangeRate)}/pc)`;
                         percent = 50;
-                      } else if (totalCartQuantity === 2) {
+                      } else if (sampleCartQuantity === 2) {
                         msg = `Add 1 more for Tier 3 (${currencySymbol}${Math.round(697 * exchangeRate)}/pc)`;
                         percent = 66;
-                      } else if (totalCartQuantity === 3) {
+                      } else if (sampleCartQuantity === 3) {
                         msg = `Add 1 more for Tier 4 (${currencySymbol}${Math.round(662.5 * exchangeRate)}/pc)`;
                         percent = 80;
-                      } else if (totalCartQuantity === 4) {
-                        msg = `Add 1 more for MAX tier (${currencySymbol}${Math.round(630 * exchangeRate)}/pc)`;
+                      } else if (sampleCartQuantity === 4) {
+                        msg = `Add 1 more for max tier (${currencySymbol}${Math.round(630 * exchangeRate)}/pc)`;
                         percent = 90;
                       } else {
-                        msg = `Max sample discount unlocked (${currencySymbol}${Math.round(630 * exchangeRate)}/pc)`;
+                        msg = `Max sample discount applied (${currencySymbol}${Math.round(630 * exchangeRate)}/pc)`;
                         percent = 100;
-                        isMax = true;
                       }
 
                       return (
-                        <div className="py-2 px-3 rounded-xl bg-[#F6F6F7] text-soft-black text-[11px] leading-tight">
-                          <div className="flex items-center justify-between mb-1.5 font-medium">
+                        <div className="p-3 rounded-xl bg-white text-[#111111] text-xs leading-tight">
+                          <div className="flex items-center justify-between mb-2 font-medium tabular-nums">
                             <span className="truncate">{msg}</span>
                           </div>
-                          <div className="w-full bg-[#E5E5E7] rounded-full h-1 overflow-hidden">
+                          <div className="w-full bg-[#EAE7E1] rounded-full h-1 overflow-hidden">
                             <div 
-                              className="h-full rounded-full transition-all duration-500 bg-[#131E33]"
-                              style={{ width: `${percent}%` }}
+                              className="h-full w-full rounded-full origin-left transition-transform duration-300 bg-[#131E33]"
+                              style={{ transform: `scaleX(${percent / 100})` }}
                             />
                           </div>
                         </div>
@@ -432,59 +453,59 @@ const CartDrawer = () => {
 
                   {/* Pricing Breakdown */}
                   {isRetailCart ? (
-                    <div className="space-y-1 text-xs text-dark-charcoal/80">
+                    <div className="space-y-1.5 text-xs text-[#555558] tabular-nums">
                       <div className="flex justify-between">
-                        <span>Subtotal:</span>
-                        <span>৳{retailSellingTotalBDT.toLocaleString()}</span>
+                        <span>Subtotal ({retailCartQuantity} {retailCartQuantity === 1 ? 'item' : 'items'})</span>
+                        <span className="font-medium text-[#111111]">৳{retailSellingTotalBDT.toLocaleString()}</span>
                       </div>
 
                       {retailSavingsTotalBDT > 0 && (
-                        <div className="flex justify-between text-emerald-700 font-semibold bg-emerald-50/80 px-2 py-0.5 rounded text-[11px]">
-                          <span>Savings:</span>
+                        <div className="flex justify-between text-[#C85A32] font-medium bg-[#FAF2EE] px-2.5 py-1 rounded-lg">
+                          <span>Bundle savings</span>
                           <span>-৳{retailSavingsTotalBDT.toLocaleString()}</span>
                         </div>
                       )}
 
-                      <div className="flex justify-between text-xs text-dark-charcoal/80">
-                        <span>Delivery (COD):</span>
-                        <span className="font-semibold text-soft-black">
+                      <div className="flex justify-between">
+                        <span>Delivery (COD)</span>
+                        <span className="font-medium text-[#111111]">
                           ৳{deliveryCharge.toLocaleString()}
                         </span>
                       </div>
 
-                      <div className="flex justify-between text-sm sm:text-base font-bold text-soft-black pt-1.5">
-                        <span>Total (Pay on Delivery):</span>
-                        <span className="text-terracotta">
+                      <div className="flex justify-between items-baseline text-sm sm:text-base font-medium text-[#111111] pt-1.5">
+                        <span>Total on delivery</span>
+                        <span className="text-[#131E33] font-semibold">
                           ৳{(retailSellingTotalBDT + deliveryCharge).toLocaleString()}
                         </span>
                       </div>
                     </div>
                   ) : (
-                    <div className="space-y-1 text-xs text-dark-charcoal/80">
+                    <div className="space-y-1.5 text-xs text-[#555558] tabular-nums">
                       <div className="flex justify-between">
-                        <span>Subtotal ({totalCartQuantity} items):</span>
-                        <span className="font-semibold text-soft-black">
+                        <span>Subtotal ({sampleCartQuantity} {sampleCartQuantity === 1 ? 'item' : 'items'})</span>
+                        <span className="font-medium text-[#111111]">
                           {currencySymbol}{Math.round(regularPriceLocal).toLocaleString()}
                         </span>
                       </div>
 
                       {savingsLocal > 0 && (
-                        <div className="flex justify-between text-emerald-700 font-semibold bg-emerald-50/80 px-2 py-0.5 rounded text-[11px]">
-                          <span>Volume Savings:</span>
+                        <div className="flex justify-between text-[#C85A32] font-medium bg-[#FAF2EE] px-2.5 py-1 rounded-lg">
+                          <span>Volume savings</span>
                           <span>-{currencySymbol}{Math.round(savingsLocal).toLocaleString()}</span>
                         </div>
                       )}
 
-                      <div className="flex justify-between text-xs text-dark-charcoal/80">
-                        <span>Est. Shipping ({userCountry}):</span>
-                        <span className="font-semibold text-soft-black">
+                      <div className="flex justify-between">
+                        <span>Est. shipping ({userCountry})</span>
+                        <span className="font-medium text-[#111111]">
                           {currencySymbol}{Math.round(shippingCostLocal).toLocaleString()}
                         </span>
                       </div>
 
-                      <div className="flex justify-between text-sm sm:text-base font-bold text-soft-black pt-1.5">
-                        <span>Total:</span>
-                        <span className="text-terracotta">
+                      <div className="flex justify-between items-baseline text-sm sm:text-base font-medium text-[#111111] pt-1.5">
+                        <span>Total</span>
+                        <span className="text-[#131E33] font-semibold">
                           {currencySymbol}{Math.round(totalPriceLocal + shippingCostLocal).toLocaleString()}
                         </span>
                       </div>
@@ -496,36 +517,28 @@ const CartDrawer = () => {
                     <button
                       type="button"
                       onClick={handleOpenRetailCheckout}
-                      className="relative overflow-hidden group w-full flex items-center justify-center gap-1.5 bg-[#131E33] hover:bg-[#1C2841] hover:-translate-y-0.5 text-white py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 active:translate-y-0 active:scale-[0.99] cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 bg-[#131E33] hover:bg-[#1C2841] text-white py-3.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer"
                     >
-                      <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                      <span className="relative z-10 transition-all duration-300 group-hover:tracking-wider">COD - Checkout</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
+                      <span>Checkout with COD</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={handleOpenSampleCheckout}
-                      className="relative overflow-hidden group w-full flex items-center justify-center gap-1.5 bg-soft-black hover:bg-dark-charcoal hover:-translate-y-0.5 text-white py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 active:translate-y-0 active:scale-[0.99] cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 bg-[#131E33] hover:bg-[#1C2841] text-white py-3.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer"
                     >
-                      <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                      <span className="truncate relative z-10 transition-all duration-300 group-hover:tracking-widest">Proceed to Sample Order</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
+                      <span className="truncate">Proceed to sample order</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                     </button>
                   )}
 
-                  {/* Minimal 1-line Trust Badge */}
-                  {isRetailCart ? (
-                    <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-dark-charcoal/80 bg-[#F6F6F7] py-2 px-3 rounded-xl text-center">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#131E33] shrink-0" />
-                      <span>100% Cash on Delivery - Open-Box Inspection</span>
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-dark-charcoal/80 bg-[#F6F6F7] py-2 px-3 rounded-xl text-center">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#131E33] shrink-0" />
-                      <span>100% Sample Rebate on Wholesale Orders</span>
-                    </div>
-                  )}
+                  {/* Quiet Policy Note */}
+                  <p className="text-[11px] text-[#555558] text-center pt-0.5">
+                    {isRetailCart
+                      ? '100% Cash on Delivery - Open-box doorstep inspection'
+                      : '100% Sample rebate credited on wholesale orders'}
+                  </p>
                 </div>
               )}
             </motion.div>
@@ -538,7 +551,7 @@ const CartDrawer = () => {
         isOpen={isSampleCheckoutOpen}
         onClose={() => setIsSampleCheckoutOpen(false)}
         orderDetails={{
-          quantity: totalCartQuantity || 1,
+          quantity: sampleCartQuantity || 1,
           selectedColor: selectedColors[0] || 'Black',
           selectedSize: selectedSizes[0] || 'M',
           selectedColors: selectedColors.length > 0 ? selectedColors : ['Black'],
@@ -561,7 +574,7 @@ const CartDrawer = () => {
       <RetailOrderModal
         isOpen={isRetailCheckoutOpen}
         onClose={() => setIsRetailCheckoutOpen(false)}
-        cartItems={cart.filter(item => item.isRetail)}
+        cartItems={retailCart}
         customProductCost={retailSellingTotalBDT}
         customRegularCost={retailRegularTotalBDT}
         customSavings={retailSavingsTotalBDT}

@@ -10,6 +10,7 @@ const COLLECTION_GROUPS = [
     key: 'adult',
     title: PRODUCTS.adult.shortTitle,
     fullTitle: PRODUCTS.adult.title,
+    sizesLabel: PRODUCTS.adult.sizes[0] === 'One' ? 'One Size' : `Sizes ${PRODUCTS.adult.sizes.join(', ')}`,
     specs: '100% Natural Cotton | 1.5" Width | 38" to 42" Length | Sizes M, L',
     priceBDT: PRODUCTS.adult.singlePriceBDT,
     regularPriceBDT: PRODUCTS.adult.singleRegularPriceBDT,
@@ -20,6 +21,7 @@ const COLLECTION_GROUPS = [
     key: 'women',
     title: PRODUCTS.women.shortTitle,
     fullTitle: PRODUCTS.women.title,
+    sizesLabel: PRODUCTS.women.sizes[0] === 'One' ? 'One Size' : `Sizes ${PRODUCTS.women.sizes.join(', ')}`,
     specs: 'Tie-Style Cotton | 2" Width | 31" to 36" Length | Sizes M, L',
     priceBDT: PRODUCTS.women.singlePriceBDT,
     regularPriceBDT: PRODUCTS.women.singleRegularPriceBDT,
@@ -30,6 +32,7 @@ const COLLECTION_GROUPS = [
     key: 'kids',
     title: PRODUCTS.kids.shortTitle,
     fullTitle: PRODUCTS.kids.title,
+    sizesLabel: PRODUCTS.kids.sizes[0] === 'One' ? 'One Size' : `Sizes ${PRODUCTS.kids.sizes.join(', ')}`,
     specs: 'Pin-Anywhere Weave | 1 1/4" Width | 28" Length | One Size',
     priceBDT: PRODUCTS.kids.singlePriceBDT,
     regularPriceBDT: PRODUCTS.kids.singleRegularPriceBDT,
@@ -168,46 +171,34 @@ const ProductGallery = () => {
           <div className="space-y-12 sm:space-y-16">
             {visibleSections.map((section) => (
               <section key={section.key} aria-labelledby={`heading-${section.key}`}>
-                {/* Collection Header Band (Centered on Mobile & Desktop) */}
-                <div className="flex flex-col items-center text-center gap-1.5 pb-4 sm:pb-6 mb-5 sm:mb-7 bg-white max-w-2xl mx-auto">
-                  <div className="flex items-baseline justify-center gap-3 flex-wrap">
-                    <h2
-                      id={`heading-${section.key}`}
-                      className="text-xl sm:text-2xl font-serif font-medium text-soft-black tracking-[-0.01em]"
-                    >
-                      {section.title}
-                    </h2>
-                    <span className="text-xs text-dark-charcoal/55 tabular-nums">
-                      {section.items.length} {section.items.length === 1 ? 'colour' : 'colours'}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openSizeGuide(section.guideTab)}
-                    className="text-xs sm:text-[13px] font-medium text-[#131E33] hover:text-soft-black transition-colors duration-150 cursor-pointer underline underline-offset-4"
+                {/* Collection Header Band (Left-aligned) */}
+                <div className="flex flex-col items-start text-left gap-1.5 pb-4 sm:pb-6 mb-5 sm:mb-7 bg-white">
+                  <h2
+                    id={`heading-${section.key}`}
+                    className="text-xl sm:text-2xl font-serif font-medium text-soft-black tracking-[-0.01em]"
                   >
-                    Sizing Guide
-                  </button>
-                  <div className="flex items-center justify-center flex-wrap gap-3 text-xs sm:text-sm tabular-nums pt-0.5">
-                    <span className="font-medium text-soft-black">
-                      {formatPrice(section.priceBDT)}
+                    {section.title}
+                  </h2>
+                  <div className="flex items-center flex-wrap gap-2.5 text-xs sm:text-[13px] text-[#555558] tabular-nums">
+                    <span>
+                      {section.items.length} {section.items.length === 1 ? 'color' : 'colors'}
                     </span>
-                    <span className="text-dark-charcoal/40 line-through text-xs">
-                      {formatPrice(section.regularPriceBDT)}
-                    </span>
-                    <span className="text-dark-charcoal/35">|</span>
-                    <span className="text-xs text-dark-charcoal/70">
-                      2-Belt Combo {formatPrice(section.comboPriceBDT)}
-                    </span>
+                    <span className="text-dark-charcoal/30">|</span>
+                    <span>{section.sizesLabel}</span>
+                    <span className="text-dark-charcoal/30">|</span>
+                    <button
+                      type="button"
+                      onClick={() => openSizeGuide(section.guideTab)}
+                      className="font-medium text-[#131E33] hover:text-soft-black transition-colors duration-150 cursor-pointer underline underline-offset-4"
+                    >
+                      Sizing Guide
+                    </button>
                   </div>
                 </div>
 
                 {/* Product Grid — Studio Trays directly on White Canvas (Left-aligned grid items) */}
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10">
-                  {section.items.map((item, idx) => {
-                    const metaLine = item.sizes[0] === 'One' ? 'One Size' : `Sizes ${item.sizes.join(', ')}`;
-
-                    return (
+                  {section.items.map((item, idx) => (
                       <motion.article
                         key={item.id}
                         initial={{ opacity: 0, y: 10 }}
@@ -220,7 +211,7 @@ const ProductGallery = () => {
                         className="flex flex-col group"
                       >
                         {/* Clean Studio Photo Tray */}
-                        <div className="relative w-full aspect-square bg-[#F6F6F7] rounded-xl overflow-hidden flex items-center justify-center mb-3 select-none">
+                        <div className="relative w-full aspect-square bg-[#F6F6F7] rounded-xl overflow-hidden flex items-center justify-center mb-2.5 select-none">
                           <img
                             src={item.displayImage || item.images[0]}
                             alt={`${item.productTitle} in ${item.colorName}`}
@@ -230,9 +221,18 @@ const ProductGallery = () => {
                           />
                         </div>
 
-                        {/* Title Row: Circle Color Swatch + Colour Name + Price */}
-                        <div className="flex items-baseline justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
+                        {/* Product Title */}
+                        <p className="text-[11px] sm:text-xs text-[#555558] font-normal truncate mb-1">
+                          {item.productTitle}
+                        </p>
+
+                        {/* Price (Left) & Colour Swatch + Name (Right) */}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[13px] sm:text-sm font-medium text-soft-black tabular-nums shrink-0">
+                            {formatPrice(item.singlePriceBDT)}
+                          </span>
+
+                          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-end">
                             <span
                               aria-hidden="true"
                               className="w-3 h-3 rounded-full shrink-0"
@@ -242,16 +242,7 @@ const ProductGallery = () => {
                               {item.colorName}
                             </h3>
                           </div>
-
-                          <span className="text-[13px] sm:text-sm font-medium text-soft-black tabular-nums shrink-0">
-                            {formatPrice(item.singlePriceBDT)}
-                          </span>
                         </div>
-
-                        {/* Size Meta */}
-                        <p className="text-[11px] sm:text-xs text-dark-charcoal/60 mt-0.5 truncate">
-                          {metaLine}
-                        </p>
 
                         {/* Compact Action Pair */}
                         <div className="mt-3 flex items-center gap-1.5 sm:gap-2">
@@ -274,8 +265,7 @@ const ProductGallery = () => {
                           </Link>
                         </div>
                       </motion.article>
-                    );
-                  })}
+                  ))}
                 </div>
               </section>
             ))}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ChevronDown, Plus, Minus, X, Ruler, ZoomIn, ZoomOut, RotateCcw, AlignLeft, Layers, Truck, AlertCircle, Droplets, Leaf, Banknote, ArrowUp, Check, ShieldCheck, RefreshCw, MessageCircle, Zap, PackageCheck, ShoppingCart } from 'lucide-react';
+import { Plus, Minus, X, ArrowRight, ShoppingCart, Check } from 'lucide-react';
 import RetailOrderModal from '../components/RetailOrderModal';
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { useStoreConfig } from '../context/StoreConfigContext';
@@ -45,15 +45,14 @@ import comparisonImg from '../assets/editorial/comparison_detail.jpg';
 import unboxingImg from '../assets/editorial/unboxing_guarantee.jpg';
 
 const Accordion = ({ title, isOpen, onClick, children }) => (
-  <div className="sm:">
+  <div className="bg-[#FAF8F5] rounded-2xl mb-3 last:mb-0 overflow-hidden p-4 sm:p-5">
     <button 
+      type="button"
       onClick={onClick}
-      className="w-full py-3.5 px-3.5 sm:px-0 flex justify-between items-center text-left cursor-pointer group select-none"
+      className="w-full flex justify-between items-center text-left cursor-pointer group select-none"
     >
-      <span className="font-serif text-sm sm:text-base md:text-lg text-soft-black font-medium group-hover:text-terracotta transition-colors">{title}</span>
-      <div className={`w-5 h-5 flex items-center justify-center transition-colors ${isOpen ? 'text-terracotta' : 'text-soft-black/60 group-hover:text-soft-black'}`}>
-        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-      </div>
+      <span className="font-serif text-sm sm:text-base md:text-lg text-[#111111] font-medium group-hover:text-[#131E33] transition-colors duration-200">{title}</span>
+      {isOpen ? <Minus className="w-4 h-4 text-[#555558]" strokeWidth={1.5} /> : <Plus className="w-4 h-4 text-[#555558]" strokeWidth={1.5} />}
     </button>
     <AnimatePresence initial={false}>
       {isOpen && (
@@ -61,10 +60,10 @@ const Accordion = ({ title, isOpen, onClick, children }) => (
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.2, ease: "easeInOut" }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
-          <div className="pb-4 px-3.5 sm:px-0 text-dark-charcoal/90 text-xs sm:text-sm leading-relaxed">
+          <div className="pt-3.5 text-[#555558] text-xs sm:text-sm leading-relaxed">
             {children}
           </div>
         </motion.div>
@@ -421,26 +420,26 @@ const RetailPage = () => {
     }
   };
 
-  let orderButtonContent = "ORDER NOW";
+  let orderButtonContent = "Order now";
   let isOrderReady = false;
 
   if (orderType === 'single') {
     if (!selectedColor && !selectedSize) {
-      orderButtonContent = "SELECT COLOR & SIZE";
+      orderButtonContent = "Select color & size";
     } else if (selectedColor && !selectedSize) {
-      orderButtonContent = "SELECT SIZE";
+      orderButtonContent = "Select size";
     } else if (!selectedColor && selectedSize) {
-      orderButtonContent = "SELECT COLOR";
+      orderButtonContent = "Select color";
     } else {
-      orderButtonContent = "ORDER NOW";
+      orderButtonContent = "Order now";
       isOrderReady = true;
     }
   } else {
     // combo
     if (!comboColor1 || !comboColor2 || !comboSize1 || !comboSize2) {
-      orderButtonContent = "SELECT COMBO OPTIONS";
+      orderButtonContent = "Select combo options";
     } else {
-      orderButtonContent = "ORDER NOW";
+      orderButtonContent = "Order now";
       isOrderReady = true;
     }
   }
@@ -448,25 +447,21 @@ const RetailPage = () => {
   return (
     <>
       {isForeignUser && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-soft-black/80 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-none p-6 md:p-8 max-w-sm md:max-w-md w-full text-center shadow-2xl">
-              <div className="w-14 h-14 md:w-16 md:h-16 bg-red-100 text-red-600 rounded-none flex items-center justify-center mx-auto mb-4 md:mb-5">
-                <svg className="w-7 h-7 md:w-8 md:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-              </div>
-              <h2 className="text-xl md:text-2xl font-serif font-semibold text-soft-black mb-2 md:mb-3">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-soft-black/75 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-2xl p-6 md:p-8 max-w-sm md:max-w-md w-full text-center">
+              <h2 className="text-xl md:text-2xl font-serif font-medium text-[#111111] mb-2 md:mb-3">
                 Region Restricted
               </h2>
-              <p className="text-dark-charcoal/80 mb-6 md:mb-8 text-sm md:text-base leading-relaxed">
-                This retail section is exclusively available for customers residing in <strong>Bangladesh</strong>. 
+              <p className="text-[#555558] mb-6 md:mb-7 text-sm leading-relaxed">
+                This retail section is exclusively available for customers in <strong className="font-medium text-[#111111]">Bangladesh</strong>. 
                 For international orders, please visit our wholesale section or order a sample.
               </p>
               <Link 
                 to="/product" 
-                className="inline-block w-full bg-soft-black text-white px-6 py-3.5 md:py-4 font-bold uppercase tracking-widest text-[10px] md:text-xs rounded-xl hover:bg-terracotta transition-all shadow-md"
+                className="inline-flex items-center justify-center gap-2 w-full bg-[#131E33] text-white px-6 py-3.5 text-xs sm:text-sm font-medium rounded-xl hover:bg-[#1C2841] transition-colors duration-200"
               >
-                Return to Product Page
+                <span>Go to sample &amp; wholesale page</span>
+                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               </Link>
           </div>
         </div>
@@ -476,12 +471,11 @@ const RetailPage = () => {
       <div className="max-w-7xl mx-auto px-0 lg:px-12">
         
         {/* Product Hero & Details */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-1.5 lg:gap-y-0 lg:gap-x-10 items-start mb-4 sm:mb-8 lg:mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-y-0 lg:gap-x-10 items-start mb-8 lg:mb-16">
           
           <div className="relative px-0 lg:px-0 lg:col-span-7">
-            {/* Mobile Product Gallery: Main Image on top with 2px gap (top, left, right) + Thumbnails Underneath */}
-            <div className="lg:hidden w-full px-[2px] pt-[2px] mb-2">
-              {/* Main Featured Image with 2px gap */}
+            {/* Mobile Product Gallery */}
+            <div className="lg:hidden w-full px-0 pt-0 mb-3">
               <div className="relative w-full overflow-hidden">
                 <div 
                   ref={scrollRef}
@@ -495,7 +489,7 @@ const RetailPage = () => {
                   {allColorGalleryItems.map((item, idx) => (
                     <div 
                       key={idx} 
-                      className="relative w-full min-w-full shrink-0 aspect-square bg-stone/15 overflow-hidden snap-start snap-always rounded-none select-none"
+                      className="relative w-full min-w-full shrink-0 aspect-square bg-[#FAF8F5] overflow-hidden snap-start snap-always rounded-none select-none"
                       style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
                     >
                       <img 
@@ -511,32 +505,32 @@ const RetailPage = () => {
                   ))}
                 </div>
 
-                {/* Zoom Indicator (Mobile) */}
-                <div className="absolute bottom-2.5 right-2.5 pointer-events-none flex items-center gap-1 bg-black/60 backdrop-blur-md text-white text-[9px] px-2 py-0.5 rounded-full font-medium tracking-wider shadow-sm z-10">
-                  <ZoomIn className="w-3 h-3 stroke-[2]" />
-                  <span>Tap to zoom</span>
+                {/* Zoom Hint (Mobile) */}
+                <div className="absolute bottom-3 right-3 pointer-events-none bg-black/60 text-white text-[11px] px-2.5 py-1 rounded font-medium z-10">
+                  Tap to zoom
                 </div>
               </div>
 
-              {/* Thumbnails Underneath Product Image - 6 Visible Slots matching image width, smooth scroll if >6 */}
-              <div className="flex gap-1.5 sm:gap-2 mt-2 w-full overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {/* Thumbnails Underneath Product Image */}
+              <div className="flex gap-1.5 sm:gap-2 mt-2 px-3 w-full overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {images.map((img, idx) => {
                   const isActive = currentSubIndex === idx;
                   return (
                     <button
+                      type="button"
                       key={idx}
                       onClick={() => scrollToSubIndex(idx)}
-                      className={`relative aspect-square w-[calc((100%-5*0.375rem)/6)] shrink-0 overflow-hidden transition-all duration-300 rounded-[4px] cursor-pointer ${
+                      className={`relative aspect-square w-[calc((100%-5*0.375rem)/6)] shrink-0 overflow-hidden transition-opacity duration-200 rounded-none cursor-pointer ${
                         isActive
                           ? 'opacity-100'
-                          : 'opacity-50 hover:opacity-100'
+                          : 'opacity-45 hover:opacity-100'
                       }`}
                       aria-label={`Select product view ${idx + 1}`}
                     >
                       <img 
                         src={img} 
                         alt={`Thumbnail ${idx + 1}`} 
-                        className="w-full h-full object-cover object-center rounded-[4px]"
+                        className="w-full h-full object-cover object-center"
                       />
                     </button>
                   );
@@ -544,23 +538,22 @@ const RetailPage = () => {
               </div>
             </div>
 
-            {/* Desktop 2-Column Grid (Hidden on mobile) */}
+            {/* Desktop 2-Column Grid */}
             <div className="hidden lg:grid grid-cols-2 gap-4">
               {images.map((img, idx) => (
-                <div key={idx} className="relative w-full aspect-square bg-stone/10 overflow-hidden group rounded-none">
+                <div key={idx} className="relative w-full aspect-square bg-[#FAF8F5] overflow-hidden group rounded-none">
                   <img 
                     key={selectedColor + idx}
                     src={img} 
                     alt={`Macrame Belt ${selectedColor} view ${idx + 1}`} 
                     onClick={() => setLightboxImage(img)}
-                    className="absolute inset-0 w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 cursor-zoom-in"
+                    className="absolute inset-0 w-full h-full object-cover object-center hover:scale-[1.03] transition-transform duration-500 cursor-zoom-in"
                     loading={idx < 2 ? "eager" : "lazy"}
                     decoding="async"
                   />
                   {idx === 0 && (
-                    <div className="absolute bottom-3 left-3 pointer-events-none flex items-center gap-1.5 bg-black/50 backdrop-blur-md text-white text-[10px] px-2.5 py-1 rounded-full font-medium tracking-wider shadow-sm z-10 opacity-75 group-hover:opacity-100 transition-opacity">
-                      <ZoomIn className="w-3.5 h-3.5 stroke-[2]" />
-                      <span>Click to zoom</span>
+                    <div className="absolute bottom-3 left-3 pointer-events-none bg-black/60 text-white text-[11px] px-2.5 py-1 rounded font-medium z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      Click to zoom
                     </div>
                   )}
                 </div>
@@ -568,87 +561,82 @@ const RetailPage = () => {
             </div>
           </div>
           
-          <div className="flex flex-col px-2.5 sm:px-4 lg:px-0 lg:pt-0 lg:col-span-5">
+          <div className="flex flex-col px-4 sm:px-6 lg:px-0 lg:pt-0 lg:col-span-5">
             
-            <h1 className="text-2xl lg:text-3xl font-serif text-soft-black mb-1 md:mb-2 mt-0 lg:mt-0">{activeProduct.title}</h1>
-            <p className="text-[10px] md:text-sm font-sans tracking-widest uppercase text-terracotta mb-2 md:mb-3">{activeProduct.subtitle}</p>
+            <p className="text-xs font-sans font-medium text-[#C85A32] mb-1.5">{activeProduct.subtitle}</p>
+            <h1 className="text-lg sm:text-xl lg:text-2xl font-serif font-medium text-[#111111] mb-3">{activeProduct.title}</h1>
             
-            {/* Added Price */}
-            <div className="mb-4 md:mb-5 flex items-center gap-3 md:gap-4 mt-2 flex-wrap">
-              <span className="text-2xl md:text-3xl font-serif text-soft-black leading-none">
+            {/* Price Row */}
+            <div className="mb-5 flex items-center gap-3 flex-wrap tabular-nums">
+              <span className="text-2xl md:text-3xl font-serif font-semibold text-[#111111] leading-none">
                 {orderType === 'single' ? `${currentSinglePrice.toLocaleString()} BDT` : `${currentComboPrice.toLocaleString()} BDT`}
               </span>
-              <div className="flex items-center gap-2">
-                <span className="text-sm md:text-base text-dark-charcoal/40 line-through font-semibold whitespace-nowrap leading-none">
-                  {orderType === 'single' ? `${currentSingleRegularPrice.toLocaleString()} BDT` : `${currentComboRegularPrice.toLocaleString()} BDT`}
-                </span>
-                <span className="inline-flex items-center justify-center bg-soft-black text-white text-[10px] md:text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded whitespace-nowrap leading-none">
-                  {orderType === 'single' 
-                    ? `SAVE ${(currentSingleRegularPrice - currentSinglePrice).toLocaleString()} TK` 
-                    : `SAVE ${(currentComboRegularPrice - currentComboPrice).toLocaleString()} TK`}
-                </span>
-              </div>
+              <span className="text-sm md:text-base text-[#71717A] line-through whitespace-nowrap leading-none">
+                {orderType === 'single' ? `${currentSingleRegularPrice.toLocaleString()} BDT` : `${currentComboRegularPrice.toLocaleString()} BDT`}
+              </span>
+              <span className="inline-flex items-center justify-center bg-[#FAF2EE] text-[#C85A32] text-xs font-medium px-2.5 py-1 rounded-lg whitespace-nowrap leading-none">
+                {orderType === 'single' 
+                  ? `Save ${(currentSingleRegularPrice - currentSinglePrice).toLocaleString()} Tk` 
+                  : `Save ${(currentComboRegularPrice - currentComboPrice).toLocaleString()} Tk`}
+              </span>
             </div>
 
             {/* Order Type Selection */}
-            <div ref={optionsRef} className="mb-4 md:mb-5 scroll-mt-28">
-              <div className="flex gap-2.5 sm:gap-3 w-full max-w-md">
+            <div ref={optionsRef} className="mb-5 scroll-mt-28">
+              <div className="flex gap-2.5 w-full max-w-md">
                 <button 
                   type="button"
                   onClick={() => setOrderType('single')}
-                  className={`flex-1 py-2 md:py-2.5 px-3 text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-300 cursor-pointer ${
+                  className={`flex-1 py-2.5 px-3 text-xs sm:text-sm font-medium rounded-xl transition-colors duration-200 cursor-pointer ${
                     orderType === 'single'
-                      ? 'bg-soft-black text-white'
-                      : 'bg-[#F6F6F7] text-soft-black'
+                      ? 'bg-[#131E33] text-white'
+                      : 'bg-[#FAF8F5] text-[#111111] hover:bg-[#EAE7E1]'
                   }`}
                 >
-                  Single Product
+                  Single Belt
                 </button>
                 <button 
                   type="button"
                   onClick={() => setOrderType('combo')}
-                  className={`flex-1 py-2 md:py-2.5 px-3 text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-300 cursor-pointer ${
+                  className={`flex-1 py-2.5 px-3 text-xs sm:text-sm font-medium rounded-xl transition-colors duration-200 cursor-pointer ${
                     orderType === 'combo'
-                      ? 'bg-soft-black text-white'
-                      : 'bg-[#F6F6F7] text-soft-black'
+                      ? 'bg-[#131E33] text-white'
+                      : 'bg-[#FAF8F5] text-[#111111] hover:bg-[#EAE7E1]'
                   }`}
                 >
-                  Combo (2 Belts)
+                  Combo - 2 Belts
                 </button>
               </div>
             </div>
 
             {orderType === 'single' ? (
-              <div className="mb-6 md:mb-8 max-w-md space-y-4">
-                {/* Policy / Guide Links */}
-                <div className="flex items-center gap-2 md:gap-3">
+              <div className="mb-6 max-w-md space-y-5">
+                {/* Guide Links */}
+                <div className="flex items-center gap-4">
                   <button 
                     type="button"
                     onClick={() => setIsCareGuideOpen(true)}
-                    className="flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold tracking-wider uppercase text-soft-black/80 hover:text-soft-black transition-colors cursor-pointer"
+                    className="text-xs font-medium text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer underline underline-offset-4"
                   >
-                    <Droplets className="w-3.5 h-3.5 text-terracotta shrink-0" />
-                    <span className="underline underline-offset-4">Care Guide</span>
+                    Care guide
                   </button>
-                  <span className="text-stone-300 text-xs shrink-0">•</span>
                   <button 
                     type="button"
                     onClick={() => setIsSizeGuideOpen(true)}
-                    className="flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold tracking-wider uppercase text-soft-black/80 hover:text-soft-black transition-colors cursor-pointer"
+                    className="text-xs font-medium text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer underline underline-offset-4"
                   >
-                    <Ruler className="w-3.5 h-3.5 text-terracotta shrink-0" />
-                    <span className="underline underline-offset-4">Size Guide</span>
+                    Size guide
                   </button>
                 </div>
 
-                {/* Color and Size Row (Side-by-side) */}
-                <div className="flex flex-row justify-start items-end gap-3 sm:gap-5 md:gap-6 w-full">
+                {/* Color and Size Row */}
+                <div className="flex flex-wrap sm:flex-nowrap justify-start items-end gap-6 sm:gap-8 w-full">
                   {/* Color Selection */}
                   <div>
-                    <span className="block text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black mb-2.5">
-                      Color: <span className="font-semibold text-terracotta">{selectedColor}</span>
+                    <span className="block text-xs font-medium text-[#111111] mb-2.5">
+                      Color - <span className="text-[#555558] font-normal">{selectedColor}</span>
                     </span>
-                    <div className="flex flex-nowrap gap-1.5 sm:gap-2">
+                    <div className="flex flex-nowrap gap-2">
                       {colors.map((color) => {
                         const isSelected = selectedColor === color.name;
                         return (
@@ -656,29 +644,28 @@ const RetailPage = () => {
                             key={color.name}
                             type="button"
                             onClick={() => handleColorChange(color.name)}
-                            className={`w-9 h-9 md:w-10 md:h-10 rounded-full p-[2px] transition-all duration-200 shrink-0 cursor-pointer ${
+                            className={`w-9 h-9 md:w-10 md:h-10 rounded-full transition-opacity duration-200 shrink-0 cursor-pointer ${
                               isSelected 
-                                ? 'border-[1.5px] border-soft-black scale-105' 
-                                : 'border-[1.5px] border-transparent opacity-65 hover:opacity-100'
+                                ? 'bg-[#111111] p-[2px]' 
+                                : 'p-[2px] opacity-65 hover:opacity-100'
                             }`}
                             aria-label={`Select ${color.name}`}
                           >
-                            <div className="w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                            <span className={isSelected ? 'block w-full h-full rounded-full bg-white p-[1.5px]' : 'block w-full h-full rounded-full'}>
+                              <span className="block w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                            </span>
                           </button>
                         );
                       })}
                     </div>
                   </div>
 
-                  {/* Vertical Partition */}
-                  <div className="w-[1px] h-9 md:h-10 bg-gradient-to-b from-transparent via-stone/30 to-transparent mb-0.5 shrink-0"></div>
-
                   {/* Size Selection */}
                   <div>
-                    <span className="block text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black mb-2.5">
-                      Size: <span className="font-semibold text-terracotta">{selectedSize}</span>
+                    <span className="block text-xs font-medium text-[#111111] mb-2.5">
+                      Size - <span className="text-[#555558] font-normal">{selectedSize}</span>
                     </span>
-                    <div className="flex gap-1.5 sm:gap-2 justify-start">
+                    <div className="flex gap-2 justify-start">
                       {activeProduct.sizes.map((size) => {
                         const isSelected = selectedSize === size;
                         return (
@@ -686,10 +673,10 @@ const RetailPage = () => {
                             key={size}
                             type="button"
                             onClick={() => setSelectedSize(size)}
-                            className={`min-w-[36px] h-9 md:h-10 px-2.5 rounded-md text-center font-bold text-xs md:text-sm transition-all cursor-pointer flex items-center justify-center shrink-0 ${
+                            className={`min-w-[36px] h-9 md:h-10 px-2.5 rounded-lg text-center font-medium text-xs md:text-sm transition-colors duration-200 cursor-pointer flex items-center justify-center shrink-0 ${
                               isSelected
-                                ? 'bg-soft-black text-white'
-                                : 'bg-[#F6F6F7] text-soft-black'
+                                ? 'bg-[#131E33] text-white'
+                                : 'bg-[#FAF8F5] text-[#111111] hover:bg-[#EAE7E1]'
                             }`}
                           >
                             {size}
@@ -701,37 +688,34 @@ const RetailPage = () => {
                 </div>
               </div>
             ) : (
-              <div className="mb-6 md:mb-8 max-w-md space-y-4">
+              <div className="mb-6 max-w-md space-y-4">
                 {/* Guide Links */}
-                <div className="flex items-center gap-2 md:gap-3">
+                <div className="flex items-center gap-4">
                   <button 
                     type="button"
                     onClick={() => setIsCareGuideOpen(true)}
-                    className="flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold tracking-wider uppercase text-soft-black/80 hover:text-soft-black transition-colors cursor-pointer"
+                    className="text-xs font-medium text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer underline underline-offset-4"
                   >
-                    <Droplets className="w-3.5 h-3.5 text-terracotta shrink-0" />
-                    <span className="underline underline-offset-4">Care Guide</span>
+                    Care guide
                   </button>
-                  <span className="text-stone-300 text-xs shrink-0">•</span>
                   <button 
                     type="button"
                     onClick={() => setIsSizeGuideOpen(true)}
-                    className="flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold tracking-wider uppercase text-soft-black/80 hover:text-soft-black transition-colors cursor-pointer"
+                    className="text-xs font-medium text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer underline underline-offset-4"
                   >
-                    <Ruler className="w-3.5 h-3.5 text-terracotta shrink-0" />
-                    <span className="underline underline-offset-4">Size Guide</span>
+                    Size guide
                   </button>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {/* Belt 1 */}
-                  <div className="flex flex-row justify-start items-end gap-3 sm:gap-5 md:gap-6 w-full p-3 sm:p-3.5 rounded-xl bg-white/50">
+                  <div className="flex flex-wrap sm:flex-nowrap justify-start items-end gap-5 w-full p-3.5 rounded-2xl bg-[#FAF8F5]">
                     {/* Belt 1 Color */}
                     <div>
-                      <span className="block text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black mb-2">
-                        1st Belt: <span className="font-semibold text-terracotta">{comboColor1}</span>
+                      <span className="block text-xs font-medium text-[#111111] mb-2">
+                        1st belt - <span className="text-[#555558] font-normal">{comboColor1}</span>
                       </span>
-                      <div className="flex flex-nowrap gap-1.5 sm:gap-2">
+                      <div className="flex flex-nowrap gap-1.5">
                         {colors.map((color) => {
                           const isSelected = comboColor1 === color.name;
                           return (
@@ -739,30 +723,29 @@ const RetailPage = () => {
                               key={color.name}
                               type="button"
                               onClick={() => { setComboColor1(color.name); handleColorChange(color.name); }}
-                              className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full p-[2px] transition-all duration-200 shrink-0 cursor-pointer ${
+                              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-opacity duration-200 shrink-0 cursor-pointer ${
                                 isSelected 
-                                  ? 'border-[1.5px] border-soft-black scale-105' 
-                                  : 'border-[1.5px] border-transparent opacity-65 hover:opacity-100'
+                                  ? 'bg-[#111111] p-[2px]' 
+                                  : 'p-[2px] opacity-65 hover:opacity-100'
                               }`}
                               title={color.name}
                               aria-label={`Belt 1 ${color.name}`}
                             >
-                              <div className="w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                              <span className={isSelected ? 'block w-full h-full rounded-full bg-white p-[1.5px]' : 'block w-full h-full rounded-full'}>
+                                <span className="block w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                              </span>
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
-                    {/* Vertical Partition */}
-                    <div className="w-[1px] h-8 sm:h-9 md:h-10 bg-gradient-to-b from-transparent via-stone/30 to-transparent mb-0.5 shrink-0"></div>
-
                     {/* Belt 1 Size */}
                     <div>
-                      <span className="block text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black mb-2">
-                        Size: <span className="font-semibold text-terracotta">{comboSize1}</span>
+                      <span className="block text-xs font-medium text-[#111111] mb-2">
+                        Size - <span className="text-[#555558] font-normal">{comboSize1}</span>
                       </span>
-                      <div className="flex gap-1.5 sm:gap-2 justify-start">
+                      <div className="flex gap-1.5 justify-start">
                         {activeProduct.sizes.map((size) => {
                           const isSelected = comboSize1 === size;
                           return (
@@ -770,10 +753,10 @@ const RetailPage = () => {
                               key={size}
                               type="button"
                               onClick={() => setComboSize1(size)}
-                              className={`min-w-[32px] h-8 sm:h-9 md:h-10 px-2 rounded-md text-center font-bold text-xs md:text-sm transition-all cursor-pointer flex items-center justify-center shrink-0 ${
+                              className={`min-w-[32px] h-8 sm:h-9 px-2 rounded-lg text-center font-medium text-xs transition-colors duration-200 cursor-pointer flex items-center justify-center shrink-0 ${
                                 isSelected
-                                  ? 'bg-soft-black text-white'
-                                  : 'bg-[#F6F6F7] text-soft-black'
+                                  ? 'bg-[#131E33] text-white'
+                                  : 'bg-white text-[#111111] hover:bg-[#EAE7E1]'
                               }`}
                             >
                               {size}
@@ -785,13 +768,13 @@ const RetailPage = () => {
                   </div>
 
                   {/* Belt 2 */}
-                  <div className="flex flex-row justify-start items-end gap-3 sm:gap-5 md:gap-6 w-full p-3 sm:p-3.5 rounded-xl bg-white/50">
+                  <div className="flex flex-wrap sm:flex-nowrap justify-start items-end gap-5 w-full p-3.5 rounded-2xl bg-[#FAF8F5]">
                     {/* Belt 2 Color */}
                     <div>
-                      <span className="block text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black mb-2">
-                        2nd Belt: <span className="font-semibold text-terracotta">{comboColor2}</span>
+                      <span className="block text-xs font-medium text-[#111111] mb-2">
+                        2nd belt - <span className="text-[#555558] font-normal">{comboColor2}</span>
                       </span>
-                      <div className="flex flex-nowrap gap-1.5 sm:gap-2">
+                      <div className="flex flex-nowrap gap-1.5">
                         {colors.map((color) => {
                           const isSelected = comboColor2 === color.name;
                           return (
@@ -799,30 +782,29 @@ const RetailPage = () => {
                               key={color.name}
                               type="button"
                               onClick={() => { setComboColor2(color.name); handleColorChange(color.name); }}
-                              className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full p-[2px] transition-all duration-200 shrink-0 cursor-pointer ${
+                              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-opacity duration-200 shrink-0 cursor-pointer ${
                                 isSelected 
-                                  ? 'border-[1.5px] border-soft-black scale-105' 
-                                  : 'border-[1.5px] border-transparent opacity-65 hover:opacity-100'
+                                  ? 'bg-[#111111] p-[2px]' 
+                                  : 'p-[2px] opacity-65 hover:opacity-100'
                               }`}
                               title={color.name}
                               aria-label={`Belt 2 ${color.name}`}
                             >
-                              <div className="w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                              <span className={isSelected ? 'block w-full h-full rounded-full bg-white p-[1.5px]' : 'block w-full h-full rounded-full'}>
+                                <span className="block w-full h-full rounded-full" style={{ backgroundColor: color.hex }} />
+                              </span>
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
-                    {/* Vertical Partition */}
-                    <div className="w-[1px] h-8 sm:h-9 md:h-10 bg-gradient-to-b from-transparent via-stone/30 to-transparent mb-0.5 shrink-0"></div>
-
                     {/* Belt 2 Size */}
                     <div>
-                      <span className="block text-[10px] md:text-xs font-bold tracking-wider uppercase text-soft-black mb-2">
-                        Size: <span className="font-semibold text-terracotta">{comboSize2}</span>
+                      <span className="block text-xs font-medium text-[#111111] mb-2">
+                        Size - <span className="text-[#555558] font-normal">{comboSize2}</span>
                       </span>
-                      <div className="flex gap-1.5 sm:gap-2 justify-start">
+                      <div className="flex gap-1.5 justify-start">
                         {activeProduct.sizes.map((size) => {
                           const isSelected = comboSize2 === size;
                           return (
@@ -830,10 +812,10 @@ const RetailPage = () => {
                               key={size}
                               type="button"
                               onClick={() => setComboSize2(size)}
-                              className={`min-w-[32px] h-8 sm:h-9 md:h-10 px-2 rounded-md text-center font-bold text-xs md:text-sm transition-all cursor-pointer flex items-center justify-center shrink-0 ${
+                              className={`min-w-[32px] h-8 sm:h-9 px-2 rounded-lg text-center font-medium text-xs transition-colors duration-200 cursor-pointer flex items-center justify-center shrink-0 ${
                                 isSelected
-                                  ? 'bg-soft-black text-white'
-                                  : 'bg-[#F6F6F7] text-soft-black'
+                                  ? 'bg-[#131E33] text-white'
+                                  : 'bg-white text-[#111111] hover:bg-[#EAE7E1]'
                               }`}
                             >
                               {size}
@@ -844,193 +826,170 @@ const RetailPage = () => {
                     </div>
                   </div>
                   
-                  <p className="text-[12px] md:text-[13px] font-medium text-dark-charcoal/70 italic text-center pt-1">
-                    * Please select colors for both belts in your combo set.
+                  <p className="text-xs text-[#555558] text-center pt-1">
+                    Select colors and sizes for both belts in your combo set.
                   </p>
                 </div>
               </div>
             )}
 
             {/* CTA Buttons */}
-            <div ref={ctaRef} className="flex flex-col mb-10 md:mb-12">
-              <div className="flex flex-col gap-3 md:gap-3.5">
+            <div ref={ctaRef} className="flex flex-col mb-8 md:mb-10">
+              <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-2.5 sm:gap-3 w-full">
-                  {/* ORDER NOW Button (Left side, 50% width) */}
                   <button 
                     type="button"
                     onClick={() => setIsOrderFormOpen(true)}
                     disabled={!isOrderReady}
-                    className={`relative overflow-hidden group flex-1 h-[48px] md:h-[52px] flex items-center justify-center bg-[#1C2841] text-white px-4 sm:px-6 text-xs font-bold uppercase tracking-[0.18em] rounded-xl transition-all duration-300 ${
+                    className={`flex-1 h-12 md:h-[52px] flex items-center justify-center gap-2 bg-[#131E33] text-white px-5 text-xs sm:text-sm font-medium rounded-xl transition-colors duration-200 ${
                       !isOrderReady 
                         ? 'opacity-50 cursor-not-allowed' 
-                        : 'hover:bg-[#131E33] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] cursor-pointer'
+                        : 'hover:bg-[#1C2841] cursor-pointer'
                     }`}
                   >
-                    {/* Shimmer Light Sweep on Hover */}
-                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                    <span className="relative z-10 transition-all duration-300 group-hover:tracking-[0.22em]">{orderButtonContent}</span>
+                    <span>{orderButtonContent}</span>
+                    {isOrderReady && <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />}
                   </button>
 
-                  {/* ADD TO CART Button (Right side, 50% width, text only, no icon) */}
                   <button
                     type="button"
                     onClick={handleAddToCartClick}
                     disabled={!isOrderReady}
-                    className={`relative overflow-hidden group flex-1 h-[48px] md:h-[52px] flex items-center justify-center px-4 sm:px-6 text-xs font-bold uppercase tracking-[0.18em] rounded-xl transition-all duration-300 ${
+                    className={`flex-1 h-12 md:h-[52px] flex items-center justify-center px-5 text-xs sm:text-sm font-medium rounded-xl transition-colors duration-200 ${
                       isCartedAnimation
-                        ? 'bg-emerald-600 text-white scale-[1.01]'
-                        : 'bg-[#F6F6F7] text-soft-black hover:bg-[#131E33] hover:text-white hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] cursor-pointer'
+                        ? 'bg-[#C85A32] text-white'
+                        : 'bg-[#FAF8F5] text-[#111111] hover:bg-[#EAE7E1] cursor-pointer'
                     } ${!isOrderReady ? 'opacity-50 cursor-not-allowed' : ''}`}
                     title="Add to Cart"
                     aria-label="Add to Cart"
                   >
-                    <span className="relative z-10 transition-all duration-300 group-hover:tracking-[0.22em]">
-                      {isCartedAnimation ? 'ADDED TO CART!' : 'ADD TO CART'}
+                    <span>
+                      {isCartedAnimation ? 'Added to cart' : 'Add to cart'}
                     </span>
                   </button>
                 </div>
 
-                {/* WHATSAPP Button */}
+                {/* WhatsApp Secondary Action */}
                 <a 
                   href="https://wa.me/8801940689061"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative overflow-hidden group w-full h-[48px] md:h-[52px] flex items-center justify-center bg-[#25D366] text-white px-8 text-xs font-bold uppercase tracking-[0.2em] rounded-xl shadow-xs hover:bg-[#20BD5A] hover:shadow-md hover:shadow-[#25D366]/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-300 cursor-pointer"
+                  className="w-full h-12 md:h-[52px] flex items-center justify-center gap-2.5 bg-[#FAF2EE] text-[#A84420] hover:bg-[#F3E4DC] px-6 text-xs sm:text-sm font-medium rounded-xl transition-colors duration-200 cursor-pointer"
                 >
-                  <svg viewBox="0 0 24 24" className="w-4 h-4 md:w-5 md:h-5 mr-2 md:mr-3 fill-current relative z-10 transition-transform duration-300 group-hover:scale-110">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
                   </svg>
-                  <span className="relative z-10 transition-all duration-300 group-hover:tracking-[0.24em]">WHATSAPP</span>
+                  <span>Order on WhatsApp</span>
                 </a>
               </div>
-              <p className="text-[11.5px] sm:text-[12px] md:text-[13px] text-dark-charcoal/75 mt-3 md:mt-4 italic text-center font-medium px-2 leading-relaxed max-w-md mx-auto">
-                Need custom sizing or bulk/corporate orders? Tap WhatsApp to chat directly with our workshop.
+              <p className="text-xs text-[#555558] mt-3 text-center px-2 leading-relaxed max-w-md mx-auto">
+                Need custom sizing or bulk corporate orders? Message our workshop directly on WhatsApp.
               </p>
             </div>
 
-            {/* Expandable Accordions - Card View on Mobile */}
-            <div className="bg-white sm:bg-transparent -0 sm: p-2 sm:p-0 rounded-2xl sm:rounded-none overflow-hidden shadow-none mb-0">
+            {/* Expandable Accordions */}
+            <div className="space-y-3 mb-0">
               <Accordion 
-                title={
-                  <div className="flex items-center gap-3">
-                    <AlignLeft className="w-4 h-4 text-terracotta" />
-                    <span>Description</span>
-                  </div>
-                } 
+                title="Description" 
                 isOpen={!!openAccordions['description']} 
                 onClick={() => toggleAccordion('description')}
               >
-                <div className="space-y-3 leading-relaxed text-dark-charcoal/90">
+                <div className="space-y-3 leading-relaxed text-[#555558]">
                   <p>{activeProduct.shortDesc}</p>
                   <p>{activeProduct.retailDesc}</p>
                 </div>
               </Accordion>
 
               <Accordion 
-                title={
-                  <div className="flex items-center gap-3">
-                    <Layers className="w-4 h-4 text-terracotta" />
-                    <span>Materials & Specifications</span>
-                  </div>
-                } 
+                title="Materials & Specifications" 
                 isOpen={!!openAccordions['materials']} 
                 onClick={() => toggleAccordion('materials')}
               >
-                <ul className="space-y-2 text-dark-charcoal/90">
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Cord:</strong> 100% natural, eco-friendly high-grade braided cotton</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Hardware:</strong> Rust-resistant metal pin buckle with matte brushed finish</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Dimensions:</strong> {activeProduct.dimensionsText}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Flexibility:</strong> Micro-adjustable weave - fasten the buckle prong at any point along the belt for a custom fit</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Origin:</strong> Proudly handcrafted in Bangladesh</span>
-                  </li>
-                </ul>
+                <div className="space-y-2.5 text-[#555558]">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-28">Cord</span>
+                    <span>100% natural, high-grade combed braided cotton</span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-28">Hardware</span>
+                    <span>Rust-resistant zinc-alloy pin buckle with matte brushed finish</span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-28">Dimensions</span>
+                    <span>{activeProduct.dimensionsText}</span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-28">Flexibility</span>
+                    <span>Micro-adjustable weave - fasten the buckle prong anywhere along the belt</span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-28">Origin</span>
+                    <span>Handcrafted in Bangladesh</span>
+                  </div>
+                </div>
               </Accordion>
 
               <Accordion 
-                title={
-                  <div className="flex items-center gap-3">
-                    <Truck className="w-4 h-4 text-terracotta" />
-                    <span>Shipping</span>
-                  </div>
-                } 
+                title="Shipping" 
                 isOpen={!!openAccordions['shipping']} 
                 onClick={() => toggleAccordion('shipping')}
               >
-                <div className="space-y-3 leading-relaxed text-dark-charcoal/90">
+                <div className="space-y-2.5 leading-relaxed text-[#555558]">
                   <p>
-                    We ship all orders promptly via trusted express couriers:
+                    Orders dispatch nationwide via express courier with full tracking:
                   </p>
-                  <ul className="space-y-2">
-                    <li className="flex items-start">
-                      <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                      <span><strong className="font-semibold text-soft-black">Express Delivery:</strong> 2 to 4 Working Days (Home Delivery Nationwide)</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                      <span><strong className="font-semibold text-soft-black">Standard Delivery Charge:</strong> ৳ 100 (All over Bangladesh)</span>
-                    </li>
-                  </ul>
-                  <p className="text-xs text-dark-charcoal/70 italic pt-1">
-                    * You will receive an SMS and phone confirmation as soon as your parcel is dispatched.
+                  <div className="space-y-2">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                      <span className="font-medium text-[#111111] shrink-0 sm:w-32">Express delivery</span>
+                      <span>2 to 4 working days across Bangladesh</span>
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                      <span className="font-medium text-[#111111] shrink-0 sm:w-32">Delivery charge</span>
+                      <span>৳100 flat nationwide</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-[#71717A] pt-1">
+                    SMS and phone confirmation are sent upon dispatch.
                   </p>
                 </div>
               </Accordion>
 
               <Accordion 
-                title={
-                  <div className="flex items-center gap-3">
-                    <AlertCircle className="w-4 h-4 text-terracotta" />
-                    <span>Disclaimer</span>
-                  </div>
-                } 
+                title="Open-Box Check & Disclaimer" 
                 isOpen={!!openAccordions['disclaimer']} 
                 onClick={() => toggleAccordion('disclaimer')}
               >
-                <ul className="space-y-2.5 leading-relaxed text-dark-charcoal/90">
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Open-Box Checking:</strong> Please check your product in front of the delivery rider before making payment.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Instant Return:</strong> If you notice any size issue or defect, you can return it instantly with zero return hassle.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Color Note:</strong> Slight color variations may occur due to studio lighting and individual screen displays.</span>
-                  </li>
-                </ul>
+                <div className="space-y-2.5 leading-relaxed text-[#555558]">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-32">Open-box check</span>
+                    <span>Inspect your belt in front of the delivery rider before making payment.</span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-32">Instant return</span>
+                    <span>If any size issue or defect appears during doorstep inspection, return it on the spot.</span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                    <span className="font-medium text-[#111111] shrink-0 sm:w-32">Color note</span>
+                    <span>Minor shade differences can occur across different screens and ambient lighting.</span>
+                  </div>
+                </div>
               </Accordion>
             </div>
 
-            {/* Compact Craftsmanship Metrics */}
-            <div className="mt-2.5 px-3.5 py-3 sm:px-4 sm:py-3.5 bg-white rounded-2xl sm:rounded-none shadow-none">
-              <div className="grid grid-cols-3 gap-2 text-center">
+            {/* Craftsmanship Metrics */}
+            <div className="mt-3 px-4 py-4 bg-[#FAF8F5] rounded-2xl">
+              <div className="grid grid-cols-3 gap-2 text-center tabular-nums">
                 <div className="px-1">
-                  <span className="block text-sm sm:text-base font-bold text-soft-black leading-tight">1,400+</span>
-                  <span className="text-[11px] uppercase tracking-wider text-dark-charcoal/70 block mt-0.5 font-semibold">Hand Knots</span>
+                  <span className="block text-base sm:text-lg font-medium text-[#111111] leading-tight">1,400+</span>
+                  <span className="text-xs text-[#555558] block mt-0.5">Hand knots</span>
                 </div>
                 <div className="px-1">
-                  <span className="block text-sm sm:text-base font-bold text-soft-black leading-tight">100%</span>
-                  <span className="text-[11px] uppercase tracking-wider text-dark-charcoal/70 block mt-0.5 font-semibold">Pure Cotton</span>
+                  <span className="block text-base sm:text-lg font-medium text-[#111111] leading-tight">100%</span>
+                  <span className="text-xs text-[#555558] block mt-0.5">Pure cotton</span>
                 </div>
                 <div className="px-1">
-                  <span className="block text-sm sm:text-base font-bold text-soft-black leading-tight">50 KG+</span>
-                  <span className="text-[11px] uppercase tracking-wider text-dark-charcoal/70 block mt-0.5 font-semibold">Tested Load</span>
+                  <span className="block text-base sm:text-lg font-medium text-[#111111] leading-tight">50 kg+</span>
+                  <span className="text-xs text-[#555558] block mt-0.5">Tested load</span>
                 </div>
               </div>
             </div>
@@ -1039,58 +998,49 @@ const RetailPage = () => {
         
       </div>
 
-      {/* ========================================================================= */}
-      {/* 1. COMPARISON SECTION (ABOVE) - Shown for Adult Belt only */}
-      {/* ========================================================================= */}
+      {/* 1. Comparison Section - Adult Belt */}
       {activeProductId === 'adult' && (
-        <section className="w-full bg-[#F5F1E8] py-8 sm:py-10 md:py-16 mt-2 sm:mt-6 md:mt-12 font-sans">
+        <section className="w-full bg-[#FAF8F5] py-12 md:py-16 mt-4 md:mt-10 font-sans">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
             
             {/* Section Header */}
-            <div className="mb-6 md:mb-10 text-center md:text-left pb-4">
-              <span className="text-[11px] md:text-xs font-semibold uppercase tracking-widest text-terracotta block mb-1">
-                Engineered For Comfort & Durability
+            <div className="mb-8 md:mb-10 text-center md:text-left">
+              <span className="text-xs font-medium text-[#C85A32] block mb-2">
+                Engineered for comfort and durability
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-soft-black tracking-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-[#111111] tracking-tight">
                 Why Macramé vs Traditional Belts
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start lg:items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
               
-              {/* Image: Stays above on mobile, on the left on desktop */}
-              <div className="lg:col-span-5 relative group">
-                <div className="relative overflow-hidden rounded-2xl sm:rounded-none bg-white aspect-[4/3] sm:aspect-[4/3] lg:aspect-auto lg:h-[440px] shadow-none">
+              {/* Photo */}
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden bg-white aspect-[4/3] lg:aspect-auto lg:h-[440px]">
                   <img 
                     src={comparisonImg} 
                     alt="Traditional Belt vs AST Macramé Comparison" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute top-2.5 left-2.5 bg-[#1A1A1A]/85 backdrop-blur-md text-stone-300 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md select-none">
-                    Traditional Belt
-                  </div>
-                  <div className="absolute top-2.5 right-2.5 bg-[#1C2841]/95 backdrop-blur-md text-white text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md select-none">
-                    AST Macramé
-                  </div>
                 </div>
               </div>
 
               {/* Comparison Content */}
               <div className="lg:col-span-7">
                 
-                {/* MOBILE VIEW ONLY: Side-by-side tabs to switch between the 3 comparison points */}
+                {/* Mobile Tabs */}
                 <div className="block lg:hidden">
-                  {/* 3 Mobile Tabs */}
-                  <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#EAE5DA] rounded-xl mb-3 shadow-none">
+                  <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#EAE7E1] rounded-xl mb-4">
                     <button
                       type="button"
                       onClick={() => setComparisonTab(0)}
-                      className={`py-2 px-1 text-[11px] font-bold uppercase tracking-wider transition-all rounded-xl text-center cursor-pointer ${
+                      className={`py-2 px-2 text-xs font-medium transition-colors duration-200 rounded-lg text-center cursor-pointer ${
                         comparisonTab === 0
-                          ? 'bg-soft-black text-white shadow-none'
-                          : 'bg-transparent text-dark-charcoal hover:bg-white/40'
+                          ? 'bg-[#131E33] text-white'
+                          : 'text-[#555558] hover:text-[#111111]'
                       }`}
                     >
                       Comfort
@@ -1099,22 +1049,22 @@ const RetailPage = () => {
                     <button
                       type="button"
                       onClick={() => setComparisonTab(1)}
-                      className={`py-2 px-1 text-[11px] font-bold uppercase tracking-wider transition-all rounded-xl text-center cursor-pointer ${
+                      className={`py-2 px-2 text-xs font-medium transition-colors duration-200 rounded-lg text-center cursor-pointer ${
                         comparisonTab === 1
-                          ? 'bg-soft-black text-white shadow-none'
-                          : 'bg-transparent text-dark-charcoal hover:bg-white/40'
+                          ? 'bg-[#131E33] text-white'
+                          : 'text-[#555558] hover:text-[#111111]'
                       }`}
                     >
-                      Fit & Holes
+                      Fit &amp; holes
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setComparisonTab(2)}
-                      className={`py-2 px-1 text-[11px] font-bold uppercase tracking-wider transition-all rounded-xl text-center cursor-pointer ${
+                      className={`py-2 px-2 text-xs font-medium transition-colors duration-200 rounded-lg text-center cursor-pointer ${
                         comparisonTab === 2
-                          ? 'bg-soft-black text-white shadow-none'
-                          : 'bg-transparent text-dark-charcoal hover:bg-white/40'
+                          ? 'bg-[#131E33] text-white'
+                          : 'text-[#555558] hover:text-[#111111]'
                       }`}
                     >
                       Climate
@@ -1126,32 +1076,26 @@ const RetailPage = () => {
                     {comparisonTab === 0 && (
                       <motion.div
                         key="mob-0"
-                        initial={{ opacity: 0, y: 6 }}
+                        initial={{ opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
+                        exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.15 }}
-                        className="bg-white p-4 rounded-2xl shadow-none"
+                        className="bg-white p-4 rounded-2xl"
                       >
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-soft-black mb-2.5 pb-1.5">
-                          Dynamic Waist Comfort vs Rigid Pinching
+                        <h3 className="text-sm font-medium text-[#111111] mb-3">
+                          Dynamic waist comfort vs rigid pinching
                         </h3>
-                        <div className="space-y-2 text-[11px]">
-                          <div className="p-3 bg-[#EEEEF0] rounded-xl">
-                            <div className="flex items-center gap-1.5 mb-1 font-bold text-stone-600 uppercase text-[10.5px] tracking-wider">
-                              <span className="w-3.5 h-3.5 rounded-full bg-stone-300/80 text-stone-600 flex items-center justify-center text-[9.5px] font-bold shrink-0">✕</span>
-                              <span>Traditional Leather / Faux</span>
-                            </div>
-                            <p className="text-dark-charcoal/75 leading-relaxed">
-                              Stiff & unyielding structure pinches your abdomen when sitting or after heavy meals.
+                        <div className="space-y-2.5 text-xs">
+                          <div className="p-3.5 bg-[#F2F0EC] rounded-xl">
+                            <div className="font-medium text-[#555558] mb-1">Traditional leather / faux</div>
+                            <p className="text-[#555558] leading-relaxed">
+                              Stiff structure pinches your abdomen when sitting or after meals.
                             </p>
                           </div>
-                          <div className="p-3 bg-[#F6F6F7] rounded-xl">
-                            <div className="flex items-center gap-1.5 mb-1 font-bold text-[#1C2841] uppercase text-[10.5px] tracking-wider">
-                              <span className="w-3.5 h-3.5 rounded-full bg-[#1C2841]/10 text-[#1C2841] flex items-center justify-center text-[9.5px] font-bold shrink-0">✓</span>
-                              <span>AST Hand-Knotted Macramé</span>
-                            </div>
-                            <p className="text-soft-black leading-relaxed font-normal">
-                              Natural knot matrix breathes and flexes dynamically with your waist's natural movement.
+                          <div className="p-3.5 bg-[#FAF8F5] rounded-xl">
+                            <div className="font-medium text-[#131E33] mb-1">AST hand-knotted macramé</div>
+                            <p className="text-[#111111] leading-relaxed">
+                              Natural knot matrix breathes and flexes with your waist throughout the day.
                             </p>
                           </div>
                         </div>
@@ -1161,32 +1105,26 @@ const RetailPage = () => {
                     {comparisonTab === 1 && (
                       <motion.div
                         key="mob-1"
-                        initial={{ opacity: 0, y: 6 }}
+                        initial={{ opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
+                        exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.15 }}
-                        className="bg-white p-4 rounded-2xl shadow-none"
+                        className="bg-white p-4 rounded-2xl"
                       >
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-soft-black mb-2.5 pb-1.5">
-                          Millimeter Precision vs 5 Fixed Holes
+                        <h3 className="text-sm font-medium text-[#111111] mb-3">
+                          Millimeter precision vs 5 fixed holes
                         </h3>
-                        <div className="space-y-2 text-[11px]">
-                          <div className="p-3 bg-[#EEEEF0] rounded-xl">
-                            <div className="flex items-center gap-1.5 mb-1 font-bold text-stone-600 uppercase text-[10.5px] tracking-wider">
-                              <span className="w-3.5 h-3.5 rounded-full bg-stone-300/80 text-stone-600 flex items-center justify-center text-[9.5px] font-bold shrink-0">✕</span>
-                              <span>Traditional Punch Holes</span>
-                            </div>
-                            <p className="text-dark-charcoal/75 leading-relaxed">
-                              Only 5 fixed holes spaced 1 inch apart - always either 1 inch too tight or 1 inch too loose.
+                        <div className="space-y-2.5 text-xs">
+                          <div className="p-3.5 bg-[#F2F0EC] rounded-xl">
+                            <div className="font-medium text-[#555558] mb-1">Traditional punch holes</div>
+                            <p className="text-[#555558] leading-relaxed">
+                              Fixed 1-inch spacing leaves most people between two holes - either too tight or too loose.
                             </p>
                           </div>
-                          <div className="p-3 bg-[#F6F6F7] rounded-xl">
-                            <div className="flex items-center gap-1.5 mb-1 font-bold text-[#1C2841] uppercase text-[10.5px] tracking-wider">
-                              <span className="w-3.5 h-3.5 rounded-full bg-[#1C2841]/10 text-[#1C2841] flex items-center justify-center text-[9.5px] font-bold shrink-0">✓</span>
-                              <span>AST Infinite Adjustment</span>
-                            </div>
-                            <p className="text-soft-black leading-relaxed font-normal">
-                              Insert prong through any knot anywhere along the belt for 100% millimeter-precise fit.
+                          <div className="p-3.5 bg-[#FAF8F5] rounded-xl">
+                            <div className="font-medium text-[#131E33] mb-1">AST pin-anywhere fit</div>
+                            <p className="text-[#111111] leading-relaxed">
+                              Fasten the prong through any knot anywhere along the braid for an exact custom fit.
                             </p>
                           </div>
                         </div>
@@ -1196,32 +1134,26 @@ const RetailPage = () => {
                     {comparisonTab === 2 && (
                       <motion.div
                         key="mob-2"
-                        initial={{ opacity: 0, y: 6 }}
+                        initial={{ opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
+                        exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.15 }}
-                        className="bg-white p-4 rounded-2xl shadow-none"
+                        className="bg-white p-4 rounded-2xl"
                       >
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-soft-black mb-2.5 pb-1.5">
-                          Bangladesh Monsoon & Climate Durability
+                        <h3 className="text-sm font-medium text-[#111111] mb-3">
+                          Built for monsoon humidity
                         </h3>
-                        <div className="space-y-2 text-[11px]">
-                          <div className="p-3 bg-[#EEEEF0] rounded-xl">
-                            <div className="flex items-center gap-1.5 mb-1 font-bold text-stone-600 uppercase text-[10.5px] tracking-wider">
-                              <span className="w-3.5 h-3.5 rounded-full bg-stone-300/80 text-stone-600 flex items-center justify-center text-[9.5px] font-bold shrink-0">✕</span>
-                              <span>Faux Leather Peeling</span>
-                            </div>
-                            <p className="text-dark-charcoal/75 leading-relaxed">
-                              Traps body sweat & heat, cracking and peeling into messy flakes in BD monsoon humidity.
+                        <div className="space-y-2.5 text-xs">
+                          <div className="p-3.5 bg-[#F2F0EC] rounded-xl">
+                            <div className="font-medium text-[#555558] mb-1">Faux leather peeling</div>
+                            <p className="text-[#555558] leading-relaxed">
+                              Traps sweat and heat, cracking into flakes within months in warm humidity.
                             </p>
                           </div>
-                          <div className="p-3 bg-[#F6F6F7] rounded-xl">
-                            <div className="flex items-center gap-1.5 mb-1 font-bold text-[#1C2841] uppercase text-[10.5px] tracking-wider">
-                              <span className="w-3.5 h-3.5 rounded-full bg-[#1C2841]/10 text-[#1C2841] flex items-center justify-center text-[9.5px] font-bold shrink-0">✓</span>
-                              <span>100% Combed Cotton</span>
-                            </div>
-                            <p className="text-soft-black leading-relaxed font-normal">
-                              Naturally breathable organic cotton cord and rust-proof zinc alloy hardware built for years of wear.
+                          <div className="p-3.5 bg-[#FAF8F5] rounded-xl">
+                            <div className="font-medium text-[#131E33] mb-1">100% combed cotton</div>
+                            <p className="text-[#111111] leading-relaxed">
+                              Breathable organic cotton cord and rust-resistant zinc-alloy buckle made for daily wear.
                             </p>
                           </div>
                         </div>
@@ -1230,87 +1162,63 @@ const RetailPage = () => {
                   </AnimatePresence>
                 </div>
 
-                {/* DESKTOP VIEW: All 3 Comparison Cards */}
-                <div className="hidden lg:block space-y-3.5">
-                  <div className="bg-white p-5 rounded-2xl shadow-none">
-                    <div className="flex items-center gap-2 mb-2">
-                      <h3 className="text-sm font-bold uppercase tracking-wider text-soft-black">
-                        Dynamic Waist Comfort vs Rigid Pinching
-                      </h3>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 text-xs mt-2.5">
-                      <div className="p-3.5 bg-[#EEEEF0] rounded-xl">
-                        <div className="flex items-center gap-1.5 mb-1 font-bold text-stone-600 uppercase text-[11px] tracking-wider">
-                          <span className="w-3.5 h-3.5 rounded-full bg-stone-300/80 text-stone-600 flex items-center justify-center text-[9.5px] font-bold shrink-0">✕</span>
-                          <span>Traditional Leather</span>
-                        </div>
-                        <p className="text-dark-charcoal/75 leading-relaxed text-xs">
+                {/* Desktop View: 3 Comparison Cards */}
+                <div className="hidden lg:block space-y-4">
+                  <div className="bg-white p-5 rounded-2xl">
+                    <h3 className="text-sm font-medium text-[#111111] mb-3">
+                      Dynamic waist comfort vs rigid pinching
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3 text-xs">
+                      <div className="p-4 bg-[#F2F0EC] rounded-xl">
+                        <div className="font-medium text-[#555558] mb-1">Traditional leather</div>
+                        <p className="text-[#555558] leading-relaxed">
                           Stiff structure pinches your waist and abdomen when sitting or after meals.
                         </p>
                       </div>
-                      <div className="p-3.5 bg-[#F6F6F7] rounded-xl">
-                        <div className="flex items-center gap-1.5 mb-1 font-bold text-[#1C2841] uppercase text-[11px] tracking-wider">
-                          <span className="w-3.5 h-3.5 rounded-full bg-[#1C2841]/10 text-[#1C2841] flex items-center justify-center text-[9.5px] font-bold shrink-0">✓</span>
-                          <span>AST Hand-Knotted</span>
-                        </div>
-                        <p className="text-soft-black leading-relaxed font-normal text-xs">
-                          Natural interlocking knot matrix breathes and flexes dynamically with your waist.
+                      <div className="p-4 bg-[#FAF8F5] rounded-xl">
+                        <div className="font-medium text-[#131E33] mb-1">AST hand-knotted</div>
+                        <p className="text-[#111111] leading-relaxed">
+                          Interlocking cotton knots breathe and flex dynamically with natural movement.
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-white p-5 rounded-2xl shadow-none">
-                    <div className="flex items-center gap-2 mb-2">
-                      <h3 className="text-sm font-bold uppercase tracking-wider text-soft-black">
-                        Millimeter Fit Precision (No Hole Constraints)
-                      </h3>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 text-xs mt-2.5">
-                      <div className="p-3.5 bg-[#EEEEF0] rounded-xl">
-                        <div className="flex items-center gap-1.5 mb-1 font-bold text-stone-600 uppercase text-[11px] tracking-wider">
-                          <span className="w-3.5 h-3.5 rounded-full bg-stone-300/80 text-stone-600 flex items-center justify-center text-[9.5px] font-bold shrink-0">✕</span>
-                          <span>Traditional Holes</span>
-                        </div>
-                        <p className="text-dark-charcoal/75 leading-relaxed text-xs">
-                          Limited to 5 fixed punch holes spaced 1 inch apart - always either too tight or too loose.
+                  <div className="bg-white p-5 rounded-2xl">
+                    <h3 className="text-sm font-medium text-[#111111] mb-3">
+                      Millimeter precision without fixed holes
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3 text-xs">
+                      <div className="p-4 bg-[#F2F0EC] rounded-xl">
+                        <div className="font-medium text-[#555558] mb-1">Traditional holes</div>
+                        <p className="text-[#555558] leading-relaxed">
+                          Limited to 5 fixed punch holes 1 inch apart - always either too tight or too loose.
                         </p>
                       </div>
-                      <div className="p-3.5 bg-[#F6F6F7] rounded-xl">
-                        <div className="flex items-center gap-1.5 mb-1 font-bold text-[#1C2841] uppercase text-[11px] tracking-wider">
-                          <span className="w-3.5 h-3.5 rounded-full bg-[#1C2841]/10 text-[#1C2841] flex items-center justify-center text-[9.5px] font-bold shrink-0">✓</span>
-                          <span>Infinite Adjustment</span>
-                        </div>
-                        <p className="text-soft-black leading-relaxed font-normal text-xs">
-                          Insert the buckle prong through any knot anywhere along the belt for millimeter-precise fit.
+                      <div className="p-4 bg-[#FAF8F5] rounded-xl">
+                        <div className="font-medium text-[#131E33] mb-1">Pin-anywhere adjustment</div>
+                        <p className="text-[#111111] leading-relaxed">
+                          Insert the buckle prong through any knot along the belt for an exact waist fit.
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-white p-5 rounded-2xl shadow-none">
-                    <div className="flex items-center gap-2 mb-2">
-                      <h3 className="text-sm font-bold uppercase tracking-wider text-soft-black">
-                        Built for Bangladesh Humidity & Monsoon
-                      </h3>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 text-xs mt-2.5">
-                      <div className="p-3.5 bg-[#EEEEF0] rounded-xl">
-                        <div className="flex items-center gap-1.5 mb-1 font-bold text-stone-600 uppercase text-[11px] tracking-wider">
-                          <span className="w-3.5 h-3.5 rounded-full bg-stone-300/80 text-stone-600 flex items-center justify-center text-[9.5px] font-bold shrink-0">✕</span>
-                          <span>Faux Leather Cracking</span>
-                        </div>
-                        <p className="text-dark-charcoal/75 leading-relaxed text-xs">
-                          Traps sweat and heat, peeling apart into messy flakes within months in tropical humidity.
+                  <div className="bg-white p-5 rounded-2xl">
+                    <h3 className="text-sm font-medium text-[#111111] mb-3">
+                      Built for Bangladesh heat and monsoon
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3 text-xs">
+                      <div className="p-4 bg-[#F2F0EC] rounded-xl">
+                        <div className="font-medium text-[#555558] mb-1">Faux leather cracking</div>
+                        <p className="text-[#555558] leading-relaxed">
+                          Traps sweat and heat, peeling into flakes within months in coastal humidity.
                         </p>
                       </div>
-                      <div className="p-3.5 bg-[#F6F6F7] rounded-xl">
-                        <div className="flex items-center gap-1.5 mb-1 font-bold text-[#1C2841] uppercase text-[11px] tracking-wider">
-                          <span className="w-3.5 h-3.5 rounded-full bg-[#1C2841]/10 text-[#1C2841] flex items-center justify-center text-[9.5px] font-bold shrink-0">✓</span>
-                          <span>100% Combed Cotton</span>
-                        </div>
-                        <p className="text-soft-black leading-relaxed font-normal text-xs">
-                          Naturally breathable organic cotton cord and rust-proof zinc alloy hardware that lasts for years.
+                      <div className="p-4 bg-[#FAF8F5] rounded-xl">
+                        <div className="font-medium text-[#131E33] mb-1">100% combed cotton</div>
+                        <p className="text-[#111111] leading-relaxed">
+                          Breathable natural cotton cord and anti-rust zinc-alloy hardware built to last.
                         </p>
                       </div>
                     </div>
@@ -1325,63 +1233,58 @@ const RetailPage = () => {
         </section>
       )}
 
-      {/* ========================================================================= */}
-      {/* 2. GUARANTEE SECTION (BELOW) - Shown for BOTH Adult & Kids */}
-      {/* ========================================================================= */}
-      <section className="w-full bg-[#F6F6F7] py-10 md:py-16 font-sans">
+      {/* 2. Guarantee Section */}
+      <section className="w-full bg-[#F6F6F7] py-12 md:py-16 font-sans">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           
           {/* Section Header */}
-          <div className="mb-6 md:mb-10 text-center md:text-left pb-4">
-            <span className="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-[#131E33] block mb-1">
-              Zero Risk Cash On Delivery
+          <div className="mb-8 md:mb-10 text-center md:text-left">
+            <span className="text-xs font-medium text-[#131E33] block mb-2">
+              Cash on delivery guarantee
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-soft-black tracking-tight">
-              100% Peace of Mind Guarantee
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-[#111111] tracking-tight">
+              Doorstep Inspection Before Payment
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left: Unboxing Image */}
-            <div className="lg:col-span-5 relative group">
-              <div className="relative overflow-hidden rounded-2xl bg-white aspect-[4/3] sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] shadow-none">
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden bg-white aspect-[4/3] lg:aspect-auto lg:h-[380px]">
                 <img 
                   src={unboxingImg} 
-                  alt="AST Macramé Premium Unboxing & Quality Guarantee" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  alt="AST Macramé Unboxing & Quality Guarantee" 
+                  className="w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="absolute bottom-3 left-3 bg-[#1C2841] text-white text-[9.5px] sm:text-[10px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-xl">
-                  100% Risk-Free Delivery
-                </div>
               </div>
             </div>
 
-            {/* Right: 2 Big Trust Guarantee Pillars */}
+            {/* Right: Guarantee Cards */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-none">
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#131E33] block mb-1.5">
-                  Doorstep Verification
+              <div className="bg-white p-5 sm:p-6 rounded-2xl">
+                <span className="text-xs font-medium text-[#C85A32] block mb-1.5">
+                  Doorstep verification
                 </span>
-                <h3 className="text-sm sm:text-base font-bold text-soft-black uppercase tracking-wider mb-2">
-                  Open-Box Inspection in Front of Rider
+                <h3 className="text-base sm:text-lg font-medium text-[#111111] mb-2">
+                  Open-box check in front of rider
                 </h3>
-                <p className="text-xs sm:text-[13px] text-dark-charcoal/80 leading-relaxed font-normal">
-                  You are welcome to unbox and check the belt weave, buckle finish, and size in front of the courier before handing over payment. Zero risk, total transparency.
+                <p className="text-xs sm:text-sm text-[#555558] leading-relaxed">
+                  Unbox and inspect the belt weave, buckle finish, and sizing in front of the courier rider before handing over payment.
                 </p>
               </div>
 
-              <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-none">
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#131E33] block mb-1.5">
-                  Hardware Guarantee
+              <div className="bg-white p-5 sm:p-6 rounded-2xl">
+                <span className="text-xs font-medium text-[#C85A32] block mb-1.5">
+                  Hardware standard
                 </span>
-                <h3 className="text-sm sm:text-base font-bold text-soft-black uppercase tracking-wider mb-2">
-                  Solid Anti-Rust Alloy Hardware
+                <h3 className="text-base sm:text-lg font-medium text-[#111111] mb-2">
+                  Solid anti-rust zinc alloy buckle
                 </h3>
-                <p className="text-xs sm:text-[13px] text-dark-charcoal/80 leading-relaxed font-normal">
-                  Every buckle is cast in high-density zinc alloy with a protective matte finish, guaranteed against rust or tarnishing in Bangladesh's monsoon climate.
+                <p className="text-xs sm:text-sm text-[#555558] leading-relaxed">
+                  Every buckle is cast in dense zinc alloy with a matte protective finish tested against rust and tarnishing in humid weather.
                 </p>
               </div>
             </div>
@@ -1393,88 +1296,89 @@ const RetailPage = () => {
       
       {/* Size Guide Modal */}
       {isSizeGuideOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto overscroll-contain">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto overscroll-contain">
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
             onClick={() => setIsSizeGuideOpen(false)}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-black/75 backdrop-blur-xs"
           />
           <motion.div 
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="bg-white w-full max-w-md p-5 sm:p-7 relative z-10 rounded-3xl text-center overflow-hidden my-auto"
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-white w-full max-w-md p-6 sm:p-7 relative z-10 rounded-2xl text-center overflow-hidden my-auto"
           >
             <button 
               type="button"
               onClick={() => setIsSizeGuideOpen(false)}
-              className="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-soft-black transition-colors cursor-pointer absolute top-3.5 right-3.5 sm:top-5 sm:right-5"
+              className="w-8 h-8 rounded-lg hover:bg-[#FAF8F5] flex items-center justify-center text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer absolute top-4 right-4"
               title="Close"
+              aria-label="Close modal"
             >
-              <X size={18} />
+              <X className="w-5 h-5" strokeWidth={1.5} />
             </button>
             
-            <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-2 object-contain opacity-80 select-none" />
+            <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-3 object-contain opacity-80 select-none" />
             
-            <h2 className="text-xl sm:text-2xl font-serif text-soft-black mb-1 font-semibold">
+            <h2 className="text-xl sm:text-2xl font-serif text-[#111111] mb-1 font-medium">
               {activeProduct.sizeGuide?.title || 'Sizing Guide'}
             </h2>
-            <p className="text-[11px] sm:text-xs text-dark-charcoal/65 font-normal mb-4">
-              Unisex Macramé Weave - Pin-Anywhere Micro-Adjustable Fit
+            <p className="text-xs text-[#555558] mb-5">
+              Unisex macramé weave - pin-anywhere adjustable fit
             </p>
             
             {/* Sizing Table */}
-            <div className="w-full bg-[#F6F6F7] rounded-2xl overflow-hidden mb-3 text-xs sm:text-[13px]">
-              <div className="grid grid-cols-3 bg-[#EEEEF0] py-2 px-3 text-[10.5px] font-bold uppercase tracking-wider text-dark-charcoal/70">
+            <div className="w-full bg-[#FAF8F5] rounded-xl overflow-hidden mb-3 text-xs sm:text-sm tabular-nums">
+              <div className="grid grid-cols-3 bg-[#EAE7E1] py-2.5 px-3 text-xs font-medium text-[#555558]">
                 <span>Size</span>
-                <span>Waist Fit</span>
+                <span>Waist</span>
                 <span>Length</span>
               </div>
               {activeProduct.sizeGuide?.rows.map((row, rIdx) => (
                 <div 
                   key={rIdx} 
-                  className="grid grid-cols-3 items-center py-2.5 px-3 text-dark-charcoal/85"
+                  className="grid grid-cols-3 items-center py-2.5 px-3 text-[#555558]"
                 >
-                  <span className="font-bold text-soft-black text-sm">{row.size}</span>
+                  <span className="font-medium text-[#111111]">{row.size}</span>
                   <span>{row.waist}</span>
                   <span>{row.length}</span>
                 </div>
               ))}
             </div>
 
-            {/* Stacked Dimensions - One Under Another */}
-            <div className="flex flex-col gap-2 mb-3 text-left">
-              <div className="bg-[#F6F6F7] rounded-2xl p-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-dark-charcoal/60 block mb-0.5">
-                  Belt Width
+            {/* Dimensions */}
+            <div className="flex flex-col gap-2.5 mb-3 text-left">
+              <div className="bg-[#FAF8F5] rounded-xl p-3.5 tabular-nums">
+                <span className="text-xs font-medium text-[#555558] block mb-0.5">
+                  Belt width
                 </span>
-                <div className="text-sm font-bold text-soft-black">
-                  {activeProduct.sizeGuide?.width || '1.5"'} <span className="text-[11px] font-normal text-dark-charcoal/60">(38 mm)</span>
+                <div className="text-sm font-medium text-[#111111]">
+                  {activeProduct.sizeGuide?.width || '1.5"'} <span className="text-xs font-normal text-[#555558]">(38 mm)</span>
                 </div>
-                <p className="text-[10.5px] text-dark-charcoal/70 mt-0.5 leading-snug">
-                  Fits standard pant &amp; denim belt loops
+                <p className="text-xs text-[#555558] mt-0.5 leading-snug">
+                  Fits standard trouser and denim loops
                 </p>
               </div>
 
-              <div className="bg-[#F6F6F7] rounded-2xl p-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-dark-charcoal/60 block mb-0.5">
+              <div className="bg-[#FAF8F5] rounded-xl p-3.5">
+                <span className="text-xs font-medium text-[#555558] block mb-0.5">
                   Adjustability
                 </span>
-                <div className="text-sm font-bold text-soft-black">
-                  Pin-Anywhere
+                <div className="text-sm font-medium text-[#111111]">
+                  Pin-anywhere weave
                 </div>
-                <p className="text-[10.5px] text-dark-charcoal/70 mt-0.5 leading-snug">
-                  Micro-adjustable along the woven braid
+                <p className="text-xs text-[#555558] mt-0.5 leading-snug">
+                  Micro-adjustable along the braided cotton cord
                 </p>
               </div>
             </div>
             
-            {/* Sizing Tip - Neutral Tone, Zero AI Icons, Zero Green */}
-            <div className="bg-[#F6F6F7] rounded-2xl p-3 text-left text-[11px] leading-relaxed text-dark-charcoal/75">
-              <strong className="font-bold text-soft-black block mb-0.5">Fit Tip:</strong>
-              Choose your usual trouser waist size. Without fixed punch holes, the buckle prong inserts smoothly through any point in the macramé cord for a precise, comfortable fit.
+            {/* Fit Tip */}
+            <div className="bg-[#FAF8F5] rounded-xl p-3.5 text-left text-xs leading-relaxed text-[#555558]">
+              <strong className="font-medium text-[#111111] block mb-0.5">Fit tip</strong>
+              Order your usual trouser waist size. With no fixed punch holes, the prong fastens through any opening in the cord.
             </div>
           </motion.div>
         </div>
@@ -1482,51 +1386,52 @@ const RetailPage = () => {
 
       {/* Care Guide Modal */}
       {isCareGuideOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto overscroll-contain">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto overscroll-contain">
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
             onClick={() => setIsCareGuideOpen(false)}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-black/75 backdrop-blur-xs"
           />
           <motion.div 
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="bg-white w-full max-w-md p-5 sm:p-7 relative z-10 rounded-3xl text-center max-h-[90vh] overflow-y-auto my-auto"
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-white w-full max-w-md p-6 sm:p-7 relative z-10 rounded-2xl text-center max-h-[90vh] overflow-y-auto my-auto"
           >
             <button 
               type="button"
               onClick={() => setIsCareGuideOpen(false)}
-              className="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-soft-black transition-colors cursor-pointer absolute top-3.5 right-3.5 sm:top-5 sm:right-5"
+              className="w-8 h-8 rounded-lg hover:bg-[#FAF8F5] flex items-center justify-center text-[#555558] hover:text-[#111111] transition-colors duration-200 cursor-pointer absolute top-4 right-4"
               title="Close"
+              aria-label="Close modal"
             >
-              <X size={18} />
+              <X className="w-5 h-5" strokeWidth={1.5} />
             </button>
             
-            <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-2.5 object-contain opacity-80 select-none" />
+            <img src="/logo_black.png" alt="AST Logo" className="h-5 w-auto mx-auto mb-3 object-contain opacity-80 select-none" />
             
-            <h2 className="text-xl sm:text-2xl font-serif text-soft-black mb-1 font-semibold">{activeProduct.careGuide?.title || 'Care Guide'}</h2>
-            <p className="text-[10.5px] font-medium text-[#131E33] uppercase tracking-[0.15em] mb-4">Keep it clean. Keep it natural.</p>
+            <h2 className="text-xl sm:text-2xl font-serif text-[#111111] mb-1 font-medium">{activeProduct.careGuide?.title || 'Care Guide'}</h2>
+            <p className="text-xs font-medium text-[#C85A32] mb-5">Keep cotton cord clean and dry</p>
             
-            <div className="w-full bg-[#F6F6F7] rounded-2xl p-4 sm:p-5 mb-4 text-left text-xs leading-relaxed text-soft-black/85">
+            <div className="w-full bg-[#FAF8F5] rounded-xl p-4 sm:p-5 mb-4 text-left text-xs leading-relaxed text-[#555558]">
               {activeProduct.careGuide?.points ? (
-                <ul className="space-y-2.5">
+                <div className="space-y-2.5">
                   {activeProduct.careGuide.points.map((point, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="text-[#131E33] font-bold select-none">-</span>
+                    <div key={idx} className="flex items-start gap-2.5">
+                      <span className="text-[#131E33] font-medium select-none">-</span>
                       <span className="leading-relaxed">{point}</span>
-                    </li>
+                    </div>
                   ))}
-                </ul>
+                </div>
               ) : (
                 activeProduct.careGuide?.instructions
               )}
             </div>
 
-            <p className="text-[11px] text-soft-black/60 italic font-light">
-              Handcrafted to age beautifully with proper care.
+            <p className="text-xs text-[#71717A]">
+              Handcrafted cotton softens naturally with regular wear.
             </p>
           </motion.div>
         </div>
@@ -1540,28 +1445,30 @@ const RetailPage = () => {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEndEvent}
         >
-          {/* Top Bar with Image Counter & Close Button */}
+          {/* Top Bar */}
           <div className="w-full flex items-center justify-between px-2 sm:px-6 z-[120]">
-            <div className="text-white/75 text-xs sm:text-sm font-mono tracking-wider">
+            <div className="text-white/75 text-xs sm:text-sm font-mono tabular-nums">
               {images.indexOf(lightboxImage) + 1} / {images.length}
             </div>
             <button 
+              type="button"
               onClick={() => { setLightboxImage(null); setZoomLevel(1); }}
-              className="text-white/80 hover:text-white transition-all hover:scale-110 p-2 cursor-pointer bg-white/10 hover:bg-white/20 rounded-full"
+              className="text-white/80 hover:text-white transition-colors duration-200 p-2 cursor-pointer bg-white/10 hover:bg-white/20 rounded-lg"
               aria-label="Close Preview"
             >
-              <X className="w-5 h-5 sm:w-6 sm:h-6" />
+              <X className="w-5 h-5" strokeWidth={1.5} />
             </button>
           </div>
 
           {/* Main Zoomable Image View */}
           <div className="relative flex items-center justify-center w-full flex-1 max-h-[70vh] sm:max-h-[75vh] md:max-h-[78vh] my-auto">
             <button 
+              type="button"
               onClick={handlePrevImage}
-              className="absolute left-2 sm:left-4 md:left-8 text-white z-[110] p-2 sm:p-3 bg-black/40 hover:bg-black/70 backdrop-blur-sm rounded-full transition-all cursor-pointer shadow-lg"
+              className="absolute left-2 sm:left-4 md:left-8 text-white z-[110] p-2.5 bg-black/50 hover:bg-black/75 rounded-lg transition-colors duration-200 cursor-pointer"
               aria-label="Previous Image"
             >
-              <ChevronLeft className="w-5 h-5 sm:w-7 sm:h-7" />
+              <ArrowRight className="w-5 h-5 rotate-180" strokeWidth={1.5} />
             </button>
             
             <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
@@ -1584,29 +1491,33 @@ const RetailPage = () => {
                       />
                     </TransformComponent>
                     
-                    {/* Zoom In, Zoom Out & Reset Controls (Visible on Both Desktop & Mobile) */}
-                    <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 sm:gap-5 z-[110] bg-black/75 backdrop-blur-md px-4 sm:px-6 py-2 rounded-full shadow-2xl">
+                    {/* Zoom Controls */}
+                    <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 z-[110] bg-black/80 px-4 py-2 rounded-xl">
                       <button 
+                        type="button"
                         onClick={() => zoomOut()} 
-                        className="text-white/80 hover:text-white hover:scale-110 transition-all p-1 cursor-pointer flex items-center justify-center"
+                        className="text-white/80 hover:text-white transition-colors p-1 cursor-pointer flex items-center justify-center"
                         title="Zoom Out"
+                        aria-label="Zoom out"
                       >
-                        <ZoomOut className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <Minus className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                       <button 
+                        type="button"
                         onClick={() => resetTransform()} 
-                        className="flex items-center gap-1.5 text-[10px] sm:text-xs text-white/90 font-mono uppercase tracking-widest hover:text-white hover:scale-105 transition-all px-2.5 py-0.5 cursor-pointer"
+                        className="text-xs text-white/90 font-medium hover:text-white transition-colors px-2 py-0.5 cursor-pointer"
                         title="Reset View"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>Reset</span>
+                        Reset
                       </button>
                       <button 
+                        type="button"
                         onClick={() => zoomIn()} 
-                        className="text-white/80 hover:text-white hover:scale-110 transition-all p-1 cursor-pointer flex items-center justify-center"
+                        className="text-white/80 hover:text-white transition-colors p-1 cursor-pointer flex items-center justify-center"
                         title="Zoom In"
+                        aria-label="Zoom in"
                       >
-                        <ZoomIn className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <Plus className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                     </div>
                   </React.Fragment>
@@ -1615,24 +1526,26 @@ const RetailPage = () => {
             </div>
 
             <button 
+              type="button"
               onClick={handleNextImage}
-              className="absolute right-2 sm:right-4 md:right-8 text-white z-[110] p-2 sm:p-3 bg-black/40 hover:bg-black/70 backdrop-blur-sm rounded-full transition-all cursor-pointer shadow-lg"
+              className="absolute right-2 sm:right-4 md:right-8 text-white z-[110] p-2.5 bg-black/50 hover:bg-black/75 rounded-lg transition-colors duration-200 cursor-pointer"
               aria-label="Next Image"
             >
-              <ChevronRight className="w-5 h-5 sm:w-7 sm:h-7" />
+              <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
             </button>
           </div>
 
-          {/* Picture Thumbnails (Visible on Both Desktop & Mobile) */}
+          {/* Thumbnails */}
           <div className="w-full h-16 sm:h-20 flex items-center justify-center gap-2 sm:gap-3 px-4 z-[110]">
               {images.map((img, idx) => (
                 <button 
+                  type="button"
                   key={idx}
                   onClick={() => { setLightboxImage(img); setZoomLevel(1); }}
-                  className={`w-12 h-12 sm:w-14 sm:h-14 aspect-square shrink-0 rounded-lg overflow-hidden  transition-all cursor-pointer ${
+                  className={`w-12 h-12 sm:w-14 sm:h-14 aspect-square shrink-0 rounded-none overflow-hidden transition-opacity duration-200 cursor-pointer ${
                     lightboxImage === img 
-                      ? ' scale-105 shadow-md opacity-100' 
-                      : 'opacity-50 hover:opacity-80'
+                      ? 'opacity-100' 
+                      : 'opacity-45 hover:opacity-80'
                   }`}
                   aria-label={`View image ${idx + 1}`}
                 >
@@ -1659,70 +1572,69 @@ const RetailPage = () => {
         customSavings={currentSavings}
       />
 
-      {/* Sticky Floating Order Bar - Wide on Desktop, Easy Reach on Mobile */}
+      {/* Sticky Floating Order Bar */}
       <AnimatePresence>
         {showStickyBar && (
           <motion.div
-            initial={{ y: 80, opacity: 0 }}
+            initial={{ y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-[84px] sm:bottom-8 inset-x-2.5 sm:inset-x-8 z-40 max-w-lg md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto bg-cotton-white/95 backdrop-blur-md px-3 sm:px-8 py-2 sm:py-3.5 rounded-xl sm:rounded-2xl font-sans"
+            exit={{ y: 24, opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-[84px] sm:bottom-6 inset-x-3 sm:inset-x-8 z-40 max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto bg-[#FAF8F5]/95 backdrop-blur-xs px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-2xl font-sans"
           >
-            <div className="flex items-center justify-between gap-2 sm:gap-6 w-full">
-              <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
-                <div className="w-8 h-8 sm:w-12 sm:h-12 bg-stone/10 rounded-xl overflow-hidden shrink-0">
+            <div className="flex items-center justify-between gap-3 sm:gap-6 w-full">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 sm:w-11 sm:h-11 bg-white rounded-xl overflow-hidden shrink-0">
                   <img 
                     src={images[0]} 
                     alt={activeProduct.title} 
-                    className="w-full h-full object-cover mix-blend-multiply" 
+                    className="w-full h-full object-cover" 
                   />
                 </div>
-                <div className="flex flex-col min-w-0 justify-center">
-                  <span className="text-[11px] sm:text-sm md:text-base font-bold text-soft-black truncate leading-tight">
+                <div className="flex flex-col min-w-0 justify-center tabular-nums">
+                  <span className="text-xs sm:text-sm font-medium text-[#111111] truncate leading-tight">
                     {activeProduct.title}
                   </span>
-                  <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs md:text-sm mt-0.5 leading-none">
-                    <span className="text-terracotta font-bold text-xs sm:text-base whitespace-nowrap">
-                      ৳ {currentPrice.toLocaleString()}
+                  <div className="flex items-center gap-2 text-xs mt-0.5 leading-none">
+                    <span className="text-[#C85A32] font-medium whitespace-nowrap">
+                      ৳{currentPrice.toLocaleString()}
                     </span>
-                    <span className="text-stone-400 line-through text-[10px] sm:text-xs hidden sm:inline whitespace-nowrap">
-                      ৳ {currentRegularPrice.toLocaleString()}
+                    <span className="text-[#71717A] line-through hidden sm:inline whitespace-nowrap">
+                      ৳{currentRegularPrice.toLocaleString()}
                     </span>
-                    <span className="text-dark-charcoal/60 truncate font-medium text-[9.5px] sm:text-xs">
-                      {orderType === 'single' ? `- ${selectedColor} (${selectedSize})` : `- Combo (2 Belts)`}
+                    <span className="text-[#555558] truncate text-[11px] sm:text-xs">
+                      {orderType === 'single' ? `${selectedColor} (${selectedSize})` : `Combo - 2 Belts`}
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Action Buttons: Order Now (Left) + Add to Cart Outline Icon (Right) */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                {/* ORDER NOW Button */}
+              {/* Action Buttons */}
+              <div className="flex items-center gap-2 shrink-0">
                 <button
+                  type="button"
                   onClick={handleStickyOrderClick}
-                  className="bg-[#1C2841] hover:bg-[#131E33] text-white px-3 sm:px-6 py-1.5 sm:py-2.5 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider sm:tracking-[0.15em] rounded-xl transition-all active:scale-[0.98] flex items-center gap-1 sm:gap-2 cursor-pointer"
+                  className="bg-[#131E33] hover:bg-[#1C2841] text-white px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs font-medium rounded-xl transition-colors duration-200 flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span className="font-bold whitespace-nowrap">ORDER NOW</span>
-                  <ArrowUp className="w-3 h-3 sm:w-4 sm:h-4 animate-arrow-up shrink-0" />
+                  <span className="whitespace-nowrap">Order now</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
                 </button>
 
-                {/* ADD TO CART (Icon only, no text) */}
                 <button
                   type="button"
                   onClick={handleAddToCartClick}
-                  className={`w-7.5 h-7.5 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl transition-all duration-200 cursor-pointer ${
+                  className={`w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-xl transition-colors duration-200 cursor-pointer ${
                     isCartedAnimation
-                      ? 'text-white bg-emerald-600 scale-105'
-                      : 'bg-white text-soft-black hover:bg-[#131E33] hover:text-white active:scale-95'
+                      ? 'text-white bg-[#C85A32]'
+                      : 'bg-white text-[#111111] hover:bg-[#EAE7E1]'
                   }`}
-                  title="Add to Cart"
-                  aria-label="Add to Cart"
+                  title={isCartedAnimation ? 'Added to cart' : 'Add to cart'}
+                  aria-label={isCartedAnimation ? 'Added to cart' : 'Add to cart'}
                 >
                   {isCartedAnimation ? (
-                    <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                    <Check className="w-4 h-4" strokeWidth={2} />
                   ) : (
-                    <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.8]" />
+                    <ShoppingCart className="w-4 h-4" strokeWidth={1.6} />
                   )}
                 </button>
               </div>

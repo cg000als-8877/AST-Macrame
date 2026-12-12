@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ChevronDown, Download, Check, Lock, ShieldCheck, X, MapPin, Phone, PackageCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, X } from 'lucide-react';
 import * as htmlToImage from 'html-to-image';
 import bd from '../utils/bd-location';
 import { trackMetaEvent } from '../utils/metaTracking';
@@ -520,155 +520,149 @@ const RetailOrderModal = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={!isSubmitting ? onClose : undefined}
-            className={`absolute inset-0 transition-all duration-500 ${
+            className={`absolute inset-0 transition-opacity duration-300 ${
               isSuccess 
-                ? 'bg-white/80 backdrop-blur-2xl' 
-                : 'bg-black/75 backdrop-blur-md'
+                ? 'bg-white/90 backdrop-blur-xl' 
+                : 'bg-black/75 backdrop-blur-xs'
             }`}
           />
           <motion.div 
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className={`w-full h-[100dvh] md:h-auto md:max-h-[96vh] max-w-6xl px-2.5 py-4 sm:px-5 sm:py-6 md:px-8 lg:px-12 md:py-8 rounded-none md:rounded-3xl overflow-y-auto overscroll-contain relative flex flex-col ${
-              isSuccess ? 'bg-transparent shadow-none items-center justify-start md:justify-center' : 'bg-white shadow-2xl md:block  '
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className={`w-full h-[100dvh] md:h-auto md:max-h-[94vh] max-w-5xl px-4 py-5 sm:px-6 sm:py-6 md:px-10 md:py-8 rounded-none md:rounded-2xl overflow-y-auto overscroll-contain relative flex flex-col ${
+              isSuccess ? 'bg-transparent items-center justify-start md:justify-center' : 'bg-white md:block'
             }`}
           >
             {!isSubmitting && !isSuccess && (
               <button 
+                type="button"
                 onClick={onClose}
-                className="absolute top-4 left-4 md:top-6 md:left-6 flex items-center gap-1.5 text-soft-black/70 hover:text-soft-black transition-colors z-20 group cursor-pointer"
+                className="absolute top-4 left-4 md:top-6 md:left-6 flex items-center gap-1.5 text-[#555558] hover:text-[#111111] transition-colors duration-200 z-20 cursor-pointer px-2 py-1.5 rounded-lg hover:bg-[#FAF8F5]"
                 aria-label="Back"
               >
-                <ArrowLeft size={18} className="group-hover:-translate-x-0.5 transition-transform" />
-                <span className="text-[11px] md:text-xs font-bold uppercase tracking-wider">Back</span>
+                <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+                <span className="text-xs font-medium">Back</span>
               </button>
             )}
 
             {isSuccess && (
               <button 
+                type="button"
                 onClick={onClose}
-                className="fixed top-4 right-4 md:top-6 md:right-6 w-9 h-9 rounded-full bg-black/10 hover:bg-black/20 text-soft-black flex items-center justify-center backdrop-blur-md transition-all z-30 cursor-pointer -black/10 shadow-sm"
+                className="fixed top-4 right-4 md:top-6 md:right-6 w-9 h-9 rounded-lg bg-[#FAF8F5] hover:bg-[#EAE7E1] text-[#111111] flex items-center justify-center transition-colors duration-200 z-30 cursor-pointer"
                 aria-label="Close receipt"
               >
-                <X size={18} />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
             )}
             
             <div className={`relative z-10 w-full ${isSuccess || isSubmitting ? 'flex flex-col items-center justify-center' : ''}`}>
             {isSubmitting ? (
-              /* Realistic Loading Animation */
-              <div className="py-16 md:py-24 flex flex-col items-center justify-center text-center">
-                <div className="relative w-16 h-16 mb-5 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full -3 -[#1C2841] animate-spin" />
-                  <img src="/logo_black.png" alt="AST" className="h-4 w-auto absolute opacity-70" />
-                </div>
-                <h3 className="text-base sm:text-lg font-serif font-bold text-soft-black mb-1.5">
-                  Confirming Your Order...
+              /* Submitting State */
+              <div className="py-20 md:py-28 flex flex-col items-center justify-center text-center">
+                <img src="/logo_black.png" alt="AST" className="h-5 w-auto mb-5 opacity-75" />
+                <h3 className="text-base sm:text-lg font-serif font-medium text-[#111111] mb-1.5">
+                  Confirming your order
                 </h3>
-                <p className="text-xs text-dark-charcoal/70 max-w-xs leading-relaxed font-sans">
-                  Reserving your handcrafted belt and generating your official order receipt.
+                <p className="text-xs text-[#555558] max-w-xs leading-relaxed font-sans">
+                  Reserving your handcrafted belt and preparing your order receipt.
                 </p>
               </div>
             ) : isSuccess && orderReceipt ? (
-              <div className="py-2 md:py-4 flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md mx-auto">
+              <div className="py-3 md:py-5 flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md mx-auto">
                 
-                {/* 1. "YOUR ORDER IS CONFIRMED" Banner ABOVE the receipt */}
-                <div className="flex items-center justify-center gap-1.5 mb-3 select-none bg-emerald-50 text-emerald-800 px-3.5 py-1.5 rounded-full shadow-xs">
-                  <div className="w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center shadow-xs shrink-0">
-                    <Check className="w-3 h-3 text-white stroke-[3]" />
-                  </div>
-                  <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase font-sans">
-                    YOUR ORDER IS CONFIRMED
+                {/* Confirmation Pill */}
+                <div className="mb-4 select-none bg-[#FAF2EE] text-[#C85A32] px-3.5 py-1.5 rounded-lg">
+                  <span className="text-xs font-medium font-sans">
+                    Order confirmed
                   </span>
                 </div>
 
-                {/* 2. Unbreakable Clean Receipt Card */}
+                {/* Receipt Card */}
                 <div 
                   ref={receiptRef}
-                  className="w-full bg-white p-4 sm:p-5 rounded-2xl sm:rounded-none shadow-2xl font-sans text-soft-black text-left select-text relative flex flex-col gap-3.5"
+                  className="w-full bg-[#FAF8F5] p-5 sm:p-6 rounded-2xl font-sans text-[#111111] text-left select-text relative flex flex-col gap-4 tabular-nums"
                 >
                   {/* Top Brand & Invoice Header */}
-                  <div className="flex items-start justify-between pb-3">
+                  <div className="flex items-start justify-between gap-3">
                     <div>
                       <img 
                         src="/logo_black.png" 
                         alt="AST Macramé" 
-                        className="h-6 w-auto mb-1 object-contain" 
+                        className="h-5 w-auto mb-1.5 object-contain" 
                       />
-                      <h2 className="text-sm font-bold tracking-tight text-soft-black leading-tight">
-                        AST MACRAMÉ
+                      <h2 className="text-sm font-medium text-[#111111] leading-tight">
+                        AST Macramé
                       </h2>
-                      <p className="text-[9.5px] text-dark-charcoal/60 uppercase tracking-widest font-medium">
-                        Handcrafted Artisan Cotton Belts
+                      <p className="text-[11px] text-[#555558] mt-0.5">
+                        Handcrafted cotton belts
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="inline-block bg-[#F6F6F7] text-soft-black text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">
-                        CASH ON DELIVERY
+                      <span className="inline-block bg-white text-[#131E33] text-[11px] font-medium px-2.5 py-0.5 rounded-lg mb-1">
+                        Cash on delivery
                       </span>
-                      <div className="text-[11.5px] font-mono font-bold text-soft-black leading-tight">{orderReceipt.orderId}</div>
-                      <div className="text-[9.5px] text-dark-charcoal/60 mt-0.5">{orderReceipt.date} • {orderReceipt.time}</div>
+                      <div className="text-xs font-mono font-medium text-[#111111] leading-tight">{orderReceipt.orderId}</div>
+                      <div className="text-[11px] text-[#555558] mt-0.5">{orderReceipt.date} - {orderReceipt.time}</div>
                     </div>
                   </div>
 
                   {/* Customer Delivery Details Box */}
-                  <div className="bg-[#F6F6F7] p-3 rounded-xl sm:rounded-none text-xs">
-                    <div className="text-[9px] font-bold uppercase tracking-widest text-terracotta mb-1 flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-terracotta shrink-0" />
-                      <span>Delivery Information</span>
+                  <div className="bg-white p-3.5 rounded-xl text-xs">
+                    <div className="text-[11px] font-medium text-[#C85A32] mb-1">
+                      Delivery details
                     </div>
-                    <div className="font-bold text-soft-black text-xs sm:text-[13px] mb-0.5 leading-tight">{orderReceipt.name}</div>
-                    <div className="text-dark-charcoal font-semibold text-[11.5px] mb-1 flex items-center gap-1">
-                      <Phone className="w-3 h-3 text-emerald-700 shrink-0" />
-                      <span>{orderReceipt.phone}</span>
+                    <div className="font-medium text-[#111111] text-sm mb-0.5 leading-tight">{orderReceipt.name}</div>
+                    <div className="text-[#111111] text-xs mb-1">
+                      {orderReceipt.phone}
                     </div>
-                    <div className="text-dark-charcoal/80 text-[11px] leading-snug">
+                    <div className="text-[#555558] text-xs leading-relaxed">
                       {orderReceipt.address}
                     </div>
                     {orderReceipt.note && (
-                      <div className="mt-1.5 pt-1.5 text-[10.5px] text-dark-charcoal/70 italic">
-                        <strong>Customer Note:</strong> {orderReceipt.note}
+                      <div className="mt-2 pt-2 text-[11px] text-[#555558]">
+                        <strong className="font-medium text-[#111111]">Note:</strong> {orderReceipt.note}
                       </div>
                     )}
                   </div>
 
                   {/* Order Items Breakdown */}
                   <div>
-                    <div className="text-[9px] font-bold uppercase tracking-widest text-dark-charcoal/60 mb-1.5">
-                      Order Summary
+                    <div className="text-xs font-medium text-[#555558] mb-2">
+                      Order summary
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {orderReceipt.items.map((item, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-2 sm:p-2.5 bg-white rounded-xl sm:rounded-none">
+                        <div key={idx} className="flex items-center justify-between p-2.5 bg-white rounded-xl">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-9 h-9 rounded-lg sm:rounded-none bg-stone/10 overflow-hidden shrink-0">
+                            <div className="w-10 h-10 rounded-lg bg-[#FAF8F5] overflow-hidden shrink-0">
                               <img 
                                 src={colorImages[item.color] || colorImages[item.color?.split(' ')[0]] || '/logo_black.png'} 
                                 alt={item.color} 
-                                className="w-full h-full object-cover mix-blend-multiply" 
+                                className="w-full h-full object-cover" 
                               />
                             </div>
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-soft-black leading-tight truncate">
+                              <div className="text-xs font-medium text-[#111111] leading-tight truncate">
                                 {item.name}
                               </div>
-                              <div className="text-[10px] text-dark-charcoal/70 mt-0.5 truncate">
+                              <div className="text-[11px] text-[#555558] mt-0.5 truncate">
                                 {item.color?.includes('+') ? (
-                                  <span>Colors: <strong className="text-soft-black">{item.color}</strong></span>
+                                  <span>{item.color}</span>
                                 ) : (
-                                  <span>Color: <strong className="text-soft-black">{item.color}</strong> &bull; Size: <strong className="text-soft-black">{item.size}</strong></span>
+                                  <span>{item.color} - Size {item.size}</span>
                                 )}
                                 {item.quantity > 1 && (
-                                  <span className="ml-1.5 font-bold text-terracotta">(Qty: {item.quantity})</span>
+                                  <span className="ml-1.5 font-medium text-[#C85A32]">({item.quantity} pcs)</span>
                                 )}
                               </div>
                             </div>
                           </div>
                           <div className="text-right shrink-0 ml-2">
-                            <span className="text-xs font-bold text-soft-black whitespace-nowrap">
-                              ৳ {((item.price || Math.round(orderReceipt.productCost / orderReceipt.items.length)) * (item.quantity || 1)).toLocaleString()}
+                            <span className="text-xs font-medium text-[#111111] whitespace-nowrap">
+                              ৳{((item.price || Math.round(orderReceipt.productCost / orderReceipt.items.length)) * (item.quantity || 1)).toLocaleString()}
                             </span>
                           </div>
                         </div>
@@ -677,83 +671,78 @@ const RetailOrderModal = ({
                   </div>
 
                   {/* Financial & Delivery Breakdown */}
-                  <div className="pt-2.5 space-y-1 text-[11.5px]">
-                    <div className="flex justify-between text-dark-charcoal/80">
+                  <div className="space-y-1.5 text-xs">
+                    <div className="flex justify-between text-[#555558]">
                       <span>Subtotal</span>
-                      <span className="font-semibold text-soft-black">৳ {orderReceipt.productCost.toLocaleString()}</span>
+                      <span className="font-medium text-[#111111]">৳{orderReceipt.productCost.toLocaleString()}</span>
                     </div>
-                    <div className="flex justify-between text-dark-charcoal/80">
-                      <span>Delivery Fee (All over Bangladesh):</span>
-                      <span className="font-semibold text-soft-black">৳ {orderReceipt.deliveryCost.toLocaleString()}</span>
+                    <div className="flex justify-between text-[#555558]">
+                      <span>Delivery (All over Bangladesh)</span>
+                      <span className="font-medium text-[#111111]">৳{orderReceipt.deliveryCost.toLocaleString()}</span>
                     </div>
-                    <div className="flex justify-between items-center pt-2 mt-1 bg-[#F6F6F7] p-2.5 sm:p-3 rounded-xl sm:rounded-none">
+                    <div className="flex justify-between items-center mt-2 bg-white p-3.5 rounded-xl">
                       <div>
-                        <span className="block text-[9.5px] font-bold uppercase tracking-wider text-dark-charcoal/70">
-                          Total Payable Amount (COD)
+                        <span className="block text-xs font-medium text-[#111111]">
+                          Total payable (COD)
                         </span>
-                        <span className="text-[9.5px] text-emerald-800 font-medium">
-                          Pay cash upon parcel delivery
+                        <span className="text-[11px] text-[#555558]">
+                          Pay cash upon delivery
                         </span>
                       </div>
-                      <span className="text-lg sm:text-xl font-bold text-terracotta">
-                        ৳ {orderReceipt.totalCost.toLocaleString()}
+                      <span className="text-xl font-serif font-semibold text-[#131E33]">
+                        ৳{orderReceipt.totalCost.toLocaleString()}
                       </span>
                     </div>
                   </div>
 
-                  {/* Order Processing & Delivery Notice */}
-                  <div className="bg-[#F6F6F7] rounded-lg sm:rounded-none p-2.5 text-[10.5px] text-dark-charcoal/85 leading-relaxed text-center">
-                    📦 Your order is now being processed and will soon be handed over to the courier. The rider will call you before attempting delivery.
+                  {/* Delivery Notice */}
+                  <div className="bg-white rounded-xl p-3 text-xs text-[#555558] leading-relaxed text-center">
+                    Your order is being prepared for courier dispatch. The delivery rider will call before arriving.
                   </div>
 
-                  {/* WhatsApp Info Text */}
-                  <div className="pt-2 flex items-center justify-center gap-1.5 text-xs text-dark-charcoal/90">
-                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-[#25D366] shrink-0">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                    </svg>
-                    <span>WhatsApp: <strong className="text-soft-black font-semibold">+8801940689061</strong></span>
-                  </div>
+                  {/* Support Info */}
+                  <p className="text-center text-xs text-[#555558]">
+                    WhatsApp support: <strong className="text-[#111111] font-medium">+8801940689061</strong>
+                  </p>
                 </div>
 
-                {/* 3. Action Buttons (Below Receipt) */}
-                <div className="flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md mx-auto mt-4">
+                {/* Action Buttons */}
+                <div className="flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md mx-auto mt-4 gap-3">
                   <button 
+                    type="button"
                     onClick={handleDownloadReceipt}
                     disabled={isDownloading}
-                    className="w-full bg-[#1C2841] text-white hover:bg-black px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2.5 active:scale-95 disabled:opacity-75"
+                    className="w-full bg-[#131E33] text-white hover:bg-[#1C2841] px-6 py-3.5 text-xs sm:text-sm font-medium rounded-xl transition-colors duration-200 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
                   >
-                    {downloadSuccess ? (
-                      <>
-                        <Check className="w-4 h-4 text-emerald-400" />
-                        <span>Saved to Gallery! ✓</span>
-                      </>
-                    ) : (
-                      <>
-                        <Download className="w-4 h-4" />
-                        <span>{isDownloading ? 'Saving Receipt to Gallery...' : 'Save Receipt to Gallery (JPG)'}</span>
-                      </>
-                    )}
+                    <span>
+                      {downloadSuccess
+                        ? 'Receipt saved (JPG)'
+                        : isDownloading
+                          ? 'Saving receipt...'
+                          : 'Save receipt as JPG'}
+                    </span>
                   </button>
                   <button
+                    type="button"
                     onClick={onClose}
-                    className="mt-2.5 text-xs text-dark-charcoal/75 hover:text-soft-black uppercase tracking-widest font-semibold transition-colors cursor-pointer underline"
+                    className="text-xs text-[#555558] hover:text-[#111111] font-medium transition-colors duration-200 cursor-pointer underline underline-offset-4"
                   >
-                    Return to Store
+                    Return to store
                   </button>
                 </div>
               </div>
             ) : (
               <>
-                <div className="flex flex-col items-center justify-center mb-3 md:mb-8 text-center">
-                  <img src="/logo_black.png" alt="AST Handmade Macramé Belts" className="h-8 md:h-10 w-auto object-contain md:mb-3" />
+                <div className="flex flex-col items-center justify-center mb-5 md:mb-7 text-center pt-1">
+                  <img src="/logo_black.png" alt="AST Handmade Macramé Belts" className="h-7 md:h-8 w-auto object-contain" />
                 </div>
                 
                 <form 
-                  className="w-full flex flex-col md:grid md:grid-cols-2 md:gap-8 lg:gap-12 md:items-start"
+                  className="w-full flex flex-col md:grid md:grid-cols-2 md:gap-8 lg:gap-10 md:items-start"
                   onSubmit={handleSubmit}
                   onChange={handleFormChange}
                 >
-                  {/* Honeypot field - invisible to humans, bots will fill this automatically */}
+                  {/* Honeypot field */}
                   <input
                     type="text"
                     name="website"
@@ -762,137 +751,139 @@ const RetailOrderModal = ({
                     aria-hidden="true"
                     style={{ display: 'none', position: 'absolute', left: '-9999px' }}
                   />
-                  <div className="order-2 md:order-1 space-y-3 md:space-y-4">
+                  <div className="order-2 md:order-1 bg-[#FAF8F5] rounded-2xl p-4 sm:p-5 space-y-3.5">
                   <div>
-                    <label className="block text-[11px] md:text-xs font-bold tracking-normal uppercase text-dark-charcoal mb-1">
-                      Name / <span className="font-bengali tracking-normal font-medium text-[13.5px] md:text-[14.5px]">নাম</span> {!nameFilled && <span className="text-red-500 font-normal italic normal-case tracking-normal ml-1 text-[10px] md:text-[11px]">(Required)</span>}
+                    <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                      Name / <span className="font-bengali font-normal">নাম</span> {!nameFilled && <span className="text-[#C85A32] font-normal ml-1">(required)</span>}
                     </label>
                     <input 
                       type="text" 
                       name="name" 
-                      className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:ring-1 focus:ring-soft-black/10 transition-all text-base md:text-[15px] min-h-[42px] md:min-h-[46px]" 
-                      placeholder="Your Full Name" 
+                      className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 text-sm text-[#111111] placeholder:text-[#71717A] min-h-[42px] md:min-h-[46px]" 
+                      placeholder="Your full name" 
                       required 
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] md:text-xs font-bold tracking-normal uppercase text-dark-charcoal mb-1">
-                      Phone / <span className="font-bengali tracking-normal font-medium text-[13.5px] md:text-[14.5px]">মোবাইল নম্বর</span> {!phoneFilled && <span className="text-red-500 font-normal italic normal-case tracking-normal ml-1 text-[10px] md:text-[11px]">(Required)</span>}
+                    <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                      Phone / <span className="font-bengali font-normal">মোবাইল নম্বর</span> {!phoneFilled && <span className="text-[#C85A32] font-normal ml-1">(required)</span>}
                     </label>
-                    <div className="relative flex items-center w-full bg-white rounded-xl overflow-hidden focus-within:ring-1 focus-within:ring-soft-black/10 transition-all min-h-[42px] md:min-h-[46px]">
-                      <span className="pl-3.5 text-base md:text-[15px] text-dark-charcoal/70 font-medium">+88</span>
+                    <div className="relative flex items-center w-full bg-white rounded-xl overflow-hidden focus-within:bg-[#F2EDE4] transition-colors duration-200 min-h-[42px] md:min-h-[46px] tabular-nums">
+                      <span className="pl-3.5 text-sm text-[#555558] font-medium">+88</span>
                       <input 
                         type="tel" 
                         name="phone" 
-                        className="w-full bg-transparent px-2 py-2.5 md:py-3 focus:outline-none text-base md:text-[15px]" 
+                        className="w-full bg-transparent px-2.5 py-2.5 md:py-3 focus:outline-none text-sm text-[#111111] placeholder:text-[#71717A]" 
                         placeholder="01XXX XXXXXX" 
                         required 
                       />
                     </div>
                   </div>
                   <div className="relative">
-                    <label className="block text-[11px] md:text-xs font-bold tracking-normal uppercase text-dark-charcoal mb-1">
-                      District / <span className="font-bengali tracking-normal font-medium text-[13.5px] md:text-[14.5px]">জেলা</span> {!selectedDistrictId && <span className="text-red-500 font-normal italic normal-case tracking-normal ml-1 text-[10px] md:text-[11px]">(Required)</span>}
+                    <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                      District / <span className="font-bengali font-normal">জেলা</span> {!selectedDistrictId && <span className="text-[#C85A32] font-normal ml-1">(required)</span>}
                     </label>
                     <div className="relative">
                       <select 
                         name="district" 
-                        className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:ring-1 focus:ring-soft-black/10 transition-all text-base md:text-[15px] appearance-none pr-10 font-bengali min-h-[42px] md:min-h-[46px] cursor-pointer" 
+                        className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 text-sm text-[#111111] appearance-none pr-10 font-bengali min-h-[42px] md:min-h-[46px] cursor-pointer" 
                         style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
                         required
                         value={selectedDistrictId}
                         onChange={(e) => setSelectedDistrictId(e.target.value)}
                       >
-                        <option value="" disabled>Select District</option>
+                        <option value="" disabled>Select district</option>
                         {districts.map(d => (
                           <option key={d.id} value={d.id}>{d.name} - {d.bn_name}</option>
                         ))}
                       </select>
-                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-dark-charcoal/60">
-                        <ChevronDown size={18} />
+                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#555558]">
+                        <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
                       </div>
                     </div>
                   </div>
                   <div className="relative">
-                    <label className="block text-[11px] md:text-xs font-bold tracking-normal uppercase text-dark-charcoal mb-1">
-                      Thana/Upazila / <span className="font-bengali tracking-normal font-medium text-[13.5px] md:text-[14.5px]">থানা / উপজেলা</span> {!selectedUpazilaName && <span className="text-red-500 font-normal italic normal-case tracking-normal ml-1 text-[10px] md:text-[11px]">(Required)</span>}
+                    <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                      Thana or Upazila / <span className="font-bengali font-normal">থানা / উপজেলা</span> {!selectedUpazilaName && <span className="text-[#C85A32] font-normal ml-1">(required)</span>}
                     </label>
                     <div className="relative">
                       <select 
                         name="thana" 
-                        className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:ring-1 focus:ring-soft-black/10 transition-all text-base md:text-[15px] appearance-none pr-10 font-bengali min-h-[42px] md:min-h-[46px] cursor-pointer" 
+                        className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 text-sm text-[#111111] appearance-none pr-10 font-bengali min-h-[42px] md:min-h-[46px] cursor-pointer disabled:opacity-60" 
                         style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
                         value={selectedUpazilaName}
                         onChange={(e) => setSelectedUpazilaName(e.target.value)}
                         disabled={!selectedDistrictId}
                         required
                       >
-                        <option value="" disabled>Select Thana/Upazila</option>
+                        <option value="" disabled>Select thana or upazila</option>
                         {upazilas.map(u => (
                           <option key={u.id} value={u.name}>{u.name} - {u.bn_name}</option>
                         ))}
                       </select>
-                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-dark-charcoal/60">
-                        <ChevronDown size={18} />
+                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#555558]">
+                        <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
                       </div>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] md:text-xs font-bold tracking-normal uppercase text-dark-charcoal mb-1">
-                      Full Address / <span className="font-bengali tracking-normal font-medium text-[13.5px] md:text-[14.5px]">সম্পূর্ণ ঠিকানা</span> {!deliveryPointFilled && <span className="text-red-500 font-normal italic normal-case tracking-normal ml-1 text-[10px] md:text-[11px]">(Required)</span>}
+                    <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                      Full address / <span className="font-bengali font-normal">সম্পূর্ণ ঠিকানা</span> {!deliveryPointFilled && <span className="text-[#C85A32] font-normal ml-1">(required)</span>}
                     </label>
                     <textarea 
                       name="delivery_point"
-                      rows="1" 
+                      rows={2} 
                       onInput={(e) => {
                         e.target.style.height = 'auto';
                         e.target.style.height = `${e.target.scrollHeight}px`;
                       }}
-                      className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:ring-1 focus:ring-soft-black/10 transition-all text-base md:text-[15px] resize-none overflow-hidden min-h-[42px] md:min-h-[46px]" 
-                      placeholder="House/Flat, Road, Area/Village" 
+                      className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 text-sm text-[#111111] placeholder:text-[#71717A] resize-none overflow-hidden min-h-[42px] md:min-h-[46px]" 
+                      placeholder="House or flat, road, area or village" 
                       required
                     ></textarea>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] md:text-xs font-bold tracking-normal uppercase text-dark-charcoal mb-1">
-                      Note / <span className="font-bengali tracking-normal font-medium text-[13.5px] md:text-[14.5px]">নোট</span> <span className="text-dark-charcoal/50 font-normal normal-case tracking-normal">(Optional)</span>
+                    <label className="block text-xs font-medium text-[#111111] mb-1.5">
+                      Note / <span className="font-bengali font-normal">নোট</span> <span className="text-[#71717A] font-normal">(optional)</span>
                     </label>
                     <textarea 
                       name="note"
-                      rows="1" 
+                      rows={2} 
                       onInput={(e) => {
                         e.target.style.height = 'auto';
                         e.target.style.height = `${e.target.scrollHeight}px`;
                       }}
-                      className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:ring-1 focus:ring-soft-black/10 transition-all text-base md:text-[15px] resize-none overflow-hidden min-h-[42px] md:min-h-[46px]" 
-                      placeholder="Any custom instructions..."
+                      className="w-full bg-white rounded-xl px-3.5 py-2.5 md:py-3 focus:outline-none focus:bg-[#F2EDE4] transition-colors duration-200 text-sm text-[#111111] placeholder:text-[#71717A] resize-none overflow-hidden min-h-[42px] md:min-h-[46px]" 
+                      placeholder="Custom delivery instructions"
                     ></textarea>
                   </div>
                   
                   {/* Mobile Submit Button & Checkbox */}
-                  <div className="md:hidden pt-4 mt-4 w-full flex flex-col gap-3">
+                  <div className="md:hidden pt-3 w-full flex flex-col gap-3">
                     {formError && (
-                      <div className="bg-red-50 -red-200 text-red-700 px-3.5 py-2.5 text-[11px] rounded-xl flex items-center gap-2">
-                        <span className="shrink-0 text-red-500 font-bold">⚠️</span>
+                      <div className="bg-[#FAF2EE] text-[#A84420] px-3.5 py-2.5 text-xs rounded-xl">
                         <span className="font-bengali font-medium leading-tight">{formError}</span>
                       </div>
                     )}
-                    <div className="flex items-start gap-2">
-                      <input type="checkbox" id="terms-mobile" defaultChecked required className="mt-1 accent-terracotta shrink-0" />
-                      <label htmlFor="terms-mobile" className="text-[10px] md:text-xs text-dark-charcoal/80 leading-relaxed tracking-normal">
-                        By clicking Confirm Order, you agree to our <Link to="/terms" target="_blank" className="text-terracotta font-bold hover:underline">Terms</Link> and <Link to="/refund" target="_blank" className="text-terracotta font-bold hover:underline">Return Policy</Link>.
+                    <div className="flex items-start gap-2.5">
+                      <input type="checkbox" id="terms-mobile" defaultChecked required className="mt-1 accent-[#131E33] shrink-0" />
+                      <label htmlFor="terms-mobile" className="text-xs text-[#555558] leading-relaxed">
+                        By placing this order, you agree to our <Link to="/terms" target="_blank" className="text-[#111111] font-medium underline underline-offset-4">Terms</Link> and <Link to="/refund" target="_blank" className="text-[#111111] font-medium underline underline-offset-4">Return Policy</Link>.
                       </label>
                     </div>
                     <button 
                       type="submit" 
                       disabled={isSubmitting} 
-                      className="w-full bg-black text-white px-2 sm:px-4 py-3.5 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-colors active:scale-[0.99] disabled:opacity-75 disabled:cursor-wait whitespace-nowrap overflow-hidden flex items-center justify-center gap-1 cursor-pointer"
+                      className="w-full bg-[#131E33] text-white px-4 py-3.5 text-xs sm:text-sm font-medium rounded-xl hover:bg-[#1C2841] transition-colors duration-200 disabled:opacity-60 disabled:cursor-wait flex items-center justify-center gap-2 cursor-pointer tabular-nums"
                     >
                       {isSubmitting ? (
                         'Processing...'
                       ) : (
-                        <span>PLACE ORDER - ৳ {totalCost.toLocaleString()} (COD)</span>
+                        <>
+                          <span>Place COD order - ৳{totalCost.toLocaleString()}</span>
+                          <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                        </>
                       )}
                     </button>
 
@@ -901,120 +892,107 @@ const RetailOrderModal = ({
                       <img 
                         src={paymentsImg} 
                         alt="Accepted Payment Options" 
-                        className="h-auto max-h-14 w-full max-w-[340px] object-contain"
+                        className="h-auto max-h-12 w-full max-w-[340px] object-contain"
                       />
                     </div>
 
-                    {/* Minimalist Security & Encryption Trust Line */}
-                    <div className="flex flex-col items-center justify-center pt-0.5 text-center select-none">
-                      <div className="flex items-center justify-center gap-2 text-[10.5px] sm:text-[11.5px] text-dark-charcoal/75 font-medium">
-                        <div className="flex items-center gap-1">
-                          <Lock className="w-3 h-3 text-emerald-700 shrink-0 stroke-[2]" />
-                          <span>256-bit SSL</span>
-                        </div>
-                        <span className="text-dark-charcoal/30">•</span>
-                        <div className="flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#1C2841] shrink-0 stroke-[2]" />
-                          <span>Norton & McAfee Verified</span>
-                        </div>
-                      </div>
-                      <p className="text-[9.5px] sm:text-[10px] text-dark-charcoal/50 font-light mt-0.5">
-                        Your personal data is encrypted & safe
-                      </p>
-                    </div>
+                    {/* Quiet Security Note */}
+                    <p className="text-center text-[11px] text-[#555558]">
+                      256-bit SSL encrypted - Cash on delivery nationwide
+                    </p>
                   </div>
                   </div>
 
                   <div className="order-1 md:order-2 flex flex-col h-full mb-4 md:mb-0">
                   {/* Order Summary Card */}
-                  <div className="bg-white rounded-2xl p-3.5 sm:p-4 md:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden">
-                    <h3 className="text-[9px] md:text-xs font-bold tracking-widest uppercase text-dark-charcoal mb-2 md:mb-4 pb-1.5 md:pb-3">Order Summary</h3>
+                  <div className="bg-[#FAF8F5] rounded-2xl p-4 sm:p-5 overflow-hidden tabular-nums">
+                    <h3 className="text-sm font-serif font-medium text-[#111111] mb-3.5">Order summary</h3>
                     
                     {cartItems && cartItems.length > 0 ? (
-                      <div className="space-y-2 mb-3 md:mb-4 max-h-48 overflow-y-auto pr-1">
-                        <div className="flex items-center justify-between text-[11px] md:text-xs font-bold text-soft-black mb-1.5">
-                          <span>Cart Belts ({cartItems.reduce((s, i) => s + i.quantity, 0)} pcs)</span>
+                      <div className="space-y-2 mb-4 max-h-48 overflow-y-auto">
+                        <div className="flex items-center justify-between text-xs font-medium text-[#111111] mb-1.5">
+                          <span>Cart belts ({cartItems.reduce((s, i) => s + i.quantity, 0)} pcs)</span>
                           {customSavings > 0 && (
-                            <span className="text-[9.5px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold uppercase">
+                            <span className="text-xs bg-[#FAF2EE] text-[#C85A32] px-2 py-0.5 rounded-lg font-medium">
                               Save ৳{customSavings.toLocaleString()}
                             </span>
                           )}
                         </div>
                         {cartItems.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-2.5 p-2 rounded-xl bg-[#F6F6F7]">
-                            <div className="w-10 h-10 shrink-0 bg-stone/10 rounded-lg overflow-hidden">
+                          <div key={idx} className="flex items-center gap-3 p-2.5 rounded-xl bg-white">
+                            <div className="w-11 h-11 shrink-0 bg-[#FAF8F5] rounded-lg overflow-hidden">
                               <img 
                                 src={item.image || colorImages[item.color] || colorImages[item.comboColor1] || '/logo_black.png'} 
                                 alt={item.color || item.title} 
-                                className="w-full h-full object-cover mix-blend-multiply" 
+                                className="w-full h-full object-cover" 
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="text-[11px] md:text-xs font-bold text-soft-black truncate">
+                              <div className="text-xs font-medium text-[#111111] truncate">
                                 {item.title || (item.orderType === 'combo' ? 'Combo Set (2 Belts)' : 'Single Belt')}
                               </div>
-                              <div className="text-[10px] text-dark-charcoal/70 truncate">
+                              <div className="text-[11px] text-[#555558] truncate mt-0.5">
                                 {item.orderType === 'combo' 
-                                  ? `${item.comboColor1}(${item.comboSize1}) + ${item.comboColor2}(${item.comboSize2})`
-                                  : `Color: ${item.color} - Size: ${item.size}`
+                                  ? `${item.comboColor1} (${item.comboSize1}) + ${item.comboColor2} (${item.comboSize2})`
+                                  : `${item.color} - Size ${item.size}`
                                 }
                               </div>
                             </div>
-                            <div className="text-right shrink-0 text-xs font-bold text-soft-black">
-                              Qty: {item.quantity}
+                            <div className="text-right shrink-0 text-xs font-medium text-[#111111]">
+                              {item.quantity} pc{item.quantity > 1 ? 's' : ''}
                             </div>
                           </div>
                         ))}
                       </div>
                     ) : orderType === 'single' ? (
-                      <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
-                        <div className="w-12 h-12 md:w-16 md:h-16 shrink-0 bg-stone/10 rounded-xl overflow-hidden">
-                          <img src={colorImages[selectedColor]} alt={selectedColor} className="w-full h-full object-cover mix-blend-multiply" />
+                      <div className="flex items-center gap-3.5 mb-4 p-2.5 bg-white rounded-xl">
+                        <div className="w-14 h-14 shrink-0 bg-[#FAF8F5] rounded-lg overflow-hidden">
+                          <img src={colorImages[selectedColor]} alt={selectedColor} className="w-full h-full object-cover" />
                         </div>
-                        <div className="flex flex-col">
-                          <span className="text-[11px] md:text-sm font-bold text-soft-black">Single Product</span>
-                          <span className="text-[10px] md:text-xs text-dark-charcoal/70 mt-0.5 md:mt-1">Color: {selectedColor} | Size: {selectedSize}</span>
+                        <div className="flex flex-col min-w-0">
+                          <span className="text-xs sm:text-sm font-medium text-[#111111] truncate">{productTitle}</span>
+                          <span className="text-xs text-[#555558] mt-0.5">{selectedColor} - Size {selectedSize}</span>
                         </div>
                       </div>
                     ) : (
-                      <div className="flex flex-col gap-2 md:gap-3 mb-3 md:mb-4">
-                        <span className="text-[11px] md:text-sm font-bold text-soft-black">Combo Pack (2 Belts)</span>
-                        <div className="flex items-center gap-3 md:gap-4 p-2 rounded-xl bg-[#F6F6F7]">
-                          <div className="w-8 h-8 md:w-10 md:h-10 shrink-0 bg-stone/10 rounded-lg overflow-hidden">
-                            <img src={colorImages[comboColor1]} alt={comboColor1} className="w-full h-full object-cover mix-blend-multiply" />
+                      <div className="flex flex-col gap-2 mb-4">
+                        <span className="text-xs font-medium text-[#111111]">Combo pack - 2 belts</span>
+                        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white">
+                          <div className="w-10 h-10 shrink-0 bg-[#FAF8F5] rounded-lg overflow-hidden">
+                            <img src={colorImages[comboColor1]} alt={comboColor1} className="w-full h-full object-cover" />
                           </div>
-                          <span className="text-[10px] md:text-xs text-dark-charcoal/80 tracking-normal">Belt 1: {comboColor1} ({comboSize1})</span>
+                          <span className="text-xs text-[#555558]">1st belt: {comboColor1} ({comboSize1})</span>
                         </div>
-                        <div className="flex items-center gap-3 md:gap-4 p-2 rounded-xl bg-[#F6F6F7]">
-                          <div className="w-8 h-8 md:w-10 md:h-10 shrink-0 bg-stone/10 rounded-lg overflow-hidden">
-                            <img src={colorImages[comboColor2]} alt={comboColor2} className="w-full h-full object-cover mix-blend-multiply" />
+                        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white">
+                          <div className="w-10 h-10 shrink-0 bg-[#FAF8F5] rounded-lg overflow-hidden">
+                            <img src={colorImages[comboColor2]} alt={comboColor2} className="w-full h-full object-cover" />
                           </div>
-                          <span className="text-[10px] md:text-xs text-dark-charcoal/80 tracking-normal">Belt 2: {comboColor2} ({comboSize2})</span>
+                          <span className="text-xs text-[#555558]">2nd belt: {comboColor2} ({comboSize2})</span>
                         </div>
                       </div>
                     )}
 
-                    <div className="space-y-1.5 md:space-y-2 mt-3 md:mt-4 pt-3 md:pt-4">
-                      <div className="flex justify-between items-center text-[11px] md:text-xs text-dark-charcoal/80">
+                    <div className="space-y-2 pt-2 text-xs">
+                      <div className="flex justify-between items-center text-[#555558]">
                         <span>Subtotal</span>
-                        <span className="font-medium">৳ {productCost.toLocaleString()}</span>
+                        <span className="font-medium text-[#111111]">৳{productCost.toLocaleString()}</span>
                       </div>
                       
                       {customSavings > 0 && (
-                        <div className="flex justify-between items-center text-[11px] md:text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded">
-                          <span>Volume Discount Savings</span>
-                          <span>-৳ {customSavings.toLocaleString()}</span>
+                        <div className="flex justify-between items-center text-[#C85A32] font-medium bg-[#FAF2EE] px-2.5 py-1 rounded-lg">
+                          <span>Bundle savings</span>
+                          <span>-৳{customSavings.toLocaleString()}</span>
                         </div>
                       )}
 
-                      <div className="flex justify-between items-center text-[11px] md:text-xs text-dark-charcoal/80">
-                        <span>Delivery Charge (All over Bangladesh)</span>
-                        <span className="font-semibold text-soft-black">৳ {deliveryCost.toLocaleString()}</span>
+                      <div className="flex justify-between items-center text-[#555558]">
+                        <span>Delivery (All over Bangladesh)</span>
+                        <span className="font-medium text-[#111111]">৳{deliveryCost.toLocaleString()}</span>
                       </div>
 
-                      <div className="flex justify-between items-center mt-3 md:mt-4 pt-3 md:pt-4">
-                        <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-soft-black">Total</span>
-                        <span className="text-base md:text-xl font-serif font-bold text-terracotta">৳ {totalCost.toLocaleString()}</span>
+                      <div className="flex justify-between items-baseline pt-2.5">
+                        <span className="text-sm font-medium text-[#111111]">Total</span>
+                        <span className="text-xl md:text-2xl font-serif font-semibold text-[#131E33]">৳{totalCost.toLocaleString()}</span>
                       </div>
                     </div>
                   </div>
@@ -1022,55 +1000,44 @@ const RetailOrderModal = ({
                   {/* Desktop Submit Button & Checkbox */}
                   <div className="hidden md:flex flex-col pt-4 mt-auto gap-3">
                     {formError && (
-                      <div className="bg-red-50 -red-200 text-red-700 px-3.5 py-2.5 text-xs rounded-xl flex items-center gap-2">
-                        <span className="shrink-0 text-red-500 font-bold">⚠️</span>
+                      <div className="bg-[#FAF2EE] text-[#A84420] px-3.5 py-2.5 text-xs rounded-xl">
                         <span className="font-bengali font-medium leading-tight">{formError}</span>
                       </div>
                     )}
-                    <div className="flex items-start gap-2">
-                      <input type="checkbox" id="terms-desktop" defaultChecked required className="mt-1 accent-terracotta shrink-0" />
-                      <label htmlFor="terms-desktop" className="text-[10px] md:text-xs text-dark-charcoal/80 leading-relaxed tracking-normal">
-                        By clicking Confirm Order, you agree to our <Link to="/terms" target="_blank" className="text-terracotta font-bold hover:underline">Terms</Link> and <Link to="/refund" target="_blank" className="text-terracotta font-bold hover:underline">Return Policy</Link>.
+                    <div className="flex items-start gap-2.5">
+                      <input type="checkbox" id="terms-desktop" defaultChecked required className="mt-1 accent-[#131E33] shrink-0" />
+                      <label htmlFor="terms-desktop" className="text-xs text-[#555558] leading-relaxed">
+                        By placing this order, you agree to our <Link to="/terms" target="_blank" className="text-[#111111] font-medium underline underline-offset-4">Terms</Link> and <Link to="/refund" target="_blank" className="text-[#111111] font-medium underline underline-offset-4">Return Policy</Link>.
                       </label>
                     </div>
                     <button 
                       type="submit" 
                       disabled={isSubmitting} 
-                      className="w-full bg-black text-white px-4 py-4 text-xs lg:text-sm font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-colors active:scale-[0.99] disabled:opacity-75 disabled:cursor-wait whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full bg-[#131E33] text-white px-4 py-4 text-xs lg:text-sm font-medium rounded-xl hover:bg-[#1C2841] transition-colors duration-200 disabled:opacity-60 disabled:cursor-wait flex items-center justify-center gap-2 cursor-pointer tabular-nums"
                     >
                       {isSubmitting ? (
                         'Processing...'
                       ) : (
-                        <span>PLACE ORDER - ৳ {totalCost.toLocaleString()} (COD)</span>
+                        <>
+                          <span>Place COD order - ৳{totalCost.toLocaleString()}</span>
+                          <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                        </>
                       )}
                     </button>
 
                     {/* Payment Options Image */}
-                    <div className="flex flex-col items-center justify-center pt-2 select-none">
+                    <div className="flex flex-col items-center justify-center pt-1.5 select-none">
                       <img 
                         src={paymentsImg} 
                         alt="Accepted Payment Options" 
-                        className="h-auto max-h-16 w-full max-w-[420px] object-contain"
+                        className="h-auto max-h-14 w-full max-w-[400px] object-contain"
                       />
                     </div>
 
-                    {/* Minimalist Security & Encryption Trust Line */}
-                    <div className="flex flex-col items-center justify-center pt-0.5 text-center select-none">
-                      <div className="flex items-center justify-center gap-2.5 text-xs text-dark-charcoal/75 font-medium">
-                        <div className="flex items-center gap-1">
-                          <Lock className="w-3.5 h-3.5 text-emerald-700 shrink-0 stroke-[2]" />
-                          <span>256-bit SSL</span>
-                        </div>
-                        <span className="text-dark-charcoal/30">•</span>
-                        <div className="flex items-center gap-1">
-                          <ShieldCheck className="w-4 h-4 text-[#1C2841] shrink-0 stroke-[2]" />
-                          <span>Norton & McAfee Verified</span>
-                        </div>
-                      </div>
-                      <p className="text-[11px] text-dark-charcoal/50 font-light mt-0.5">
-                        Your personal data is encrypted & safe
-                      </p>
-                    </div>
+                    {/* Quiet Security Note */}
+                    <p className="text-center text-xs text-[#555558]">
+                      256-bit SSL encrypted - Cash on delivery nationwide
+                    </p>
                   </div>
                   </div>
                 </form>

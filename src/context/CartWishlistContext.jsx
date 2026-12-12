@@ -86,12 +86,39 @@ export const CartWishlistProvider = ({ children }) => {
     }
   });
 
-  const [cart, setCart] = useState(() => {
+  const [retailCart, setRetailCart] = useState(() => {
     try {
-      const saved = localStorage.getItem('ast_sample_cart');
-      return saved ? JSON.parse(saved) : [];
+      const savedRetail = localStorage.getItem('ast_retail_cart');
+      if (savedRetail !== null) return JSON.parse(savedRetail);
+      const legacy = localStorage.getItem('ast_sample_cart');
+      const parsed = legacy ? JSON.parse(legacy) : [];
+      return Array.isArray(parsed) ? parsed.filter((i) => !!i.isRetail) : [];
     } catch {
       return [];
+    }
+  });
+
+  const [sampleCart, setSampleCart] = useState(() => {
+    try {
+      const legacy = localStorage.getItem('ast_sample_cart');
+      const parsed = legacy ? JSON.parse(legacy) : [];
+      return Array.isArray(parsed) ? parsed.filter((i) => !i.isRetail) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [activeCartTab, setActiveCartTab] = useState(() => {
+    try {
+      const savedRetail = localStorage.getItem('ast_retail_cart');
+      const legacy = localStorage.getItem('ast_sample_cart');
+      const retailList = savedRetail !== null
+        ? JSON.parse(savedRetail)
+        : (legacy ? JSON.parse(legacy).filter((i) => !!i.isRetail) : []);
+      const sampleList = legacy ? JSON.parse(legacy).filter((i) => !i.isRetail) : [];
+      return retailList.length > 0 && sampleList.length === 0 ? 'retail' : 'sample';
+    } catch {
+      return 'sample';
     }
   });
 
@@ -146,11 +173,19 @@ export const CartWishlistProvider = ({ children }) => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('ast_sample_cart', JSON.stringify(cart));
+      localStorage.setItem('ast_retail_cart', JSON.stringify(retailCart));
     } catch (e) {
-      console.error('Failed to save cart', e);
+      console.error('Failed to save retail cart', e);
     }
-  }, [cart]);
+  }, [retailCart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ast_sample_cart', JSON.stringify(sampleCart));
+    } catch (e) {
+      console.error('Failed to save sample cart', e);
+    }
+  }, [sampleCart]);
 
   // Fetch localization with caching & graceful fallback
   useEffect(() => {
@@ -335,8 +370,9 @@ export const CartWishlistProvider = ({ children }) => {
     }
   };
 
-  // Cart actions
+  // Cart actions (isolated Retail and Sample carts)
   const addToCart = (item, qty = 1) => {
+    const isRetail = !!item.isRetail;
     const isKids = item.productId === 'kids' || (item.title && item.title.toLowerCase().includes('kids'));
     const isWomen = item.productId === 'women' || (item.title && (item.title.toLowerCase().includes('women') || item.title.toLowerCase().includes('waist')));
     const resolvedProductId = isKids ? 'kids' : isWomen ? 'women' : 'adult';
@@ -345,7 +381,7 @@ export const CartWishlistProvider = ({ children }) => {
     const defaultRegularPrice = isKids ? 850 : isWomen ? 750 : 1050;
     const id = item.id || `${resolvedProductId !== 'adult' ? resolvedProductId + '-' : ''}${item.color || (isKids ? 'Neon Green' : isWomen ? 'Pink' : 'Black')}-${item.size || (isKids ? 'One' : 'M')}`;
 
-    setCart(prev => {
+    const upsert = (prev) => {
       const existingIndex = prev.findIndex(c => c.id === id);
       if (existingIndex > -1) {
         const updated = [...prev];
@@ -354,44 +390,73 @@ export const CartWishlistProvider = ({ children }) => {
           quantity: updated[existingIndex].quantity + qty
         };
         return updated;
-      } else {
-        const newItem = {
-          id,
-          productId: resolvedProductId,
-          title: item.title || defaultTitle,
-          color: item.color || (isKids ? 'Neon Green' : isWomen ? 'Pink' : 'Black'),
-          size: item.size || (isKids ? 'One' : 'M'),
-          quantity: qty,
-          basePriceBDT: item.basePriceBDT || item.priceBDT || defaultBasePrice,
-          regularPriceBDT: item.regularPriceBDT || defaultRegularPrice,
-          image: item.image || colorImageMap[item.color] || (isWomen ? wp1 : isKids ? '/AST Macrame Kids/Neon Green/1.webp' : b1),
-          isRetail: !!item.isRetail,
-          orderType: item.orderType || 'single',
-          comboColor1: item.comboColor1,
-          comboSize1: item.comboSize1,
-          comboColor2: item.comboColor2,
-          comboSize2: item.comboSize2
-        };
-        return [...prev, newItem];
       }
-    });
-  };
+      const newItem = {
+        id,
+        productId: resolvedProductId,
+        title: item.title || defaultTitle,
+        color: item.color || (isKids ? 'Neon Green' : isWomen ? 'Pink' : 'Black'),
+        size: item.size || (isKids ? 'One' : 'M'),
+        quantity: qty,
+        basePriceBDT: item.basePriceBDT || item.priceBDT || defaultBasePrice,
+        regularPriceBDT: item.regularPriceBDT || defaultRegularPrice,
+        image: item.image || colorImageMap[item.color] || (isWomen ? wp1 : isKids ? '/AST Macrame Kids/Neon Green/1.webp' : b1),
+        isRetail,
+        orderType: item.orderType || 'single',
+        comboColor1: item.comboColor1,
+        comboSize1: item.comboSize1,
+        comboColor2: item.comboColor2,
+        comboSize2: item.comboSize2
+      };
+      return [...prev, newItem];
+    };
 
-  const updateCartQuantity = (id, newQty) => {
-    if (newQty <= 0) {
-      removeFromCart(id);
-      return;
+    if (isRetail) {
+      setRetailCart(upsert);
+      setActiveCartTab('retail');
+    } else {
+      setSampleCart(upsert);
+      setActiveCartTab('sample');
     }
-    setCart(prev => prev.map(item => item.id === id ? { ...item, quantity: newQty } : item));
   };
 
-  const removeFromCart = (id) => {
-    setCart(prev => prev.filter(item => item.id !== id));
+  const removeFromCart = (id, mode) => {
+    if (mode === 'retail') {
+      setRetailCart(prev => prev.filter(item => item.id !== id));
+    } else if (mode === 'sample') {
+      setSampleCart(prev => prev.filter(item => item.id !== id));
+    } else {
+      setRetailCart(prev => prev.filter(item => item.id !== id));
+      setSampleCart(prev => prev.filter(item => item.id !== id));
+    }
     showToast('Removed from Cart');
   };
 
-  const clearCart = () => {
-    setCart([]);
+  const updateCartQuantity = (id, newQty, mode) => {
+    if (newQty <= 0) {
+      removeFromCart(id, mode);
+      return;
+    }
+    const updateList = prev => prev.map(item => item.id === id ? { ...item, quantity: newQty } : item);
+    if (mode === 'retail') {
+      setRetailCart(updateList);
+    } else if (mode === 'sample') {
+      setSampleCart(updateList);
+    } else {
+      setRetailCart(updateList);
+      setSampleCart(updateList);
+    }
+  };
+
+  const clearCart = (mode) => {
+    if (mode === 'retail') {
+      setRetailCart([]);
+    } else if (mode === 'sample') {
+      setSampleCart([]);
+    } else {
+      setRetailCart([]);
+      setSampleCart([]);
+    }
   };
 
   const moveToCartFromWishlist = (item) => {
@@ -406,16 +471,30 @@ export const CartWishlistProvider = ({ children }) => {
     return calculateShippingQuote(qty, userCountryCode, userContinentCode, exchangeRate);
   }, [userCountryCode, userContinentCode, exchangeRate]);
 
-  // Aggregated calculations
-  const totalCartQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+  // Aggregated calculations across isolated carts
+  const retailCartQuantity = retailCart.reduce((sum, item) => sum + item.quantity, 0);
+  const sampleCartQuantity = sampleCart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalCartQuantity = retailCartQuantity + sampleCartQuantity;
   const totalWishlistCount = wishlist.length;
 
-  const isRetailCart = cart.some(item => item.isRetail);
+  const hasBothCarts = retailCart.length > 0 && sampleCart.length > 0;
+  const resolvedCartTab =
+    activeCartTab === 'retail' && retailCart.length > 0
+      ? 'retail'
+      : activeCartTab === 'sample' && sampleCart.length > 0
+        ? 'sample'
+        : retailCart.length > 0
+          ? 'retail'
+          : 'sample';
+
+  const cart = resolvedCartTab === 'retail' ? retailCart : sampleCart;
+  const isRetailCart = resolvedCartTab === 'retail' && retailCart.length > 0;
+  const activeCartQuantity = isRetailCart ? retailCartQuantity : sampleCartQuantity;
 
   // Sample Cart Calculations (Tiered by product)
-  const adultSampleItems = cart.filter(i => !i.isRetail && i.productId !== 'kids' && i.productId !== 'women');
-  const womenSampleItems = cart.filter(i => !i.isRetail && i.productId === 'women');
-  const kidsSampleItems = cart.filter(i => !i.isRetail && i.productId === 'kids');
+  const adultSampleItems = sampleCart.filter(i => i.productId !== 'kids' && i.productId !== 'women');
+  const womenSampleItems = sampleCart.filter(i => i.productId === 'women');
+  const kidsSampleItems = sampleCart.filter(i => i.productId === 'kids');
   const adultSampleQty = adultSampleItems.reduce((s, i) => s + i.quantity, 0);
   const womenSampleQty = womenSampleItems.reduce((s, i) => s + i.quantity, 0);
   const kidsSampleQty = kidsSampleItems.reduce((s, i) => s + i.quantity, 0);
@@ -427,16 +506,16 @@ export const CartWishlistProvider = ({ children }) => {
   const totalPriceLocal = totalPriceBDT * exchangeRate;
   const regularPriceLocal = regularPriceBDT * exchangeRate;
   const savingsLocal = savingsBDT * exchangeRate;
-  const unitPriceLocal = totalCartQuantity > 0 ? totalPriceLocal / totalCartQuantity : 850 * exchangeRate;
+  const unitPriceLocal = sampleCartQuantity > 0 ? totalPriceLocal / sampleCartQuantity : 850 * exchangeRate;
 
   // Retail Cart Calculations
-  const adultSingleRetail = cart.filter(i => i.isRetail && i.orderType === 'single' && i.productId !== 'kids' && i.productId !== 'women');
-  const womenSingleRetail = cart.filter(i => i.isRetail && i.orderType === 'single' && i.productId === 'women');
-  const kidsSingleRetail = cart.filter(i => i.isRetail && i.orderType === 'single' && i.productId === 'kids');
+  const adultSingleRetail = retailCart.filter(i => i.orderType === 'single' && i.productId !== 'kids' && i.productId !== 'women');
+  const womenSingleRetail = retailCart.filter(i => i.orderType === 'single' && i.productId === 'women');
+  const kidsSingleRetail = retailCart.filter(i => i.orderType === 'single' && i.productId === 'kids');
   
-  const adultComboRetail = cart.filter(i => i.isRetail && i.orderType === 'combo' && i.productId !== 'kids' && i.productId !== 'women');
-  const womenComboRetail = cart.filter(i => i.isRetail && i.orderType === 'combo' && i.productId === 'women');
-  const kidsComboRetail = cart.filter(i => i.isRetail && i.orderType === 'combo' && i.productId === 'kids');
+  const adultComboRetail = retailCart.filter(i => i.orderType === 'combo' && i.productId !== 'kids' && i.productId !== 'women');
+  const womenComboRetail = retailCart.filter(i => i.orderType === 'combo' && i.productId === 'women');
+  const kidsComboRetail = retailCart.filter(i => i.orderType === 'combo' && i.productId === 'kids');
 
   const adultSingleQty = adultSingleRetail.reduce((s, i) => s + i.quantity, 0);
   const womenSingleQty = womenSingleRetail.reduce((s, i) => s + i.quantity, 0);
@@ -459,8 +538,8 @@ export const CartWishlistProvider = ({ children }) => {
   const retailSellingTotalBDT = singleSellingTotalBDT + comboSellingTotalBDT;
   const retailSavingsTotalBDT = Math.max(0, retailRegularTotalBDT - retailSellingTotalBDT);
 
-  // Dynamic Shipping for Cart
-  const cartShippingQuote = getShippingQuote(totalCartQuantity || 1);
+  // Dynamic Shipping for Sample Cart
+  const cartShippingQuote = getShippingQuote(sampleCartQuantity || 1);
   const shippingCostLocal = cartShippingQuote.costLocal;
 
   return (
@@ -468,6 +547,14 @@ export const CartWishlistProvider = ({ children }) => {
       value={{
         wishlist,
         cart,
+        retailCart,
+        sampleCart,
+        activeCartTab: resolvedCartTab,
+        setActiveCartTab,
+        hasBothCarts,
+        retailCartQuantity,
+        sampleCartQuantity,
+        activeCartQuantity,
         isWishlistOpen,
         setIsWishlistOpen,
         isCartOpen,
