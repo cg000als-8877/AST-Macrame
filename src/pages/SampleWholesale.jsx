@@ -243,9 +243,25 @@ const SampleWholesale = () => {
               </div>
 
               {/* Clean Key Metrics Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F6F6F7] rounded-2xl p-4 sm:p-5 text-center lg:text-left">
-                {KEY_METRICS.map((m) => (
-                  <div key={m.label} className="px-1">
+              <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-7 sm:gap-x-0 sm:gap-y-0 bg-[#F6F6F7] rounded-2xl p-5 sm:p-5 text-center lg:text-left">
+                {/* Mobile 2x2 faded cross dividers */}
+                <span
+                  aria-hidden="true"
+                  className="sm:hidden pointer-events-none absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-[#131E33]/20 to-transparent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="sm:hidden pointer-events-none absolute top-1/2 -translate-y-1/2 left-4 right-4 h-px bg-gradient-to-r from-transparent via-[#131E33]/20 to-transparent"
+                />
+
+                {KEY_METRICS.map((m, idx) => (
+                  <div key={m.label} className="relative px-1 sm:px-4 first:sm:pl-1 last:sm:pr-1">
+                    {idx > 0 && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden sm:block pointer-events-none absolute left-0 top-1 bottom-1 w-px bg-gradient-to-b from-transparent via-[#131E33]/20 to-transparent"
+                      />
+                    )}
                     <span className="text-[11px] font-medium text-dark-charcoal/60 block mb-1">
                       {m.label}
                     </span>

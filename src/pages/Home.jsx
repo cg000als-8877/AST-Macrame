@@ -674,14 +674,11 @@ const Home = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-5 max-w-5xl mx-auto">
             {craftsmanshipPoints.map((point, idx) => (
               <div
-                key={point.num}
+                key={point.title}
                 className={`bg-[#111111]/80 backdrop-blur-md p-5 sm:p-6 rounded-2xl transition-colors duration-200 hover:bg-[#111111]/90 ${
                   idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
                 } ${idx === 4 ? 'sm:col-span-2 lg:col-span-3' : ''}`}
               >
-                <span className="text-xs font-medium tabular-nums text-white/55 block mb-2.5">
-                  {point.num}
-                </span>
                 <h3 className="text-sm sm:text-base lg:text-lg font-serif font-normal text-white mb-1.5 leading-snug">
                   {point.title}
                 </h3>
