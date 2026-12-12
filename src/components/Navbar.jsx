@@ -10,6 +10,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { useCartWishlist } from '../context/CartWishlistContext';
+import BrandLogoMark from './BrandLogoMark';
 
 const Navbar = () => {
   const location = useLocation();
@@ -147,10 +148,10 @@ const Navbar = () => {
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center active:scale-95 transition-transform z-10"
               aria-label="AST Macramé Home"
             >
-              <img 
-                src="/logo_black.png" 
-                alt="AST Logo" 
-                className="h-[30px] sm:h-8 w-auto object-contain"
+              <BrandLogoMark
+                className="h-[34px] sm:h-8 w-auto aspect-[3/2]"
+                animated={true}
+                label="AST Logo"
               />
             </Link>
 
@@ -262,10 +263,10 @@ const Navbar = () => {
           {/* Center Logo (Proportional & Centered) */}
           <div className="shrink-0 flex items-center justify-center px-2 md:px-4">
             <Link to="/" className="flex items-center gap-2 active:scale-95 transition-transform duration-200 py-0.5">
-              <img 
-                src="/logo_black.png" 
-                alt="AST Handmade Macramé Belts" 
-                className="h-8 sm:h-8.5 md:h-9 lg:h-9.5 w-auto object-contain transition-all"
+              <BrandLogoMark
+                className="h-8 sm:h-8.5 md:h-9 lg:h-9.5 w-auto aspect-[3/2]"
+                animated={true}
+                label="AST Handmade Macramé Belts"
               />
             </Link>
           </div>
