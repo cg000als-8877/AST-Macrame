@@ -951,7 +951,7 @@ const RetailPage = () => {
                   </li>
                   <li className="flex items-start">
                     <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
-                    <span><strong className="font-semibold text-soft-black">Flexibility:</strong> Micro-adjustable weave — fasten the buckle prong at any point along the belt for a custom fit</span>
+                    <span><strong className="font-semibold text-soft-black">Flexibility:</strong> Micro-adjustable weave - fasten the buckle prong at any point along the belt for a custom fit</span>
                   </li>
                   <li className="flex items-start">
                     <span className="w-1.5 h-1.5 rounded-none bg-terracotta mt-[0.45rem] mr-2.5 flex-shrink-0"></span>
@@ -1177,7 +1177,7 @@ const RetailPage = () => {
                               <span>Traditional Punch Holes</span>
                             </div>
                             <p className="text-dark-charcoal/75 leading-relaxed">
-                              Only 5 fixed holes spaced 1 inch apart — always either 1 inch too tight or 1 inch too loose.
+                              Only 5 fixed holes spaced 1 inch apart - always either 1 inch too tight or 1 inch too loose.
                             </p>
                           </div>
                           <div className="p-3 bg-[#F6F6F7] rounded-xl">
@@ -1273,7 +1273,7 @@ const RetailPage = () => {
                           <span>Traditional Holes</span>
                         </div>
                         <p className="text-dark-charcoal/75 leading-relaxed text-xs">
-                          Limited to 5 fixed punch holes spaced 1 inch apart — always either too tight or too loose.
+                          Limited to 5 fixed punch holes spaced 1 inch apart - always either too tight or too loose.
                         </p>
                       </div>
                       <div className="p-3.5 bg-[#F6F6F7] rounded-xl">
@@ -1422,7 +1422,7 @@ const RetailPage = () => {
               {activeProduct.sizeGuide?.title || 'Sizing Guide'}
             </h2>
             <p className="text-[11px] sm:text-xs text-dark-charcoal/65 font-normal mb-4">
-              Unisex Macramé Weave — Pin-Anywhere Micro-Adjustable Fit
+              Unisex Macramé Weave - Pin-Anywhere Micro-Adjustable Fit
             </p>
             
             {/* Sizing Table */}
@@ -1515,7 +1515,7 @@ const RetailPage = () => {
                 <ul className="space-y-2.5">
                   {activeProduct.careGuide.points.map((point, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="text-[#131E33] font-bold select-none">—</span>
+                      <span className="text-[#131E33] font-bold select-none">-</span>
                       <span className="leading-relaxed">{point}</span>
                     </li>
                   ))}
@@ -1690,7 +1690,7 @@ const RetailPage = () => {
                       ৳ {currentRegularPrice.toLocaleString()}
                     </span>
                     <span className="text-dark-charcoal/60 truncate font-medium text-[9.5px] sm:text-xs">
-                      {orderType === 'single' ? `— ${selectedColor} (${selectedSize})` : `— Combo (2 Belts)`}
+                      {orderType === 'single' ? `- ${selectedColor} (${selectedSize})` : `- Combo (2 Belts)`}
                     </span>
                   </div>
                 </div>

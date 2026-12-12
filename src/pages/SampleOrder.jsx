@@ -612,7 +612,7 @@ const SampleOrder = () => {
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
                     <span className="font-semibold text-soft-black shrink-0 sm:w-24">Flexibility:</span>
-                    <span className="text-dark-charcoal/80 font-light">Micro-adjustable weave — fasten the buckle prong at any point along the belt for a custom fit</span>
+                    <span className="text-dark-charcoal/80 font-light">Micro-adjustable weave - fasten the buckle prong at any point along the belt for a custom fit</span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
                     <span className="font-semibold text-soft-black shrink-0 sm:w-24">Origin:</span>

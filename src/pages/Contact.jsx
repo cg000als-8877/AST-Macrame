@@ -64,272 +64,217 @@ const Contact = () => {
   ];
 
   return (
-    <div className="w-full bg-white min-h-screen pt-16 sm:pt-22 md:pt-24 pb-16 md:pb-24 selection:bg-[#131E33] selection:text-white">
+    <div className="w-full bg-white min-h-screen pt-20 md:pt-24 pb-28 md:pb-24 selection:bg-[#131E33] selection:text-white">
       
       {/* ========================================================
-          MOBILE VIEW (Dedicated High-Conversion Contact Hub)
+          MOBILE VIEW (Unslopped, Calm Atelier Layout — PC Untouched)
           ======================================================== */}
-      <div className="md:hidden px-4 pt-3 pb-8 space-y-5">
+      <div className="md:hidden px-4 pt-3 pb-6 space-y-8">
         
         {/* Mobile Hero Header */}
-        <div className="text-center pt-1 pb-1">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#131E33] block mb-2">
-            Direct Workshop Communication
-          </span>
-          <h1 className="text-2xl font-serif font-semibold text-soft-black tracking-tight leading-tight mb-2">
+        <header className="text-center pt-1">
+          <h1 className="text-3xl font-serif font-normal text-soft-black tracking-[-0.02em] leading-[1.1] mb-3">
             Connect with Our Studio
           </h1>
-          
-          <p className="text-xs text-dark-charcoal/75 font-light leading-relaxed max-w-sm mx-auto">
-            Direct communication with our master knotting workshop in Chattogram. Real people, zero automated bot loops.
+          <p className="text-sm text-dark-charcoal/75 font-normal leading-relaxed max-w-xs mx-auto">
+            Direct communication with our knotting workshop for retail support, samples, and B2B sourcing.
           </p>
+        </header>
 
-          {/* Quick Trust Highlights (Clean typography, zero emojis) */}
-          <div className="flex items-center justify-center gap-2 mt-3 text-[10px] font-medium tracking-wider text-dark-charcoal/65 uppercase">
-            <span>Replies within 15m</span>
-            <span className="text-stone-300">|</span>
-            <span>Direct Workshop</span>
-            <span className="text-stone-300">|</span>
-            <span>Express Dispatch</span>
-          </div>
-        </div>
-
-        {/* PRIMARY 1-TAP CONTACT CARDS (Instant Clicks) */}
-        <div className="space-y-2.5">
-          {/* 1. Main WhatsApp Hero Button */}
+        {/* Primary Contact Channels */}
+        <section className="space-y-2">
           <a
             href="https://wa.me/8801940689061?text=Hello%20AST%20Macrame,%20I%20have%20an%20inquiry."
             target="_blank"
             rel="noreferrer"
-            className="w-full relative overflow-hidden flex items-center justify-between p-3.5 rounded-2xl bg-[#111111] text-white active:scale-[0.99] transition-transform group cursor-pointer"
+            className="w-full flex items-center justify-between p-4 rounded-xl bg-[#131E33] text-white hover:bg-[#1C2841] active:scale-[0.99] transition-colors duration-150 cursor-pointer"
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0">
-                <WhatsAppIcon className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex flex-col text-left min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-white">
-                    Chat on WhatsApp
-                  </span>
-                  <span className="bg-[#25D366]/20 text-[#25D366] text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider">
-                    Fastest
-                  </span>
-                </div>
-                <p className="text-[10.5px] text-white/70 font-light mt-0.5 truncate">
-                  Instant sizing advice, order tracking &amp; wholesale quotes
-                </p>
+            <div className="flex items-center gap-3 min-w-0 pr-3">
+              <WhatsAppIcon className="w-5 h-5 text-white shrink-0" />
+              <div className="text-left min-w-0">
+                <span className="text-sm font-medium text-white block leading-snug">
+                  Chat on WhatsApp
+                </span>
+                <span className="text-xs text-white/75 block mt-0.5 leading-snug">
+                  Sizing advice, tracking &amp; wholesale quotes
+                </span>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-white/70 shrink-0 group-hover:translate-x-1 transition-transform ml-2" />
+            <ArrowRight className="w-4 h-4 text-white/75 shrink-0 stroke-[1.5]" />
           </a>
 
-          {/* 2. Direct Call & Email Side by Side */}
-          <div className="grid grid-cols-2 gap-2">
-            <a
-              href="tel:+8801940689061"
-              className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F6F7] active:bg-[#EEEEF0] transition-colors text-left"
-            >
-              <Phone className="w-4 h-4 text-[#131E33] shrink-0" />
-              <div className="min-w-0">
-                <span className="text-[9.5px] font-mono font-bold uppercase tracking-widest text-[#131E33] block leading-none">
-                  Call Direct
-                </span>
-                <span className="text-xs font-semibold text-soft-black block mt-1 tracking-tight whitespace-nowrap">
-                  01940-689061
-                </span>
-              </div>
-            </a>
-
-            <a
-              href="mailto:astmacrame@gmail.com?subject=Inquiry%20from%20Website"
-              className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F6F7] active:bg-[#EEEEF0] transition-colors text-left"
-            >
-              <Mail className="w-4 h-4 text-[#131E33] shrink-0" />
-              <div className="min-w-0 flex-1">
-                <span className="text-[9.5px] font-mono font-bold uppercase tracking-widest text-[#131E33] block leading-none">
-                  Studio Email
-                </span>
-                <span className="text-xs font-semibold text-soft-black block mt-1 tracking-tight truncate">
-                  astmacrame@gmail.com
-                </span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        {/* QUICK ROUTE SELECTION (How Can We Help?) */}
-        <div className="bg-[#F6F6F7] rounded-2xl p-4">
-          <div className="flex items-center justify-between mb-3 pb-1">
-            <span className="text-[10.5px] font-mono font-bold uppercase tracking-[0.2em] text-[#131E33]">
-              Select Your Inquiry Type
+          <a
+            href="tel:+8801940689061"
+            className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7] hover:bg-[#EAEAEF] active:scale-[0.99] transition-colors duration-150"
+          >
+            <div className="flex items-center gap-2.5 text-dark-charcoal/70">
+              <Phone className="w-4 h-4 text-[#131E33] stroke-[1.6] shrink-0" />
+              <span className="text-xs font-medium">Phone</span>
+            </div>
+            <span className="text-sm font-medium text-soft-black tabular-nums">
+              01940-689061
             </span>
-            <span className="text-[10px] font-semibold text-dark-charcoal/50 uppercase">
-              1-Tap Route
+          </a>
+
+          <a
+            href="mailto:astmacrame@gmail.com?subject=Inquiry%20from%20Website"
+            className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7] hover:bg-[#EAEAEF] active:scale-[0.99] transition-colors duration-150"
+          >
+            <div className="flex items-center gap-2.5 text-dark-charcoal/70 shrink-0">
+              <Mail className="w-4 h-4 text-[#131E33] stroke-[1.6] shrink-0" />
+              <span className="text-xs font-medium">Email</span>
+            </div>
+            <span className="text-sm font-medium text-soft-black">
+              astmacrame@gmail.com
             </span>
-          </div>
+          </a>
+        </section>
+
+        {/* Inquiry Routes */}
+        <section>
+          <h2 className="text-xs font-medium text-[#131E33] mb-2.5 px-1">
+            Inquiry Routes
+          </h2>
 
           <div className="space-y-2">
-            {/* Option 1: Retail Order */}
             <a
               href="https://wa.me/8801940689061?text=Hi%20AST%20Macrame,%20I%20have%20a%20question%20about%20a%20retail%20order."
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#EEEEF0] transition-all text-left group"
+              className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7] hover:bg-[#EAEAEF] transition-colors duration-150 text-left"
             >
-              <div className="min-w-0 pr-2">
-                <span className="text-xs font-semibold text-soft-black tracking-normal block truncate">
+              <div className="min-w-0 pr-3">
+                <span className="text-[13px] font-medium text-soft-black block">
                   Retail &amp; COD Inquiries
                 </span>
-                <span className="text-[10.5px] text-dark-charcoal/65 block truncate mt-0.5">
-                  Order tracking, sizing advice &amp; doorstep delivery
+                <span className="text-xs text-dark-charcoal/65 block mt-0.5">
+                  Order tracking, sizing &amp; doorstep delivery
                 </span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-soft-black group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ArrowRight className="w-4 h-4 text-dark-charcoal/45 shrink-0 stroke-[1.5]" />
             </a>
 
-            {/* Option 2: Sample Order */}
             <Link
               to="/sample-order"
-              className="flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#EEEEF0] transition-all text-left group"
+              className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7] hover:bg-[#EAEAEF] transition-colors duration-150 text-left"
             >
-              <div className="min-w-0 pr-2">
-                <span className="text-xs font-semibold text-soft-black tracking-normal block truncate">
+              <div className="min-w-0 pr-3">
+                <span className="text-[13px] font-medium text-soft-black block">
                   Physical Master Samples
                 </span>
-                <span className="text-[10.5px] text-dark-charcoal/65 block truncate mt-0.5">
-                  Test knot density &amp; finish before bulk run
+                <span className="text-xs text-dark-charcoal/65 block mt-0.5">
+                  Evaluate knot density before bulk production
                 </span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-soft-black group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ArrowRight className="w-4 h-4 text-dark-charcoal/45 shrink-0 stroke-[1.5]" />
             </Link>
 
-            {/* Option 3: Wholesale & OEM */}
             <a
               href="https://wa.me/8801940689061?text=Hi%20AST%20Macrame,%20I%20would%20like%20to%20request%20a%20wholesale%20manufacturing%20quote."
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#EEEEF0] transition-all text-left group"
+              className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7] hover:bg-[#EAEAEF] transition-colors duration-150 text-left"
             >
-              <div className="min-w-0 pr-2">
-                <span className="text-xs font-semibold text-soft-black tracking-normal block truncate">
+              <div className="min-w-0 pr-3">
+                <span className="text-[13px] font-medium text-soft-black block">
                   Wholesale &amp; OEM Sourcing
                 </span>
-                <span className="text-[10.5px] text-dark-charcoal/65 block truncate mt-0.5">
-                  100 pcs base MOQ, private labelling &amp; packaging
+                <span className="text-xs text-dark-charcoal/65 block mt-0.5">
+                  100 pcs base MOQ, private label &amp; packaging
                 </span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-soft-black group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ArrowRight className="w-4 h-4 text-dark-charcoal/45 shrink-0 stroke-[1.5]" />
             </a>
 
-            {/* Option 4: Custom Design / Reference Photo */}
             <a
               href="https://wa.me/8801940689061?text=Hi%20AST%20Macrame,%20I%20have%20a%20reference%20photo%20/%20custom%20design%20to%20share."
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#EEEEF0] transition-all text-left group"
+              className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7] hover:bg-[#EAEAEF] transition-colors duration-150 text-left"
             >
-              <div className="min-w-0 pr-2">
-                <span className="text-xs font-semibold text-soft-black tracking-normal block truncate">
-                  Custom Sketch or Photo Idea
+              <div className="min-w-0 pr-3">
+                <span className="text-[13px] font-medium text-soft-black block">
+                  Custom Sketch or Reference
                 </span>
-                <span className="text-[10.5px] text-dark-charcoal/65 block truncate mt-0.5">
-                  Send photo/link, we outline feasibility &amp; cost
+                <span className="text-xs text-dark-charcoal/65 block mt-0.5">
+                  Share an image for feasibility &amp; cost estimate
                 </span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-soft-black group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ArrowRight className="w-4 h-4 text-dark-charcoal/45 shrink-0 stroke-[1.5]" />
             </a>
           </div>
-        </div>
+        </section>
 
-        {/* DIRECT WORKSHOP LEADERSHIP (Compact 1-Tap Desks) */}
-        <div className="bg-[#F6F6F7] rounded-2xl p-4 space-y-3">
-          <div className="flex items-center justify-between pb-1">
-            <span className="text-[10.5px] font-mono font-bold uppercase tracking-[0.2em] text-[#131E33]">
-              Direct Workshop Desks
-            </span>
-            <span className="text-[10px] font-semibold text-dark-charcoal/50 uppercase">
-              Leadership
-            </span>
-          </div>
+        {/* Direct Workshop Leadership */}
+        <section>
+          <h2 className="text-xs font-medium text-[#131E33] mb-2.5 px-1">
+            Workshop Desks
+          </h2>
 
-          {/* Saifuddin Sony */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-white">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-soft-black text-white flex items-center justify-center font-serif text-xs font-bold shrink-0">
-                SS
+          <div className="space-y-2">
+            <div className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7]">
+              <div className="min-w-0 pr-3">
+                <span className="text-[13px] font-medium text-soft-black block">
+                  Saifuddin Sony
+                </span>
+                <span className="text-xs text-dark-charcoal/60 block mt-0.5">
+                  Founder &amp; Workshop Head
+                </span>
               </div>
-              <div className="min-w-0">
-                <span className="text-xs font-bold text-soft-black block truncate">Saifuddin Sony</span>
-                <span className="text-[10px] font-mono font-semibold text-[#131E33] uppercase tracking-wider block">Founder &amp; Workshop Head</span>
-              </div>
-            </div>
-            <a
-              href="mailto:astmacrame@gmail.com?subject=Direct%20Inquiry%20for%20Saifuddin%20Sony"
-              className="px-3 py-1.5 rounded-lg bg-[#F6F6F7] text-soft-black text-[10px] font-bold uppercase tracking-wider shrink-0 flex items-center gap-1.5 hover:bg-[#EEEEF0] transition-colors"
-            >
-              <Mail className="w-3 h-3 text-[#131E33]" />
-              <span>Email</span>
-            </a>
-          </div>
-
-          {/* Arfat Risve */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-white">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-[#131E33] text-white flex items-center justify-center font-serif text-xs font-bold shrink-0">
-                AR
-              </div>
-              <div className="min-w-0">
-                <span className="text-xs font-bold text-soft-black block truncate">Arfat Risve</span>
-                <span className="text-[10px] font-mono font-semibold text-[#131E33] uppercase tracking-wider block">Export Sales Manager</span>
-              </div>
-            </div>
-            <a
-              href="https://wa.me/8801940689061?text=Hello%20Arfat,%20I%20have%20an%20export/wholesale%20inquiry."
-              target="_blank"
-              rel="noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-[#25D366] text-white text-[10px] font-bold uppercase tracking-wider shrink-0 flex items-center gap-1.5 hover:bg-[#1ebd5a] transition-colors"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5 text-white" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        {/* WORKSHOP LOCATION & HOURS (Clean Architectural Metadata Card) */}
-        <div className="bg-[#F6F6F7] rounded-2xl p-4 text-left">
-          <div className="grid grid-cols-2 gap-3 text-[11px]">
-            <div>
-              <span className="font-mono text-[9.5px] font-bold text-[#131E33] uppercase tracking-widest block">
-                Workshop Hub
-              </span>
-              <span className="text-soft-black font-medium leading-tight block mt-1">
-                Chattogram, Bangladesh
-              </span>
+              <a
+                href="mailto:astmacrame@gmail.com?subject=Direct%20Inquiry%20for%20Saifuddin%20Sony"
+                className="h-8 px-3.5 rounded-lg bg-white hover:bg-[#EAEAEF] text-soft-black text-xs font-medium shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#131E33] stroke-[1.6]" />
+                <span>Email</span>
+              </a>
             </div>
 
-            <div>
-              <span className="font-mono text-[9.5px] font-bold text-[#131E33] uppercase tracking-widest block">
-                Operating Hours
-              </span>
-              <span className="text-soft-black font-medium leading-tight block mt-1">
-                Sun–Thu: 9am – 6pm
-              </span>
+            <div className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#F6F6F7]">
+              <div className="min-w-0 pr-3">
+                <span className="text-[13px] font-medium text-soft-black block">
+                  Arfat Risve
+                </span>
+                <span className="text-xs text-dark-charcoal/60 block mt-0.5">
+                  Export Sales Manager
+                </span>
+              </div>
+              <a
+                href="https://wa.me/8801940689061?text=Hello%20Arfat,%20I%20have%20an%20export/wholesale%20inquiry."
+                target="_blank"
+                rel="noreferrer"
+                className="h-8 px-3.5 rounded-lg bg-[#131E33] hover:bg-[#1C2841] text-white text-xs font-medium shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5 text-white" />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* FAQ QUICK JUMP */}
-        <div className="p-4 rounded-2xl bg-[#F6F6F7] text-center">
-          <p className="text-xs text-dark-charcoal/80 mb-2 font-light">
-            Questions regarding delivery fees, Cash on Delivery, or sizing?
+        {/* Workshop Details */}
+        <section className="bg-[#F6F6F7] rounded-xl p-4 space-y-2.5 text-xs">
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-dark-charcoal/60">Location</span>
+            <span className="font-medium text-soft-black">Chattogram, Bangladesh</span>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-dark-charcoal/60">Hours</span>
+            <span className="font-medium text-soft-black">Sun to Thu, 9am to 6pm</span>
+          </div>
+        </section>
+
+        {/* Quiet FAQ Link */}
+        <div className="text-center pt-1">
+          <p className="text-xs text-dark-charcoal/65 mb-2">
+            Questions on delivery, COD, or belt sizing?
           </p>
           <Link
             to="/faq"
-            className="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#131E33] hover:text-soft-black transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#131E33] hover:text-soft-black underline underline-offset-4 transition-colors duration-150"
           >
             <span>Read Frequently Asked Questions</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 stroke-[1.6]" />
           </Link>
         </div>
 

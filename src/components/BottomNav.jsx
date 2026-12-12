@@ -3,12 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { Home, ShoppingCart, Building2, Phone } from 'lucide-react';
 import { useCartWishlist } from '../context/CartWishlistContext';
 
-const BeltIcon = ({ className = "w-3.5 h-3.5" }) => (
+const BeltIcon = ({ className = "w-5 h-5", strokeWidth = 1.65 }) => (
   <svg 
     viewBox="0 0 24 24" 
     fill="none" 
     stroke="currentColor" 
-    strokeWidth="2" 
+    strokeWidth={strokeWidth} 
     strokeLinecap="round" 
     strokeLinejoin="round" 
     className={className}
@@ -71,14 +71,20 @@ const BottomNav = () => {
   const isWholesaleActive = ['/sample-wholesale', '/wholesale', '/production', '/b2b'].includes(location.pathname);
   const isContactActive = ['/contact', '/support'].includes(location.pathname);
 
-  // Dynamic colors based on footer visibility
+  // Dynamic colors based on footer visibility (high-contrast Terracotta active state)
   const navBgFill = isOverFooter ? '#FFFFFF' : '#131E33';
   const navStroke = 'transparent';
-  const iconInactiveClass = isOverFooter ? 'text-[#131E33]/60 group-hover:text-[#131E33]' : 'text-white/60 group-hover:text-white';
-  const iconActiveClass = isOverFooter ? 'text-[#131E33] font-black scale-105' : 'text-white font-black scale-105';
-  const textInactiveClass = isOverFooter ? 'text-[#131E33]/60 group-hover:text-[#131E33]' : 'text-white/60 group-hover:text-white';
-  const textActiveClass = isOverFooter ? 'text-[#131E33] font-extrabold' : 'text-white font-extrabold';
-  const cartLabelClass = isOverFooter ? 'text-[#131E33]' : 'text-white';
+  const iconInactiveClass = isOverFooter
+    ? 'text-[#131E33]/50 group-hover:text-[#131E33]/80'
+    : 'text-white/55 group-hover:text-white/85';
+  const iconActiveClass = isOverFooter ? 'text-[#C85A32]' : 'text-[#EB7D55]';
+  const textInactiveClass = isOverFooter
+    ? 'text-[#131E33]/50 group-hover:text-[#131E33]/80 font-medium'
+    : 'text-white/55 group-hover:text-white/85 font-medium';
+  const textActiveClass = isOverFooter
+    ? 'text-[#C85A32] font-bold'
+    : 'text-[#EB7D55] font-bold';
+  const cartLabelClass = isOverFooter ? 'text-[#131E33]/85 font-semibold' : 'text-white/90 font-semibold';
 
   return (
     <>
@@ -92,16 +98,16 @@ const BottomNav = () => {
         data-mobile-bottom-nav
         className="mobile-bottom-nav-container block sm:hidden fixed bottom-3 inset-x-0 mx-auto w-[92%] max-w-[390px] z-50 pointer-events-auto select-none transition-all duration-300"
       >
-        <div className="relative w-full h-[48px] flex items-center justify-center">
+        <div className="relative w-full h-[56px] flex items-center justify-center">
           
-          {/* Pill Container SVG with adaptive background fill & thin stroke only in footer menu */}
+          {/* Pill Container SVG with adaptive background fill */}
           <svg
-            viewBox="0 0 400 48"
+            viewBox="0 0 400 56"
             preserveAspectRatio="none"
             className="absolute inset-0 w-full h-full transition-all duration-300"
           >
             <path
-              d="M 24 0 L 166 0 C 176 0, 184 22, 200 22 C 216 22, 224 0, 234 0 L 376 0 A 24 24 0 0 1 400 24 A 24 24 0 0 1 376 48 L 24 48 A 24 24 0 0 1 0 24 A 24 24 0 0 1 24 0 Z"
+              d="M 28 0 L 164 0 C 175 0, 183 24, 200 24 C 217 24, 225 0, 236 0 L 372 0 A 28 28 0 0 1 400 28 A 28 28 0 0 1 372 56 L 28 56 A 28 28 0 0 1 0 28 A 28 28 0 0 1 28 0 Z"
               fill={navBgFill}
               stroke={navStroke}
               strokeWidth={isOverFooter ? 1 : 0}
@@ -115,17 +121,17 @@ const BottomNav = () => {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className={`relative w-9 h-9 rounded-full transition-all duration-300 flex items-center justify-center cursor-pointer group active:scale-95 ${
+              className={`relative w-10 h-10 rounded-full transition-all duration-300 flex items-center justify-center cursor-pointer group active:scale-95 ${
                 isOverFooter 
                   ? 'bg-[#223354] text-white hover:bg-[#2c4068]' 
                   : 'bg-[#F2EDE4] text-[#131E33] hover:bg-[#eae4d8]'
               }`}
               aria-label="Open Cart"
             >
-              <ShoppingCart className={`w-3.5 h-3.5 stroke-[2.3] group-hover:scale-105 transition-transform ${isOverFooter ? 'text-white' : 'text-[#131E33]'}`} />
+              <ShoppingCart className={`w-[18px] h-[18px] stroke-[2] group-hover:scale-105 transition-transform ${isOverFooter ? 'text-white' : 'text-[#131E33]'}`} />
               
               {/* Dynamic Cart Badge */}
-              <span className={`absolute -top-1 -right-1 text-[9.5px] font-bold w-4 h-4 rounded-full flex items-center justify-center ${
+              <span className={`absolute -top-1 -right-1 text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center ${
                 isOverFooter 
                   ? 'bg-white text-[#131E33]' 
                   : 'bg-[#131E33] text-white'
@@ -136,15 +142,15 @@ const BottomNav = () => {
           </div>
 
           {/* 5 Navigation Columns */}
-          <nav className="relative z-20 grid grid-cols-5 w-full h-full items-center px-1">
+          <nav className="relative z-20 grid grid-cols-5 w-full h-full items-center px-1.5">
             
             {/* 1. HOME */}
             <Link
               to="/"
-              className="flex flex-col items-center justify-center h-full group active:scale-95 transition-transform"
+              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
             >
-              <Home className={`w-3.5 h-3.5 mb-0.5 stroke-[2] transition-all duration-300 ${isHomeActive ? iconActiveClass : iconInactiveClass}`} />
-              <span className={`text-[9.5px] uppercase font-semibold tracking-wider leading-none transition-all duration-300 ${isHomeActive ? textActiveClass : textInactiveClass}`}>
+              <Home className={`w-5 h-5 transition-colors duration-200 ${isHomeActive ? `${iconActiveClass} stroke-[2.15]` : `${iconInactiveClass} stroke-[1.65]`}`} />
+              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isHomeActive ? textActiveClass : textInactiveClass}`}>
                 HOME
               </span>
             </Link>
@@ -152,10 +158,13 @@ const BottomNav = () => {
             {/* 2. PRODUCTS */}
             <Link
               to="/products"
-              className="flex flex-col items-center justify-center h-full group active:scale-95 transition-transform"
+              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
             >
-              <BeltIcon className={`w-3.5 h-3.5 mb-0.5 transition-all duration-300 ${isProductsActive ? iconActiveClass : iconInactiveClass}`} />
-              <span className={`text-[9.5px] uppercase font-semibold tracking-wider leading-none transition-all duration-300 ${isProductsActive ? textActiveClass : textInactiveClass}`}>
+              <BeltIcon
+                strokeWidth={isProductsActive ? 2.15 : 1.65}
+                className={`w-5 h-5 transition-colors duration-200 ${isProductsActive ? iconActiveClass : iconInactiveClass}`}
+              />
+              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isProductsActive ? textActiveClass : textInactiveClass}`}>
                 PRODUCTS
               </span>
             </Link>
@@ -164,9 +173,9 @@ const BottomNav = () => {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="flex flex-col items-center justify-end h-full pb-1 group active:scale-95 transition-transform cursor-pointer"
+              className="flex flex-col items-center justify-end h-full pb-[11px] group active:scale-95 transition-transform cursor-pointer"
             >
-              <span className={`text-[9.5px] uppercase font-bold tracking-wider leading-none transition-colors duration-300 ${cartLabelClass}`}>
+              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${cartLabelClass}`}>
                 CART
               </span>
             </button>
@@ -174,10 +183,10 @@ const BottomNav = () => {
             {/* 4. WHOLESALE */}
             <Link
               to="/sample-wholesale"
-              className="flex flex-col items-center justify-center h-full group active:scale-95 transition-transform"
+              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
             >
-              <Building2 className={`w-3.5 h-3.5 stroke-[2] transition-all duration-300 ${isWholesaleActive ? iconActiveClass : iconInactiveClass}`} />
-              <span className={`text-[9.5px] uppercase font-semibold tracking-wider leading-none transition-all duration-300 ${isWholesaleActive ? textActiveClass : textInactiveClass}`}>
+              <Building2 className={`w-5 h-5 transition-colors duration-200 ${isWholesaleActive ? `${iconActiveClass} stroke-[2.15]` : `${iconInactiveClass} stroke-[1.65]`}`} />
+              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isWholesaleActive ? textActiveClass : textInactiveClass}`}>
                 WHOLESALE
               </span>
             </Link>
@@ -185,10 +194,10 @@ const BottomNav = () => {
             {/* 5. CONTACT */}
             <Link
               to="/contact"
-              className="flex flex-col items-center justify-center h-full group active:scale-95 transition-transform"
+              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
             >
-              <Phone className={`w-3.5 h-3.5 stroke-[2] transition-all duration-300 ${isContactActive ? iconActiveClass : iconInactiveClass}`} />
-              <span className={`text-[9.5px] uppercase font-semibold tracking-wider leading-none transition-all duration-300 ${isContactActive ? textActiveClass : textInactiveClass}`}>
+              <Phone className={`w-5 h-5 transition-colors duration-200 ${isContactActive ? `${iconActiveClass} stroke-[2.15]` : `${iconInactiveClass} stroke-[1.65]`}`} />
+              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isContactActive ? textActiveClass : textInactiveClass}`}>
                 CONTACT
               </span>
             </Link>

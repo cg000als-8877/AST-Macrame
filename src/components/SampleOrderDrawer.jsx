@@ -251,7 +251,7 @@ const SampleOrderDrawer = ({ isOpen, onClose, orderDetails }) => {
                     </h4>
                     <div className="flex justify-between text-xs md:text-sm">
                       <span className="text-dark-charcoal/70">Sample Specification:</span>
-                      <span className="font-medium text-soft-black">{activeColor} — Size {activeSize}</span>
+                      <span className="font-medium text-soft-black">{activeColor} - Size {activeSize}</span>
                     </div>
                     <div className="flex justify-between text-xs md:text-sm">
                       <span className="text-dark-charcoal/70">Quantity:</span>

@@ -586,7 +586,7 @@ export const ProductionModule = () => {
                 <option value="">None (Stock Replenishment Build)</option>
                 {orders.filter(o => o.channel === 'Wholesale').map(o => (
                   <option key={o.id} value={o.id}>
-                    {o.orderNumber || o.id} — {o.companyName || o.contactName} ({o.grandTotal || o.totalCost} BDT)
+                    {o.orderNumber || o.id} - {o.companyName || o.contactName} ({o.grandTotal || o.totalCost} BDT)
                   </option>
                 ))}
               </select>

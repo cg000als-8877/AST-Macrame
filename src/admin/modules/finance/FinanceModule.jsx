@@ -358,8 +358,8 @@ export const FinanceModule = () => {
                 onChange={(e) => setPaymentForm({ ...paymentForm, paymentType: e.target.value })}
                 className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-terracotta"
               >
-                <option value="Deposit (50%)">Deposit (50%) — To Start Production</option>
-                <option value="Remaining Balance Settlement (50%)">Remaining Balance Settlement (50%) — Before Dispatch</option>
+                <option value="Deposit (50%)">Deposit (50%) - To Start Production</option>
+                <option value="Remaining Balance Settlement (50%)">Remaining Balance Settlement (50%) - Before Dispatch</option>
                 <option value="Full Payment (100%)">Full Payment (100%)</option>
                 <option value="Custom Installment">Custom Installment</option>
               </select>

@@ -118,7 +118,7 @@ const WishlistDrawer = () => {
                         </h4>
                         <div className="flex items-center gap-2 text-[11px] text-dark-charcoal/70 my-0.5">
                           <span>Color: <strong className="text-soft-black">{item.color}</strong></span>
-                          <span>—</span>
+                          <span>-</span>
                           <span>Size: <strong className="text-soft-black">{item.size}</strong></span>
                         </div>
                         <div className="text-xs font-bold text-soft-black">

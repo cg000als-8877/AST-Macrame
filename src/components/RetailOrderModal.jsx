@@ -892,7 +892,7 @@ const RetailOrderModal = ({
                       {isSubmitting ? (
                         'Processing...'
                       ) : (
-                        <span>PLACE ORDER — ৳ {totalCost.toLocaleString()} (COD)</span>
+                        <span>PLACE ORDER - ৳ {totalCost.toLocaleString()} (COD)</span>
                       )}
                     </button>
 
@@ -956,7 +956,7 @@ const RetailOrderModal = ({
                               <div className="text-[10px] text-dark-charcoal/70 truncate">
                                 {item.orderType === 'combo' 
                                   ? `${item.comboColor1}(${item.comboSize1}) + ${item.comboColor2}(${item.comboSize2})`
-                                  : `Color: ${item.color} — Size: ${item.size}`
+                                  : `Color: ${item.color} - Size: ${item.size}`
                                 }
                               </div>
                             </div>
@@ -1041,7 +1041,7 @@ const RetailOrderModal = ({
                       {isSubmitting ? (
                         'Processing...'
                       ) : (
-                        <span>PLACE ORDER — ৳ {totalCost.toLocaleString()} (COD)</span>
+                        <span>PLACE ORDER - ৳ {totalCost.toLocaleString()} (COD)</span>
                       )}
                     </button>
 

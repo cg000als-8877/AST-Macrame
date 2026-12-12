@@ -697,7 +697,7 @@ const Product = () => {
                   className="flex-1 flex items-center justify-center gap-2 bg-soft-black text-white px-4 py-4 md:py-4.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.16em] rounded-xl hover:bg-[#131E33] transition-all active:scale-[0.99] cursor-pointer"
                 >
                   <span>Request Sample</span>
-                  <span className="text-white/40">—</span>
+                  <span className="text-white/40">-</span>
                   <span>{currencySymbol}{Math.round(totalPriceLocal).toLocaleString()}</span>
                 </button>
 
@@ -874,27 +874,27 @@ const Product = () => {
               
               <div className="bg-stone/5 rounded-xl p-4 sm:p-5 mb-4 text-left space-y-2.5">
                 <div className="text-xs sm:text-sm text-dark-charcoal leading-relaxed flex items-start gap-2">
-                  <span className="text-terracotta font-bold shrink-0">—</span>
+                  <span className="text-terracotta font-bold shrink-0">-</span>
                   <span>Order up to 5 samples per design with discounted tiered pricing.</span>
                 </div>
                 <div className="text-xs sm:text-sm text-dark-charcoal leading-relaxed flex items-start gap-2">
-                  <span className="text-terracotta font-bold shrink-0">—</span>
+                  <span className="text-terracotta font-bold shrink-0">-</span>
                   <span>Customize colors and sizes individually for each sample in a multi-pack.</span>
                 </div>
                 <div className="text-xs sm:text-sm text-dark-charcoal leading-relaxed flex items-start gap-2">
-                  <span className="text-terracotta font-bold shrink-0">—</span>
+                  <span className="text-terracotta font-bold shrink-0">-</span>
                   <span><strong>Bangladesh:</strong> Cash on Delivery (COD) available.</span>
                 </div>
                 <div className="text-xs sm:text-sm text-dark-charcoal leading-relaxed flex items-start gap-2">
-                  <span className="text-terracotta font-bold shrink-0">—</span>
+                  <span className="text-terracotta font-bold shrink-0">-</span>
                   <span><strong>International:</strong> Full advance payment required prior to shipping.</span>
                 </div>
                 <div className="text-xs sm:text-sm text-dark-charcoal leading-relaxed flex items-start gap-2">
-                  <span className="text-terracotta font-bold shrink-0">—</span>
+                  <span className="text-terracotta font-bold shrink-0">-</span>
                   <span><strong>Reimbursement:</strong> Full sample cost is deducted from your subsequent confirmed bulk order invoice.</span>
                 </div>
                 <div className="text-xs sm:text-sm text-dark-charcoal leading-relaxed flex items-start gap-2">
-                  <span className="text-terracotta font-bold shrink-0">—</span>
+                  <span className="text-terracotta font-bold shrink-0">-</span>
                   <span>Shipping charges are strictly non-refundable.</span>
                 </div>
               </div>

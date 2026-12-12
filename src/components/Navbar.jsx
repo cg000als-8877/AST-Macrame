@@ -6,7 +6,6 @@ import {
   Menu, 
   X, 
   Search, 
-  ChevronRight, 
   Phone, 
   ArrowLeft
 } from 'lucide-react';
@@ -62,8 +61,7 @@ const Navbar = () => {
     { 
       name: 'Retail Store', 
       path: '/retail', 
-      subtitle: 'Cash on delivery nationwide',
-      badge: 'COD'
+      subtitle: 'Cash on delivery nationwide'
     },
     { 
       name: 'Products Gallery', 
@@ -354,51 +352,41 @@ const Navbar = () => {
               className="relative w-[85%] max-w-[340px] bg-white h-full z-10 flex flex-col justify-between overflow-hidden"
             >
               {/* Drawer Top Branding Header */}
-              <div className="px-4 py-3.5 flex items-center justify-between bg-white shrink-0">
+              <div className="px-5 pt-5 pb-3 flex items-center justify-between bg-white shrink-0">
                 <Link 
                   to="/"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 group"
+                  className="flex items-center gap-2.5"
                 >
                   <img 
                     src="/logo_black.png" 
                     alt="AST Logo" 
-                    className="h-7 w-auto object-contain transition-transform group-hover:scale-105"
+                    className="h-6 w-auto object-contain"
                   />
-                  <div className="flex flex-col">
-                    <span className="font-serif font-bold text-soft-black text-sm tracking-wide leading-none">
-                      AST Macramé
-                    </span>
-                    <span className="text-[9px] uppercase tracking-[0.2em] text-terracotta font-semibold mt-1">
-                      Artisan Woven Studio
-                    </span>
-                  </div>
+                  <span className="font-serif font-medium text-soft-black text-base leading-none">
+                    AST Macramé
+                  </span>
                 </Link>
 
                 <button 
                   type="button"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-soft-black flex items-center justify-center transition-all cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-[#F6F6F7] hover:bg-[#EAEAEF] text-soft-black flex items-center justify-center transition-colors duration-150 cursor-pointer"
                   aria-label="Close Menu"
                 >
-                  <X className="w-4 h-4 stroke-[1.8]" />
+                  <X className="w-4 h-4 stroke-[1.75]" />
                 </button>
               </div>
 
               {/* Scrollable Navigation Body */}
-              <div className="px-3.5 py-4 space-y-5 overflow-y-auto flex-1 overscroll-contain">
+              <div className="px-5 py-4 space-y-7 overflow-y-auto flex-1 overscroll-contain">
                 {/* Primary Commerce Links */}
                 <div>
-                  <div className="flex items-center justify-between px-1 mb-2.5">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-terracotta">
-                      Collections & Ordering
-                    </span>
-                    <span className="text-[9px] font-semibold text-dark-charcoal/40 uppercase tracking-wider">
-                      Explore
-                    </span>
-                  </div>
+                  <p className="text-xs font-medium text-[#131E33] px-1 mb-2">
+                    Collections
+                  </p>
 
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     {shopLinks.map((link) => {
                       const isActive = location.pathname === link.path;
                       return (
@@ -406,36 +394,22 @@ const Navbar = () => {
                           key={link.name}
                           to={link.path}
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className={`group relative flex items-center justify-between px-3.5 py-3 rounded-xl transition-all duration-200 ${
+                          className={`block px-3.5 py-2.5 rounded-xl transition-colors duration-150 ${
                             isActive 
-                              ? 'bg-white' 
-                              : 'bg-white/80 hover:bg-white'
+                              ? 'bg-[#131E33] text-white' 
+                              : 'text-soft-black hover:bg-[#F6F6F7]'
                           }`}
                         >
-                          {/* Content */}
-                          <div className="flex-1 min-w-0 pr-2">
-                            <div className="flex items-center gap-1.5">
-                              <span className={`text-[13px] font-semibold tracking-normal truncate ${
-                                isActive ? 'text-terracotta' : 'text-soft-black'
-                              }`}>
-                                {link.name}
-                              </span>
-                              {link.badge && (
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1C2841] text-white leading-none">
-                                  {link.badge}
-                                </span>
-                              )}
-                            </div>
-                            {link.subtitle && (
-                              <p className="text-[11px] font-normal leading-tight mt-0.5 truncate text-dark-charcoal/65">
-                                {link.subtitle}
-                              </p>
-                            )}
-                          </div>
-                          
-                          <ChevronRight className={`w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                            isActive ? 'text-terracotta' : 'text-stone-400 group-hover:text-soft-black'
-                          }`} />
+                          <span className="text-sm font-medium block leading-snug">
+                            {link.name}
+                          </span>
+                          {link.subtitle && (
+                            <span className={`text-xs block mt-0.5 leading-snug ${
+                              isActive ? 'text-white/75' : 'text-dark-charcoal/60'
+                            }`}>
+                              {link.subtitle}
+                            </span>
+                          )}
                         </Link>
                       );
                     })}
@@ -443,14 +417,12 @@ const Navbar = () => {
                 </div>
 
                 {/* Secondary Brand & Help Links */}
-                <div className="pt-2">
-                  <div className="px-1 mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-dark-charcoal/50">
-                      The Atelier
-                    </span>
-                  </div>
+                <div>
+                  <p className="text-xs font-medium text-[#131E33] px-1 mb-2">
+                    Studio
+                  </p>
 
-                  <div className="space-y-0.5">
+                  <div className="space-y-1">
                     {brandLinks.map((link) => {
                       const isActive = location.pathname === link.path;
                       return (
@@ -458,16 +430,13 @@ const Navbar = () => {
                           key={link.name}
                           to={link.path}
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] tracking-normal transition-all ${
+                          className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 ${
                             isActive
-                              ? 'text-terracotta font-bold'
-                              : 'text-dark-charcoal/75 font-medium hover:text-soft-black hover:bg-stone/5'
+                              ? 'bg-[#131E33] text-white'
+                              : 'text-dark-charcoal/80 hover:text-soft-black hover:bg-[#F6F6F7]'
                           }`}
                         >
-                          <span>{link.name}</span>
-                          <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                            isActive ? 'text-terracotta' : 'text-stone-400 group-hover:text-soft-black'
-                          }`} />
+                          {link.name}
                         </Link>
                       );
                     })}
@@ -475,40 +444,33 @@ const Navbar = () => {
                 </div>
               </div>
 
-              {/* Drawer Footer with Direct WhatsApp & Compact Policies */}
-              <div className="p-4 bg-white shrink-0 space-y-3">
+              {/* Drawer Footer with Direct WhatsApp & Compact Legal Links */}
+              <div className="px-5 py-4 bg-white shrink-0 space-y-3">
                 <a
                   href="https://wa.me/8801940689061?text=Hello%20AST%20Macrame,%20I%20have%20an%20inquiry."
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full flex items-center justify-center gap-2.5 bg-soft-black hover:bg-stone-800 text-white py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-[0.14em] transition-all group"
+                  className="w-full h-11 flex items-center justify-center gap-2 bg-[#131E33] hover:bg-[#1C2841] text-white rounded-xl text-xs font-medium transition-colors duration-150"
                 >
-                  <span className="w-5 h-5 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <svg viewBox="0 0 24 24" className="w-3 h-3 fill-current">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                    </svg>
-                  </span>
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                  </svg>
                   <span>Chat on WhatsApp</span>
                 </a>
 
-                <div className="flex items-center justify-center gap-3 text-[11px] text-dark-charcoal/60 font-medium pt-1">
+                <div className="flex items-center justify-center gap-3 text-xs text-dark-charcoal/55">
                   {legalLinks.map((link, idx) => (
                     <React.Fragment key={link.path}>
-                      {idx > 0 && <span className="text-stone-300">|</span>}
+                      {idx > 0 && <span className="text-dark-charcoal/25">|</span>}
                       <Link 
                         to={link.path} 
                         onClick={() => setIsMobileMenuOpen(false)} 
-                        className="hover:text-soft-black transition-colors"
+                        className="hover:text-soft-black transition-colors duration-150"
                       >
                         {link.name}
                       </Link>
                     </React.Fragment>
                   ))}
-                </div>
-
-                <div className="pt-0.5 flex items-center justify-between text-[10px] text-dark-charcoal/50">
-                  <span>100% Handcrafted Cotton</span>
-                  <span>Chattogram, BD</span>
                 </div>
               </div>
             </motion.div>

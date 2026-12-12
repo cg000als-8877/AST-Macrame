@@ -357,7 +357,7 @@ const CartDrawer = () => {
                       let isMax = false;
 
                       if (singleItemsCount === 1) {
-                        msg = 'Add 1 more for Combo (2 for ৳1,490 — Save ৳610)';
+                        msg = 'Add 1 more for Combo (2 for ৳1,490 - Save ৳610)';
                         percent = 50;
                       } else if (singleItemsCount === 2) {
                         msg = 'Add 1 more for 3 @ ৳2,090 (Save ৳1,060)';
@@ -518,7 +518,7 @@ const CartDrawer = () => {
                   {isRetailCart ? (
                     <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-dark-charcoal/80 bg-[#F6F6F7] py-2 px-3 rounded-xl text-center">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#131E33] shrink-0" />
-                      <span>100% Cash on Delivery — Open-Box Inspection</span>
+                      <span>100% Cash on Delivery - Open-Box Inspection</span>
                     </div>
                   ) : (
                     <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-dark-charcoal/80 bg-[#F6F6F7] py-2 px-3 rounded-xl text-center">
