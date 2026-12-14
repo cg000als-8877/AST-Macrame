@@ -226,9 +226,13 @@ const Home = () => {
   const [isGalleryPaused, setIsGalleryPaused] = useState(false);
   const galleryRef = useRef(null);
   const suppressScrollSyncUntilRef = useRef(0);
+  const cloneResetTimerRef = useRef(null);
 
   useEffect(() => {
     document.title = 'AST Macramé | Handcrafted Cotton Belts & B2B Manufacturing';
+    return () => {
+      if (cloneResetTimerRef.current) clearTimeout(cloneResetTimerRef.current);
+    };
   }, []);
 
   // Track mobile viewport for mobile-only auto-advance gallery
@@ -265,27 +269,48 @@ const Home = () => {
     setOpenFaqIdx((prev) => (prev === idx ? null : idx));
   };
 
-  const scrollToColor = (idx) => {
-    suppressScrollSyncUntilRef.current = Date.now() + 550;
-    setSelectedColorIdx(idx);
+  const snapGalleryToStart = () => {
     const el = galleryRef.current;
-    const child = el?.children?.[idx];
+    if (!el) return;
+    suppressScrollSyncUntilRef.current = Date.now() + 100;
+    el.scrollTo({ left: 0, behavior: 'instant' });
+  };
+
+  const scrollToColor = (idx, { useLoopClone = false } = {}) => {
+    if (cloneResetTimerRef.current) {
+      clearTimeout(cloneResetTimerRef.current);
+      cloneResetTimerRef.current = null;
+    }
+    const targetDomIdx = useLoopClone ? productColors.length : idx;
+    const logicalIdx = idx % productColors.length;
+    suppressScrollSyncUntilRef.current = Date.now() + 680;
+    setSelectedColorIdx(logicalIdx);
+
+    const el = galleryRef.current;
+    const child = el?.children?.[targetDomIdx];
     if (!el || !child) return;
+
     const paddingLeft = parseFloat(window.getComputedStyle(el).paddingLeft) || 0;
     const targetLeft =
       el.scrollLeft + (child.getBoundingClientRect().left - el.getBoundingClientRect().left) - paddingLeft;
     el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+
+    if (useLoopClone) {
+      cloneResetTimerRef.current = setTimeout(snapGalleryToStart, 580);
+    }
   };
 
-  // Auto-advance Signature Piece belt shade after 4 seconds in view on mobile
+  // Auto-advance Signature Piece belt shade after 2.5 seconds in view on mobile (seamless forward loop)
   useEffect(() => {
     if (typeof window === 'undefined' || !isMobileView || !isGalleryInView || isGalleryPaused) {
       return undefined;
     }
     const timer = setTimeout(() => {
-      const nextIdx = (selectedColorIdx + 1) % productColors.length;
-      scrollToColor(nextIdx);
-    }, 4000);
+      const isWrappingToStart = selectedColorIdx === productColors.length - 1;
+      scrollToColor(isWrappingToStart ? 0 : selectedColorIdx + 1, {
+        useLoopClone: isWrappingToStart,
+      });
+    }, 2500);
     return () => clearTimeout(timer);
   }, [selectedColorIdx, isMobileView, isGalleryInView, isGalleryPaused]);
 
@@ -295,12 +320,27 @@ const Home = () => {
     if (!el || !el.children[0]) return;
     const itemWidth = el.children[0].getBoundingClientRect().width;
     if (itemWidth <= 0) return;
-    const idx = Math.min(
-      productColors.length - 1,
+    const rawIdx = Math.min(
+      el.children.length - 1,
       Math.max(0, Math.round(el.scrollLeft / itemWidth))
     );
-    if (idx !== selectedColorIdx) setSelectedColorIdx(idx);
+    const logicalIdx = rawIdx % productColors.length;
+    if (logicalIdx !== selectedColorIdx) setSelectedColorIdx(logicalIdx);
+
+    // If user manually swiped forward past Khaki onto the Black clone, silently snap to slide 0 once settled
+    if (
+      isMobileView &&
+      !isGalleryPaused &&
+      rawIdx === productColors.length &&
+      Math.abs(el.scrollLeft - itemWidth * productColors.length) < 2
+    ) {
+      snapGalleryToStart();
+    }
   };
+
+  const gallerySlides = isMobileView
+    ? [...productColors, { ...productColors[0], id: 'loop-black', isClone: true }]
+    : productColors;
 
   const activeColor = productColors[selectedColorIdx];
 
@@ -564,19 +604,21 @@ const Home = () => {
           onTouchCancel={() => setIsGalleryPaused(false)}
           className="w-full overflow-x-auto snap-x snap-mandatory flex gap-0 md:gap-5 px-0 scroll-px-0 md:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))] md:scroll-pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:scroll-pl-[max(3rem,calc((100vw-80rem)/2+3rem))] md:pr-8 lg:pr-12 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {productColors.map((color, idx) => (
+          {gallerySlides.map((color, idx) => (
             <div
               key={color.id}
+              aria-hidden={color.isClone ? 'true' : undefined}
               className="w-full min-w-full md:w-[44vw] lg:w-[31vw] md:min-w-0 shrink-0 snap-center md:snap-start flex flex-col"
             >
               <Link
                 to={`/retail?product=adult&color=${encodeURIComponent(color.name.toLowerCase())}`}
+                tabIndex={color.isClone ? -1 : undefined}
                 className="block w-full aspect-square bg-white rounded-none overflow-hidden"
               >
                 <img
                   src={color.img}
                   alt={`AST Macramé Handmade Belt in ${color.name}`}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  loading={idx === 0 || color.isClone ? 'eager' : 'lazy'}
                   className="w-full h-full object-cover object-center rounded-none"
                 />
               </Link>
