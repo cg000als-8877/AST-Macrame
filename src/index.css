@@ -120,222 +120,75 @@ h1, h2, h3, h4, h5, h6 {
   animation: arrow-upward 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-@keyframes ast-logo-cycle-visibility {
+@keyframes ast-logo-reveal {
   0% {
     opacity: 0;
+    -webkit-clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-4px);
   }
-  5%, 83% {
+  100% {
     opacity: 1;
+    -webkit-clip-path: inset(0 0% 0 0);
+    clip-path: inset(0 0% 0 0);
+    transform: translateX(0);
   }
-  93%, 100% {
+}
+
+@keyframes ast-logo-seal-in {
+  0% {
     opacity: 0;
+    transform: scale(0.55);
   }
-}
-
-@keyframes ast-logo-outline-act1 {
-  0%, 3% {
-    stroke-dashoffset: 100;
-    stroke-opacity: 1;
-    animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
-  }
-  34% {
-    stroke-dashoffset: 0;
-    stroke-opacity: 0.75;
-    animation-timing-function: ease-out;
-  }
-  44%, 100% {
-    stroke-dashoffset: 0;
-    stroke-opacity: 0;
-  }
-}
-
-@keyframes ast-logo-fill-act1 {
-  0%, 14% {
-    fill-opacity: 0;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  42%, 100% {
-    fill-opacity: 1;
-  }
-}
-
-@keyframes ast-logo-outline-act2 {
-  0%, 12% {
-    stroke-dashoffset: 100;
-    stroke-opacity: 0;
-  }
-  15% {
-    stroke-opacity: 1;
-    animation-timing-function: cubic-bezier(0.35, 0, 0.2, 1);
-  }
-  48% {
-    stroke-dashoffset: 0;
-    stroke-opacity: 0.8;
-    animation-timing-function: ease-out;
-  }
-  56%, 100% {
-    stroke-dashoffset: 0;
-    stroke-opacity: 0;
-  }
-}
-
-@keyframes ast-logo-fill-act2 {
-  0%, 24% {
-    fill-opacity: 0;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  54%, 100% {
-    fill-opacity: 1;
-  }
-}
-
-@keyframes ast-logo-outline-act3 {
-  0%, 28% {
-    stroke-dashoffset: 100;
-    stroke-opacity: 0;
-  }
-  31% {
-    stroke-opacity: 1;
-    animation-timing-function: cubic-bezier(0.35, 0, 0.2, 1);
-  }
-  52% {
-    stroke-dashoffset: 0;
-    stroke-opacity: 0.75;
-    animation-timing-function: ease-out;
-  }
-  58%, 100% {
-    stroke-dashoffset: 0;
-    stroke-opacity: 0;
-  }
-}
-
-@keyframes ast-logo-fill-act3 {
-  0%, 38% {
-    fill-opacity: 0;
-    transform: scale(0.94);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  54% {
-    fill-opacity: 1;
-    transform: scale(1.04);
-    animation-timing-function: ease-out;
-  }
-  64%, 100% {
-    fill-opacity: 1;
+  100% {
+    opacity: 1;
     transform: scale(1);
   }
 }
 
-@keyframes ast-logo-sheen {
-  0%, 56% {
-    transform: translateX(-260px) skewX(-22deg);
-    opacity: 0;
-  }
-  60% {
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  78% {
-    transform: translateX(680px) skewX(-22deg);
-    opacity: 1;
-  }
-  82%, 100% {
-    transform: translateX(680px) skewX(-22deg);
-    opacity: 0;
-  }
+
+
+.ast-logo-wordmark {
+  fill: #111111;
+  animation: ast-logo-reveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.ast-logo-color-black {
-  color: #111111;
+.ast-logo-wordmark-static {
+  fill: #111111;
 }
 
-.ast-logo-color-navy {
-  color: #131E33;
-}
-
-.ast-logo-color-orange {
-  color: #EB7D55;
-}
-
-.ast-logo-blueprint {
-  fill: #131E33;
-  fill-opacity: 0.06;
-  stroke: none;
-}
-
-.ast-logo-cycle {
-  animation: ast-logo-cycle-visibility 7.6s linear infinite;
-  will-change: opacity;
-}
-
-.ast-logo-outline {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  will-change: stroke-dashoffset, stroke-opacity;
-}
-
-.ast-logo-outline-black {
-  animation: ast-logo-outline-act1 7.6s linear infinite;
-}
-
-.ast-logo-outline-navy {
-  animation: ast-logo-outline-act2 7.6s linear infinite;
-}
-
-.ast-logo-outline-orange {
-  animation: ast-logo-outline-act3 7.6s linear infinite;
-}
-
-.ast-logo-fill {
-  fill: currentColor;
-  stroke: none;
-  fill-opacity: 0;
-  will-change: fill-opacity, transform;
-}
-
-.ast-logo-fill-black {
-  animation: ast-logo-fill-act1 7.6s linear infinite;
-}
-
-.ast-logo-fill-navy {
-  animation: ast-logo-fill-act2 7.6s linear infinite;
-}
-
-.ast-logo-fill-orange {
+.ast-logo-seal-hover {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ast-logo-fill-act3 7.6s linear infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ast-logo-sheen-bar {
-  animation: ast-logo-sheen 7.6s linear infinite;
-  will-change: transform, opacity;
+.group:hover .ast-logo-seal-hover {
+  transform: scale(1.1);
 }
 
-.ast-logo-static {
-  fill: currentColor;
-  stroke: none;
+.ast-logo-seal {
+  fill: #C85A32;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ast-logo-seal-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.ast-logo-seal-static {
+  fill: #C85A32;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ast-logo-blueprint,
-  .ast-logo-outline,
-  .ast-logo-sheen-layer {
-    display: none;
-  }
-  .ast-logo-cycle {
+  .ast-logo-wordmark,
+  .ast-logo-seal {
     animation: none;
     opacity: 1;
-  }
-  .ast-logo-fill {
-    animation: none;
-    fill-opacity: 1;
+    -webkit-clip-path: none;
+    clip-path: none;
     transform: none;
+  }
+  .ast-logo-seal-hover {
+    transition: none;
   }
 }
 

@@ -1,10 +1,9 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Home, ShoppingBag, Building2, Phone } from 'lucide-react';
+import { Home, ShoppingCart, Building2, Phone } from 'lucide-react';
 import { useCartWishlist } from '../context/CartWishlistContext';
 
-const BeltIcon = ({ className = 'w-[17px] h-[17px]', strokeWidth = 1.65 }) => (
+const BeltIcon = ({ className = 'w-[19px] h-[19px]', strokeWidth = 1.6 }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -15,7 +14,7 @@ const BeltIcon = ({ className = 'w-[17px] h-[17px]', strokeWidth = 1.65 }) => (
     className={className}
     aria-hidden="true"
   >
-    <rect x="3" y="7" width="6.5" height="10" rx="1.75" />
+    <rect x="3" y="7" width="6.5" height="10" rx="1.8" />
     <line x1="3" y1="12" x2="7.5" y2="12" />
     <line x1="12.25" y1="7" x2="12.25" y2="17" />
     <path d="M9.5 8.5h10a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-10" />
@@ -23,42 +22,33 @@ const BeltIcon = ({ className = 'w-[17px] h-[17px]', strokeWidth = 1.65 }) => (
   </svg>
 );
 
-const NAV_ITEMS = [
-  {
-    key: 'home',
-    label: 'Home',
-    to: '/',
-    icon: Home,
-    isMatch: (path) => path === '/',
-  },
-  {
-    key: 'products',
-    label: 'Products',
-    to: '/products',
-    icon: BeltIcon,
-    isMatch: (path) => ['/products', '/gallery', '/collection', '/all-products'].includes(path),
-  },
-  {
-    key: 'wholesale',
-    label: 'Wholesale',
-    to: '/sample-wholesale',
-    icon: Building2,
-    isMatch: (path) => ['/sample-wholesale', '/wholesale', '/production', '/b2b'].includes(path),
-  },
-  {
-    key: 'contact',
-    label: 'Contact',
-    to: '/contact',
-    icon: Phone,
-    isMatch: (path) => ['/contact', '/support'].includes(path),
-  },
-];
+const NAV_HEIGHT = 58;
+const PILL_RADIUS = NAV_HEIGHT / 2;
+
+const buildNotchPillPath = (width) => {
+  const w = Math.max(width, 280);
+  const cx = w / 2;
+  const r = PILL_RADIUS;
+  return [
+    `M ${r} 0`,
+    `L ${cx - 44} 0`,
+    `C ${cx - 25} 0, ${cx - 24} 26, ${cx} 26`,
+    `C ${cx + 24} 26, ${cx + 25} 0, ${cx + 44} 0`,
+    `L ${w - r} 0`,
+    `A ${r} ${r} 0 0 1 ${w - r} ${NAV_HEIGHT}`,
+    `L ${r} ${NAV_HEIGHT}`,
+    `A ${r} ${r} 0 0 1 ${r} 0`,
+    'Z',
+  ].join(' ');
+};
 
 const BottomNav = () => {
   const location = useLocation();
   const { totalCartQuantity, setIsCartOpen } = useCartWishlist();
   const [isOverFooter, setIsOverFooter] = React.useState(false);
   const [isModalOpen, setIsModalOpen] = React.useState(false);
+  const [barWidth, setBarWidth] = React.useState(360);
+  const containerRef = React.useRef(null);
 
   React.useEffect(() => {
     const checkModal = () => {
@@ -74,8 +64,23 @@ const BottomNav = () => {
   }, []);
 
   React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+
+    const updateWidth = () => {
+      const next = Math.round(el.getBoundingClientRect().width);
+      if (next > 0) setBarWidth(next);
+    };
+
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isModalOpen]);
+
+  React.useEffect(() => {
     const footerEl = document.getElementById('site-footer');
-    if (!footerEl) return;
+    if (!footerEl) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -94,21 +99,27 @@ const BottomNav = () => {
 
   if (isModalOpen) return null;
 
-  const hasItems = totalCartQuantity > 0;
+  const isHomeActive = location.pathname === '/';
+  const isProductsActive = ['/products', '/gallery', '/collection', '/all-products'].includes(location.pathname);
+  const isWholesaleActive = ['/sample-wholesale', '/wholesale', '/production', '/b2b'].includes(location.pathname);
+  const isContactActive = ['/contact', '/support'].includes(location.pathname);
 
-  // Tonal contrast against light pages (#131E33 dock) vs dark #131E33 footer (#FAF8F5 dock)
-  const dockBg = isOverFooter ? 'bg-[#FAF8F5]' : 'bg-[#131E33]';
-  const activePillBg = isOverFooter ? 'bg-white' : 'bg-[#1C2841]';
-  const activeText = isOverFooter ? 'text-[#C85A32]' : 'text-[#EB7D55]';
-  const inactiveText = isOverFooter
-    ? 'text-[#131E33]/55 hover:text-[#131E33]/85'
-    : 'text-white/60 hover:text-white/90';
+  const navBgFill = isOverFooter ? '#FFFFFF' : '#131E33';
+  const iconInactiveClass = isOverFooter
+    ? 'text-[#131E33]/55 group-hover:text-[#131E33]/85'
+    : 'text-white/60 group-hover:text-white/90';
+  const iconActiveClass = isOverFooter ? 'text-[#C85A32]' : 'text-[#EB7D55]';
+  const textInactiveClass = isOverFooter
+    ? 'text-[#131E33]/55 group-hover:text-[#131E33]/85 font-medium'
+    : 'text-white/60 group-hover:text-white/90 font-medium';
+  const textActiveClass = isOverFooter
+    ? 'text-[#C85A32] font-semibold'
+    : 'text-[#EB7D55] font-semibold';
+  const cartLabelClass = isOverFooter ? 'text-[#131E33]/90 font-medium' : 'text-white/90 font-medium';
 
-  const cartButtonClasses = hasItems
-    ? 'bg-[#C85A32] text-white px-4 gap-1.5'
-    : isOverFooter
-      ? 'bg-[#FAF8F5] text-[#131E33] w-[52px]'
-      : 'bg-[#131E33] text-white w-[52px]';
+  const labelClass = 'text-[10px] tracking-[0.01em] leading-none transition-colors duration-200';
+  const sideTabClass =
+    'flex flex-col items-center justify-end pb-[9px] gap-[5px] h-full group active:scale-95 transition-transform';
 
   return (
     <>
@@ -117,63 +128,109 @@ const BottomNav = () => {
 
       <div
         data-mobile-bottom-nav
-        className="mobile-bottom-nav-container block sm:hidden fixed bottom-3 inset-x-0 mx-auto w-[92%] max-w-[400px] z-50 pointer-events-auto select-none"
+        className="mobile-bottom-nav-container block sm:hidden fixed bottom-3 inset-x-0 mx-auto w-[92%] max-w-[390px] z-50 pointer-events-auto select-none transition-all duration-300"
       >
-        <div className="flex items-center gap-2">
-          {/* Left Navigation Dock (Clean 4-destination capsule, zero notch cutout) */}
-          <nav
-            aria-label="Mobile navigation"
-            className={`flex-1 grid grid-cols-4 items-center h-[52px] p-1 rounded-full transition-colors duration-300 ${dockBg}`}
+        <div ref={containerRef} className="relative w-full h-[58px] flex items-center justify-center">
+          {/* True 1:1 Pill SVG with rounded semicircles & smooth center cradle */}
+          <svg
+            viewBox={`0 0 ${barWidth} ${NAV_HEIGHT}`}
+            className="absolute inset-0 w-full h-full transition-colors duration-300"
+            aria-hidden="true"
           >
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = item.isMatch(location.pathname);
+            <path
+              d={buildNotchPillPath(barWidth)}
+              fill={navBgFill}
+              className="transition-colors duration-300"
+            />
+          </svg>
 
-              return (
-                <Link
-                  key={item.key}
-                  to={item.to}
-                  className={`relative h-full rounded-full flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform duration-150 ${
-                    isActive ? activeText : inactiveText
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="mobileBottomNavActive"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className={`absolute inset-0 rounded-full transition-colors duration-300 ${activePillBg}`}
-                    />
-                  )}
-                  <Icon
-                    strokeWidth={isActive ? 2 : 1.65}
-                    className="relative z-10 w-[17px] h-[17px] transition-colors duration-200"
-                  />
-                  <span
-                    className={`relative z-10 text-[10px] leading-none tracking-normal transition-colors duration-200 ${
-                      isActive ? 'font-medium' : 'font-normal'
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
+          {/* Elevated Center Cart Button */}
+          <div className="absolute -top-[18px] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className={`relative w-[42px] h-[42px] rounded-full transition-all duration-300 flex items-center justify-center cursor-pointer group active:scale-95 ${
+                isOverFooter
+                  ? 'bg-[#223354] text-white hover:bg-[#2c4068]'
+                  : 'bg-[#F2EDE4] text-[#131E33] hover:bg-[#eae4d8]'
+              }`}
+              aria-label="Open Cart"
+            >
+              <ShoppingCart
+                className={`w-[18px] h-[18px] stroke-[1.85] group-hover:scale-105 transition-transform ${
+                  isOverFooter ? 'text-white' : 'text-[#131E33]'
+                }`}
+              />
 
-          {/* Detached Smart Cart Pill (Quiet icon when empty; Terracotta counter pill when items > 0) */}
-          <button
-            type="button"
-            onClick={() => setIsCartOpen(true)}
-            aria-label={hasItems ? `Open cart (${totalCartQuantity} items)` : 'Open cart'}
-            className={`shrink-0 h-[52px] rounded-full flex items-center justify-center cursor-pointer active:scale-95 transition-all duration-300 ${cartButtonClasses}`}
-          >
-            <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.75} />
-            {hasItems && (
-              <span className="text-xs font-medium tabular-nums leading-none">
-                {totalCartQuantity}
+              {/* Dynamic Cart Badge */}
+              <span
+                className={`absolute -top-0.5 -right-0.5 text-[9.5px] font-semibold tabular-nums min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center ${
+                  isOverFooter ? 'bg-white text-[#131E33]' : 'bg-[#131E33] text-white'
+                }`}
+              >
+                {totalCartQuantity || 0}
               </span>
-            )}
-          </button>
+            </button>
+          </div>
+
+          {/* 5 Navigation Columns with uniform baseline */}
+          <nav className="relative z-20 grid grid-cols-5 w-full h-full items-end px-2">
+            <Link to="/" className={sideTabClass}>
+              <Home
+                strokeWidth={isHomeActive ? 1.95 : 1.6}
+                className={`w-[19px] h-[19px] transition-colors duration-200 ${
+                  isHomeActive ? iconActiveClass : iconInactiveClass
+                }`}
+              />
+              <span className={`${labelClass} ${isHomeActive ? textActiveClass : textInactiveClass}`}>
+                Home
+              </span>
+            </Link>
+
+            <Link to="/products" className={sideTabClass}>
+              <BeltIcon
+                strokeWidth={isProductsActive ? 1.95 : 1.6}
+                className={`w-[19px] h-[19px] transition-colors duration-200 ${
+                  isProductsActive ? iconActiveClass : iconInactiveClass
+                }`}
+              />
+              <span className={`${labelClass} ${isProductsActive ? textActiveClass : textInactiveClass}`}>
+                Products
+              </span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="flex flex-col items-center justify-end h-full pb-[9px] group active:scale-95 transition-transform cursor-pointer"
+            >
+              <span className={`${labelClass} ${cartLabelClass}`}>Cart</span>
+            </button>
+
+            <Link to="/sample-wholesale" className={sideTabClass}>
+              <Building2
+                strokeWidth={isWholesaleActive ? 1.95 : 1.6}
+                className={`w-[19px] h-[19px] transition-colors duration-200 ${
+                  isWholesaleActive ? iconActiveClass : iconInactiveClass
+                }`}
+              />
+              <span className={`${labelClass} ${isWholesaleActive ? textActiveClass : textInactiveClass}`}>
+                Wholesale
+              </span>
+            </Link>
+
+            <Link to="/contact" className={sideTabClass}>
+              <Phone
+                strokeWidth={isContactActive ? 1.95 : 1.6}
+                className={`w-[19px] h-[19px] transition-colors duration-200 ${
+                  isContactActive ? iconActiveClass : iconInactiveClass
+                }`}
+              />
+              <span className={`${labelClass} ${isContactActive ? textActiveClass : textInactiveClass}`}>
+                Contact
+              </span>
+            </Link>
+          </nav>
         </div>
       </div>
     </>
