@@ -1,30 +1,58 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, ShoppingCart, Building2, Phone } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Home, ShoppingBag, Building2, Phone } from 'lucide-react';
 import { useCartWishlist } from '../context/CartWishlistContext';
 
-const BeltIcon = ({ className = "w-5 h-5", strokeWidth = 1.65 }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth={strokeWidth} 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+const BeltIcon = ({ className = 'w-[17px] h-[17px]', strokeWidth = 1.65 }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={strokeWidth}
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
+    aria-hidden="true"
   >
-    {/* Buckle Frame */}
-    <rect x="2.5" y="6" width="7" height="12" rx="2" />
-    {/* Buckle Prong */}
-    <line x1="2.5" y1="12" x2="8" y2="12" />
-    {/* Keeper Loop */}
-    <line x1="12.5" y1="6.5" x2="12.5" y2="17.5" />
-    {/* Strap */}
-    <path d="M9.5 8h11a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-11" />
-    {/* Eyelet Hole */}
-    <circle cx="17.5" cy="12" r="0.8" fill="currentColor" />
+    <rect x="3" y="7" width="6.5" height="10" rx="1.75" />
+    <line x1="3" y1="12" x2="7.5" y2="12" />
+    <line x1="12.25" y1="7" x2="12.25" y2="17" />
+    <path d="M9.5 8.5h10a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-10" />
+    <circle cx="17" cy="12" r="0.7" fill="currentColor" />
   </svg>
 );
+
+const NAV_ITEMS = [
+  {
+    key: 'home',
+    label: 'Home',
+    to: '/',
+    icon: Home,
+    isMatch: (path) => path === '/',
+  },
+  {
+    key: 'products',
+    label: 'Products',
+    to: '/products',
+    icon: BeltIcon,
+    isMatch: (path) => ['/products', '/gallery', '/collection', '/all-products'].includes(path),
+  },
+  {
+    key: 'wholesale',
+    label: 'Wholesale',
+    to: '/sample-wholesale',
+    icon: Building2,
+    isMatch: (path) => ['/sample-wholesale', '/wholesale', '/production', '/b2b'].includes(path),
+  },
+  {
+    key: 'contact',
+    label: 'Contact',
+    to: '/contact',
+    icon: Phone,
+    isMatch: (path) => ['/contact', '/support'].includes(path),
+  },
+];
 
 const BottomNav = () => {
   const location = useLocation();
@@ -56,7 +84,7 @@ const BottomNav = () => {
       {
         root: null,
         rootMargin: '0px 0px -40px 0px',
-        threshold: 0.05
+        threshold: 0.05,
       }
     );
 
@@ -66,144 +94,86 @@ const BottomNav = () => {
 
   if (isModalOpen) return null;
 
-  const isHomeActive = location.pathname === '/';
-  const isProductsActive = ['/products', '/gallery', '/collection', '/all-products'].includes(location.pathname);
-  const isWholesaleActive = ['/sample-wholesale', '/wholesale', '/production', '/b2b'].includes(location.pathname);
-  const isContactActive = ['/contact', '/support'].includes(location.pathname);
+  const hasItems = totalCartQuantity > 0;
 
-  // Dynamic colors based on footer visibility (high-contrast Terracotta active state)
-  const navBgFill = isOverFooter ? '#FFFFFF' : '#131E33';
-  const navStroke = 'transparent';
-  const iconInactiveClass = isOverFooter
-    ? 'text-[#131E33]/50 group-hover:text-[#131E33]/80'
-    : 'text-white/55 group-hover:text-white/85';
-  const iconActiveClass = isOverFooter ? 'text-[#C85A32]' : 'text-[#EB7D55]';
-  const textInactiveClass = isOverFooter
-    ? 'text-[#131E33]/50 group-hover:text-[#131E33]/80 font-medium'
-    : 'text-white/55 group-hover:text-white/85 font-medium';
-  const textActiveClass = isOverFooter
-    ? 'text-[#C85A32] font-bold'
-    : 'text-[#EB7D55] font-bold';
-  const cartLabelClass = isOverFooter ? 'text-[#131E33]/85 font-semibold' : 'text-white/90 font-semibold';
+  // Tonal contrast against light pages (#131E33 dock) vs dark #131E33 footer (#FAF8F5 dock)
+  const dockBg = isOverFooter ? 'bg-[#FAF8F5]' : 'bg-[#131E33]';
+  const activePillBg = isOverFooter ? 'bg-white' : 'bg-[#1C2841]';
+  const activeText = isOverFooter ? 'text-[#C85A32]' : 'text-[#EB7D55]';
+  const inactiveText = isOverFooter
+    ? 'text-[#131E33]/55 hover:text-[#131E33]/85'
+    : 'text-white/60 hover:text-white/90';
+
+  const cartButtonClasses = hasItems
+    ? 'bg-[#C85A32] text-white px-4 gap-1.5'
+    : isOverFooter
+      ? 'bg-[#FAF8F5] text-[#131E33] w-[52px]'
+      : 'bg-[#131E33] text-white w-[52px]';
 
   return (
     <>
       {/* Progressive Gradient Blur Under Mobile Bottom Nav */}
-      <div 
-        aria-hidden="true" 
-        className="mobile-bottom-nav-gradient-blur"
-      />
+      <div aria-hidden="true" className="mobile-bottom-nav-gradient-blur" />
 
-      <div 
+      <div
         data-mobile-bottom-nav
-        className="mobile-bottom-nav-container block sm:hidden fixed bottom-3 inset-x-0 mx-auto w-[92%] max-w-[390px] z-50 pointer-events-auto select-none transition-all duration-300"
+        className="mobile-bottom-nav-container block sm:hidden fixed bottom-3 inset-x-0 mx-auto w-[92%] max-w-[400px] z-50 pointer-events-auto select-none"
       >
-        <div className="relative w-full h-[56px] flex items-center justify-center">
-          
-          {/* Pill Container SVG with adaptive background fill */}
-          <svg
-            viewBox="0 0 400 56"
-            preserveAspectRatio="none"
-            className="absolute inset-0 w-full h-full transition-all duration-300"
+        <div className="flex items-center gap-2">
+          {/* Left Navigation Dock (Clean 4-destination capsule, zero notch cutout) */}
+          <nav
+            aria-label="Mobile navigation"
+            className={`flex-1 grid grid-cols-4 items-center h-[52px] p-1 rounded-full transition-colors duration-300 ${dockBg}`}
           >
-            <path
-              d="M 28 0 L 164 0 C 175 0, 183 24, 200 24 C 217 24, 225 0, 236 0 L 372 0 A 28 28 0 0 1 400 28 A 28 28 0 0 1 372 56 L 28 56 A 28 28 0 0 1 0 28 A 28 28 0 0 1 28 0 Z"
-              fill={navBgFill}
-              stroke={navStroke}
-              strokeWidth={isOverFooter ? 1 : 0}
-              vectorEffect="non-scaling-stroke"
-              className="transition-colors duration-300"
-            />
-          </svg>
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.isMatch(location.pathname);
 
-          {/* Elevated Center Cart Button */}
-          <div className="absolute -top-[18px] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
-            <button
-              type="button"
-              onClick={() => setIsCartOpen(true)}
-              className={`relative w-10 h-10 rounded-full transition-all duration-300 flex items-center justify-center cursor-pointer group active:scale-95 ${
-                isOverFooter 
-                  ? 'bg-[#223354] text-white hover:bg-[#2c4068]' 
-                  : 'bg-[#F2EDE4] text-[#131E33] hover:bg-[#eae4d8]'
-              }`}
-              aria-label="Open Cart"
-            >
-              <ShoppingCart className={`w-[18px] h-[18px] stroke-[2] group-hover:scale-105 transition-transform ${isOverFooter ? 'text-white' : 'text-[#131E33]'}`} />
-              
-              {/* Dynamic Cart Badge */}
-              <span className={`absolute -top-1 -right-1 text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center ${
-                isOverFooter 
-                  ? 'bg-white text-[#131E33]' 
-                  : 'bg-[#131E33] text-white'
-              }`}>
-                {totalCartQuantity || 0}
-              </span>
-            </button>
-          </div>
-
-          {/* 5 Navigation Columns */}
-          <nav className="relative z-20 grid grid-cols-5 w-full h-full items-center px-1.5">
-            
-            {/* 1. HOME */}
-            <Link
-              to="/"
-              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
-            >
-              <Home className={`w-5 h-5 transition-colors duration-200 ${isHomeActive ? `${iconActiveClass} stroke-[2.15]` : `${iconInactiveClass} stroke-[1.65]`}`} />
-              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isHomeActive ? textActiveClass : textInactiveClass}`}>
-                HOME
-              </span>
-            </Link>
-
-            {/* 2. PRODUCTS */}
-            <Link
-              to="/products"
-              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
-            >
-              <BeltIcon
-                strokeWidth={isProductsActive ? 2.15 : 1.65}
-                className={`w-5 h-5 transition-colors duration-200 ${isProductsActive ? iconActiveClass : iconInactiveClass}`}
-              />
-              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isProductsActive ? textActiveClass : textInactiveClass}`}>
-                PRODUCTS
-              </span>
-            </Link>
-
-            {/* 3. CART (Center Column Label) */}
-            <button
-              type="button"
-              onClick={() => setIsCartOpen(true)}
-              className="flex flex-col items-center justify-end h-full pb-[11px] group active:scale-95 transition-transform cursor-pointer"
-            >
-              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${cartLabelClass}`}>
-                CART
-              </span>
-            </button>
-
-            {/* 4. WHOLESALE */}
-            <Link
-              to="/sample-wholesale"
-              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
-            >
-              <Building2 className={`w-5 h-5 transition-colors duration-200 ${isWholesaleActive ? `${iconActiveClass} stroke-[2.15]` : `${iconInactiveClass} stroke-[1.65]`}`} />
-              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isWholesaleActive ? textActiveClass : textInactiveClass}`}>
-                WHOLESALE
-              </span>
-            </Link>
-
-            {/* 5. CONTACT */}
-            <Link
-              to="/contact"
-              className="flex flex-col items-center justify-center gap-1.5 h-full group active:scale-95 transition-transform"
-            >
-              <Phone className={`w-5 h-5 transition-colors duration-200 ${isContactActive ? `${iconActiveClass} stroke-[2.15]` : `${iconInactiveClass} stroke-[1.65]`}`} />
-              <span className={`text-[8.5px] uppercase tracking-[0.08em] leading-none transition-colors duration-200 ${isContactActive ? textActiveClass : textInactiveClass}`}>
-                CONTACT
-              </span>
-            </Link>
-
+              return (
+                <Link
+                  key={item.key}
+                  to={item.to}
+                  className={`relative h-full rounded-full flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform duration-150 ${
+                    isActive ? activeText : inactiveText
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="mobileBottomNavActive"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className={`absolute inset-0 rounded-full transition-colors duration-300 ${activePillBg}`}
+                    />
+                  )}
+                  <Icon
+                    strokeWidth={isActive ? 2 : 1.65}
+                    className="relative z-10 w-[17px] h-[17px] transition-colors duration-200"
+                  />
+                  <span
+                    className={`relative z-10 text-[10px] leading-none tracking-normal transition-colors duration-200 ${
+                      isActive ? 'font-medium' : 'font-normal'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
 
+          {/* Detached Smart Cart Pill (Quiet icon when empty; Terracotta counter pill when items > 0) */}
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(true)}
+            aria-label={hasItems ? `Open cart (${totalCartQuantity} items)` : 'Open cart'}
+            className={`shrink-0 h-[52px] rounded-full flex items-center justify-center cursor-pointer active:scale-95 transition-all duration-300 ${cartButtonClasses}`}
+          >
+            <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.75} />
+            {hasItems && (
+              <span className="text-xs font-medium tabular-nums leading-none">
+                {totalCartQuantity}
+              </span>
+            )}
+          </button>
         </div>
       </div>
     </>
@@ -211,6 +181,3 @@ const BottomNav = () => {
 };
 
 export default BottomNav;
-
-
-
